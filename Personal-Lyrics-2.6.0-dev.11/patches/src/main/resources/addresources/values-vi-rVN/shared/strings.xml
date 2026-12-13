@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+        <string name="summary_key">First \'item\' text\nSecond \"item\" text</string>
+
+    Good:
+        <string name="summary_key">"First 'item' text
+Second \"item\" text"</string>
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.settings.settingsResourcePatch -->
+  <string name="morphe_settings_confirm_user_dialog_title">Bạn có chắc chắn muốn tiếp tục không?</string>
+  <string name="morphe_settings_save">Lưu</string>
+  <string name="morphe_settings_reset">Đặt lại</string>
+  <string name="morphe_settings_reset_color">Đặt lại màu</string>
+  <string name="morphe_settings_move_up">Lên trên</string>
+  <string name="morphe_settings_move_down">Xuống dưới</string>
+  <string name="morphe_settings_color_invalid">Màu không hợp lệ</string>
+  <string name="morphe_settings_restart_title">Yêu cầu khởi động lại</string>
+  <string name="morphe_settings_restart_dialog_message">Khởi động lại ứng dụng để thay đổi này có hiệu lực</string>
+  <string name="morphe_settings_restart">Khởi động lại</string>
+  <string name="morphe_settings_import">Nhập</string>
+  <string name="morphe_settings_import_reset">Đặt lại cài đặt Morphe về mặc định</string>
+  <string name="morphe_settings_import_success">Đã nhập %s cài đặt</string>
+  <string name="morphe_settings_import_failure_parse">Không thể nhập: %s</string>
+  <string name="morphe_settings_navigate_up">Điều hướng lên</string>
+  <string name="morphe_settings_search_hint">Tìm kiếm cài đặt</string>
+  <string name="morphe_settings_search_bar_hint">Tìm kiếm %s</string>
+  <string name="morphe_settings_search_idle_description">Tìm kiếm cài đặt Morphe</string>
+  <string name="morphe_settings_screen_info_title">Giới thiệu</string>
+  <string name="morphe_settings_search_no_results_title">Không tìm thấy kết quả nào cho \"%s\"</string>
+  <string name="morphe_settings_search_no_results_summary">Hãy thử từ khóa khác</string>
+  <string name="morphe_settings_search_recent_searches">Tìm kiếm gần đây</string>
+  <string name="morphe_settings_search_more_results">Xem thêm kết quả</string>
+  <string name="morphe_settings_search_remove_message">Xóa khỏi lịch sử tìm kiếm?</string>
+  <string name="morphe_settings_search_remove">Xóa khỏi lịch sử tìm kiếm</string>
+  <string name="morphe_settings_search_clear_history">Xóa lịch sử tìm kiếm</string>
+  <string name="morphe_settings_search_clear_history_message">Bạn có chắc chắn muốn xóa toàn bộ lịch sử tìm kiếm không?</string>
+  <string name="morphe_settings_search_tips_title">Mẹo tìm kiếm</string>
+  <string name="morphe_settings_search_tips_summary">"• Bấm vào một đường dẫn để đi đến đó
+• Bấm giữ một cài đặt để đi đến đó
+• Bấm Enter để lưu từ khoá tìm kiếm vào lịch sử
+• Tìm kiếm bỏ qua chữ hoa/thường và dấu câu
+• Cài đặt lớn nằm phía trên cài đặt nhỏ bị vô hiệu hóa"</string>
+  <string name="morphe_settings_search_empty_history_title">Lịch sử tìm kiếm đang trống</string>
+  <string name="morphe_settings_search_empty_history_summary">Để lưu lịch sử tìm kiếm, nhập từ khoá tìm kiếm và bấm Enter</string>
+  <string name="morphe_settings_search_history_title">Hiện lịch sử tìm kiếm cài đặt</string>
+  <string name="morphe_settings_search_bar_title">Hiển thị thanh tìm kiếm trong cài đặt</string>
+  <string name="morphe_settings_search_bar_summary">Màn hình Cài đặt hiển thị thanh tìm kiếm với các nút Ngôn ngữ và Giới thiệu, thay vì tên cài đặt và nút tìm kiếm</string>
+  <string name="morphe_settings_name_title">Tên cài đặt Morphe</string>
+  <string name="morphe_settings_name_default_item">Mặc định</string>
+  <string name="morphe_settings_name_entry_2">Phần bổ sung</string>
+  <string name="morphe_settings_name_entry_3">Tinh chỉnh</string>
+  <string name="morphe_settings_name_entry_4">Thời gian biến hình</string>
+  <string name="morphe_settings_name_custom_item">Tùy chỉnh</string>
+  <string name="morphe_settings_name_custom_item_hint">Nhập tên</string>
+  <string name="morphe_settings_name_empty_warning">Tên không được để trống</string>
+  <string name="morphe_settings_new_indicator_days_title">Làm nổi bật các cài đặt mới</string>
+  <string name="morphe_settings_new_indicator_days_summary">Số ngày hiển thị dấu chấm bên cạnh các cài đặt và tùy chọn được thêm vào bởi bản cập nhật</string>
+  <string name="morphe_settings_new_indicator_days_off">Tắt</string>
+  <string name="morphe_settings_new_indicator_clear_title">Đánh dấu tất cả cài đặt là đã xem</string>
+  <string name="morphe_settings_new_indicator_clear_summary">Xóa dấu chấm khỏi tất cả các cài đặt và tùy chọn mới</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_title">Đánh dấu tất cả cài đặt là đã xem?</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Dấu chấm sẽ bị xóa khỏi tất cả các cài đặt và tùy chọn mới. Các cài đặt được thêm vào bởi các bản cập nhật trong tương lai vẫn sẽ được làm nổi bật.</string>
+  <string name="morphe_show_menu_icons_title">Hiện biểu tượng cài đặt Morphe</string>
+  <string name="morphe_settings_menu_copy_path">Đã sao chép: %s</string>
+  <string name="morphe_language_title">Ngôn ngữ thiết lập Morphe</string>
+  <string name="morphe_language_ai_hint">Sử dụng ứng dụng bằng ngôn ngữ khác với ngôn ngữ của điện thoại</string>
+  <string name="morphe_language_user_dialog_message">"Một số ngôn ngữ có thể bị thiếu hoặc chưa hoàn thiện.
+
+Bạn có thể yêu cầu thêm ngôn ngữ hoặc cải thiện bản dịch hiện tại bằng cách truy cập morphe.software/translate"</string>
+  <string name="morphe_language_DEFAULT">Ngôn ngữ ứng dụng</string>
+  <string name="morphe_pref_import_export_title">Nhập hoặc Xuất</string>
+  <string name="morphe_pref_import_export_summary">Nhập hoặc xuất các cài đặt Morphe</string>
+  <string name="morphe_settings_import_file">Nhập từ tệp</string>
+  <string name="morphe_settings_import_file_success">Đã nhập cài đặt thành công, bấm Lưu để áp dụng</string>
+  <string name="morphe_settings_import_file_failed">Không thể nhập cài đặt</string>
+  <string name="morphe_settings_export_file">Xuất ra tệp</string>
+  <string name="morphe_settings_export_file_success">Đã xuất cài đặt thành công</string>
+  <string name="morphe_settings_export_file_failed">Không thể xuất cài đặt</string>
+  <string name="morphe_settings_copy_too_large_title">Cài đặt quá lớn để sao chép</string>
+  <string name="morphe_settings_copy_too_large_message">"Cài đặt của bạn quá lớn để một số bàn phím có thể sao chép, và một phần cài đặt có thể bị mất.
+
+Xuất cài đặt ra tệp để lưu tất cả, hoặc sao chép mà không bao gồm các cài đặt lớn nhất."</string>
+  <string name="morphe_settings_copy_without_large">Sao chép không bao gồm phần lớn nhất</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Đã sao chép cài đặt, ngoại trừ: %s</string>
+  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
+  <string name="morphe_settings_about_component">Bản vá</string>
+  <string name="morphe_settings_about_version">Phiên bản</string>
+  <string name="morphe_settings_about_prerelease">Bản phát hành trước</string>
+  <string name="morphe_settings_about_update_available">Đã có bản cập nhật: %s</string>
+  <string name="morphe_settings_about_update_hint">Để cập nhật các bản vá, hãy sử dụng Morphe để vá lại ứng dụng này</string>
+  <string name="morphe_settings_about_links_header">Liên kết chính chủ</string>
+  <string name="morphe_settings_about_links_website">Trang web</string>
+  <string name="morphe_settings_about_links_donate">Ủng hộ</string>
+  <string name="morphe_settings_about_links_translations">Dịch thuật</string>
+  <string name="morphe_settings_about_links_dev_header_up_to_date">Đã cập nhật</string>
+  <string name="morphe_settings_about_contributors">Người đóng góp</string>
+  <!-- Periods the contributors are listed for, picked from a menu in the header -->
+  <string name="morphe_settings_about_contributors_all_time">Mọi thời điểm</string>
+  <string name="morphe_settings_about_contributors_6_months">6 tháng</string>
+  <string name="morphe_settings_about_contributors_3_months">3 tháng</string>
+  <!-- Spoken name of the button in the header that opens the menu of periods -->
+  <string name="morphe_settings_about_contributors_period_menu">Khoảng thời gian</string>
+  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
+  <string name="morphe_settings_about_contributors_count">%s người dùng</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s commit</string>
+  <string name="morphe_settings_about_contributor_commits">+%s commit</string>
+  <string name="morphe_settings_about_contributor_profile">Hồ sơ GitHub</string>
+  <!-- People who donate to Morphe -->
+  <string name="morphe_settings_about_supporters">Người ủng hộ</string>
+  <string name="morphe_settings_about_supporters_summary">Người ủng hộ trên Open Collective</string>
+  <string name="morphe_settings_about_supporters_become">Trở thành người ủng hộ</string>
+  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
+  <string name="morphe_settings_about_people_more">Và %s người khác</string>
+  <string name="morphe_settings_about_people_unavailable">Không thể tải danh sách</string>
+  <string name="morphe_settings_about_contributors_current">Hiện tại</string>
+  <string name="morphe_settings_about_contributors_prior">Trước đây</string>
+  <string name="morphe_settings_about_links_morphe">Đang phát triển</string>
+  <string name="morphe_settings_about_links_rvx">2022 &#8209; 2025</string>
+  <string name="morphe_settings_about_links_rv">2022 &#8209; 2025</string>
+  <string name="morphe_settings_about_links_vanced">2019 &#8209; 2022</string>
+  <string name="morphe_settings_about_links_licenses">Thông tin giấy phép</string>
+  <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_screen_title">Gỡ lỗi</string>
+  <string name="morphe_debug_screen_summary">Cấu hình các tùy chọn nhà phát triển nâng cao và nhật ký chẩn đoán</string>
+  <string name="morphe_debug_level_title">Nhật ký gỡ lỗi</string>
+  <string name="morphe_debug_level_entry_disabled">Đang tắt</string>
+  <string name="morphe_debug_level_entry_debug">Gỡ lỗi</string>
+  <string name="morphe_debug_level_entry_verbose">Chi tiết</string>
+  <string name="morphe_debug_toast_on_error_title">Hiện thông báo ngắn về lỗi Morphe</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Tắt thông báo lỗi sẽ ẩn mọi thông báo lỗi từ Morphe.
+
+Bạn sẽ không được thông báo khi xảy ra lỗi bất ngờ"</string>
+  <string name="morphe_debug_export_logs_title">Nhật ký gỡ lỗi</string>
+  <string name="morphe_debug_export_logs_summary">Xuất nhật ký gỡ lỗi của Morphe</string>
+  <string name="morphe_debug_export_logs_success">Đã xuất nhật ký gỡ lỗi thành công</string>
+  <string name="morphe_debug_export_logs_failed">Không thể xuất nhật ký gỡ lỗi</string>
+  <string name="morphe_debug_logs_search_hint">Tìm kiếm nhật ký gỡ lỗi…</string>
+  <string name="morphe_debug_logs_disabled">Tính năng ghi nhật ký gỡ lỗi đang tắt</string>
+  <string name="morphe_debug_logs_none_found">Không tìm thấy nhật ký gỡ lỗi</string>
+  <string name="morphe_debug_logs_copied_to_clipboard">Đã sao chép nhật ký gỡ lỗi</string>
+  <string name="morphe_debug_logs_failed_to_export">Không thể xuất nhật ký gỡ lỗi: %s</string>
+  <string name="morphe_debug_logs_clear_toast">Đã xóa nhật ký gỡ lỗi</string>
+  <string name="morphe_debug_feature_flags_manager_title">Trình quản lý cờ tính năng</string>
+  <string name="morphe_debug_feature_flags_manager_summary">Quản lý các cờ tính năng boolean</string>
+  <string name="morphe_debug_feature_flags_manager_search_hint">Tìm kiếm cờ tính năng…</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_inactive">Không hoạt động (%s)</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_active">Hoạt động (%s)</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_blocked">Đã chặn (%s)</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_forced">Ép buộc (%s)</string>
+  <string name="morphe_debug_feature_flags_manager_action_force_on">Ép bật</string>
+  <string name="morphe_debug_feature_flags_manager_action_force_off">Chặn</string>
+  <string name="morphe_debug_feature_flags_manager_toast_saved">Đã lưu cờ tính năng</string>
+  <string name="morphe_debug_feature_flags_manager_toast_reset">Đã đặt lại cờ tính năng</string>
+  <string name="morphe_debug_feature_flags_manager_toast_copied">Đã sao chép cờ tính năng vào bảng nhớ tạm</string>
+  <string name="morphe_debug_feature_flags_manager_toast_no_flags">Khởi động lại ứng dụng để sử dụng cài đặt này</string>
+  <string name="morphe_debug_feature_flags_manager_import_export_title">Xuất và nhập</string>
+  <string name="morphe_debug_feature_flags_manager_import_success">Đã nhập %s cờ tính năng</string>
+  <string name="morphe_debug_feature_flags_manager_import_failed">Không tìm thấy cờ tính năng nào</string>
+  <string name="morphe_debug_feature_flags_manager_export_file_success">Đã xuất các cờ tính năng thành công</string>
+  <string name="morphe_debug_feature_flags_manager_export_file_failed">Không xuất được cờ tính năng</string>
+  <string name="morphe_debug_feature_flags_manager_import_file_success">Đã tải các cờ tính năng, chạm Lưu để áp dụng</string>
+  <string name="morphe_debug_feature_flags_manager_import_file_failed">Không đọc được tệp</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_title">Tìm kiếm nhị phân</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_start_message">"Tìm xem cờ tính năng nào gây ra hành vi của ứng dụng.
+
+Một nửa trong số %s cờ tính năng sẽ bị chặn và sau mỗi lần khởi động lại, bạn cho biết hành vi đó có còn xuất hiện hay không.
+
+Hãy tái hiện hành vi đó một lần trước khi bắt đầu, nếu không các cờ tính năng mà ứng dụng chưa yêu cầu sẽ không có trong quá trình tìm kiếm"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_start_button">Bắt đầu</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_no_candidates">"Không có cờ tính năng nào để tìm kiếm.
+
+Chỉ các cờ tính năng mà ứng dụng đã yêu cầu và hiện không bị ép bật mới có thể dùng trong tìm kiếm nhị phân"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_status">"Bước %1$s
+
+Còn lại %2$s cờ tính năng, %3$s trong số đó bị chặn ở bước này.
+
+Khởi động lại ứng dụng, kiểm tra xem hành vi đó có còn xuất hiện hay không, rồi trả lời bên dưới"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_in_progress">Đang tìm kiếm cờ tính năng</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_present">Hành vi vẫn xuất hiện</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_absent">Hành vi không còn xuất hiện</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_cancel">Hủy tìm kiếm nhị phân</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_canceled">Đã hủy tìm kiếm nhị phân</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_found">"Cờ tính năng %s gây ra hành vi này.
+
+Cờ này hiện đã bị chặn"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_exhausted">"Không thể tìm thấy cờ tính năng nào.
+
+Hành vi của ứng dụng có vẻ không do một cờ tính năng điều khiển"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_exhausted_multiple">"Không thể tìm ra một cờ tính năng duy nhất.
+
+Hành vi đã biến mất trước đó trong quá trình tìm kiếm, vì vậy có thể có nhiều cờ liên quan hoặc một trong các câu trả lời đã sai"</string>
+  <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
+  <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Cấu hình các tùy chọn MicroG</string>
+  <string name="microg_settings_ai_hint">Quản lý đăng nhập tài khoản Google, GmsCore và cài đặt thông báo đẩy trong nền</string>
+  <string name="microg_settings_summary">Mở cài đặt microG</string>
+  <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
+  <string name="gms_core_toast_not_installed_message">microG chưa được cài đặt. Hãy cài đặt nó đi</string>
+  <string name="gms_core_dialog_title">Yêu cầu thực hiện</string>
+  <string name="gms_core_dialog_outdated_message">"Phiên bản MicroG v%1$s của bạn đã cũ và có thể gây ra sự cố.
+
+Vui lòng cập nhật MicroG lên phiên bản mới nhất v%2$s"</string>
+  <string name="gms_core_dialog_ignore_text">Bỏ qua</string>
+  <string name="gms_core_dialog_conflict_message">"Phiên bản MicroG đã cài đặt không được Morphe khuyến nghị:
+
+%s
+
+Nhấn để gỡ cài đặt, sau đó mở lại ứng dụng này và cài đặt MicroG RE"</string>
+  <string name="gms_core_dialog_uninstall_text">Gỡ</string>
+  <!-- "Don't kill my app" should be kept in English and not translated -->
+  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"microG không có quyền chạy nền.
+
+Hãy làm theo hướng dẫn \"Don't kill my app\" dành cho điện thoại của bạn và áp dụng các bước đó cho cài đặt microG.
+
+Điều này cần thiết để ứng dụng hoạt động"</string>
+  <string name="gms_core_dialog_open_website_text">Mở trang web</string>
+  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Bạn cần tắt tối ưu hóa pin để tránh phát sinh lỗi.
+
+Đừng lo, tắt tối ưu hóa pin cho microG sẽ không làm hao pin hơn.
+
+Bấm tiếp tục để tắt tối ưu hóa"</string>
+  <string name="morphe_gms_core_battery_optimization_dialog_title">Hiện hộp thoại tối ưu hóa pin MicroG</string>
+  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Tắt tùy chọn này sẽ ẩn thông báo tối ưu hoá pin cho MicroG.
+
+Nếu bạn vẫn chưa tắt tối ưu hóa pin, một số lỗi có thể xẩy ra như:
+• Ứng dụng tự tắt bất chợt
+• Không nhận được thông báo
+• Không phát được trong nền"</string>
+  <string name="morphe_gms_core_remote_auth_title">Đăng nhập vào các ứng dụng Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Cho phép đăng nhập vào các ứng dụng Google khác thông qua MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Yêu cầu cập nhật lên MicroG-RE mới nhất</string>
+  <!-- misc.sharesheet.openSystemShareSheetPatch -->
+  <string name="morphe_open_system_share_sheet_title">Mở bảng chia sẻ của hệ thống</string>
+  <string name="morphe_open_system_share_sheet_summary">Mở bảng chia sẻ của hệ thống thay vì bảng chia sẻ của ứng dụng khi chia sẻ</string>
+  <!-- misc.gms.linkHandlingPatch -->
+  <string name="morphe_link_handling_title">Xử lý liên kết ứng dụng</string>
+  <string name="morphe_link_handling_summary">Cấu hình liên kết mở trong ứng dụng này</string>
+  <string name="morphe_link_handling_step1_title">Bước 1: Tắt liên kết ứng dụng gốc</string>
+  <string name="morphe_link_handling_step1_message">Mở cài đặt của ứng dụng gốc và tắt tất cả các liên kết miền</string>
+  <string name="morphe_link_handling_step2_title">Bước 2: Bật liên kết ứng dụng đã vá</string>
+  <string name="morphe_link_handling_step2_message">Mở cài đặt của ứng dụng đã vá và bật tất cả các liên kết miền</string>
+  <string name="morphe_link_handling_open">Mở cài đặt</string>
+  <!-- misc.checks.experimentalAppNoticePatch -->
+  <string name="morphe_experimental_app_version_dialog_title">🚨 Cảnh báo thử nghiệm 🚨</string>
+  <string name="morphe_experimental_app_version_dialog_message">"Bạn đang dùng phiên bản thử nghiệm là &lt;b&gt;%1$s&lt;/b&gt; ⚠️
+&lt;br/&gt;&lt;br/&gt;
+🔧 Ứng dụng có thể hoạt động không ổn định hoặc gặp lỗi không xác định, vì các bản vá chưa được tinh chỉnh cho phiên bản này.
+&lt;br/&gt;&lt;br/&gt;
+Nếu bạn muốn có trải nghiệm ổn định và ít lỗi, thì hãy &lt;b&gt;gỡ cài đặt&lt;/b&gt; phiên bản này và  vá phiên bản đề xuất là &lt;b&gt;%2$s&lt;/b&gt; ✅"</string>
+  <string name="morphe_experimental_app_version_dialog_confirm">⚠️ Tôi muốn thử</string>
+  <string name="morphe_experimental_app_version_dialog_open_homepage">✅ Thôi ổn định vậy</string>
+  <!-- misc.announcements.patchesUpdateNoticePatch -->
+  <string name="morphe_patches_update_notice_title">Hiển thị thông báo trong ứng dụng cho các bản cập nhật vá lỗi</string>
+  <string name="morphe_patches_update_notice_entry_off">Tắt</string>
+  <string name="morphe_patches_update_notice_entry_stable">Các bản phát hành ổn định</string>
+  <string name="morphe_patches_update_notice_entry_dev">Các bản phát hành ổn định và dev</string>
+  <string name="morphe_patches_update_notice_dialog_title">Đã có bản vá mới</string>
+  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (hiện tại: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_features">✨ Tính năng mới</string>
+  <string name="morphe_patches_update_notice_dialog_fixes">🐛 Sửa lỗi</string>
+  <string name="morphe_patches_update_notice_dialog_other">🚀 Các thay đổi khác</string>
+  <string name="morphe_patches_update_notice_dialog_more">…và %s mục khác</string>
+  <string name="morphe_patches_update_notice_dialog_dismiss">Kệ</string>
+  <!-- misc.crashlog.crashLogPatch -->
+  <string name="morphe_crash_log_saved_documents">Đã lưu nhật ký sự cố vào tài liệu người dùng: %s</string>
+  <string name="morphe_crash_log_saved">Đã lưu nhật ký sự cố: %s</string>
+  <!-- Default video quality of YouTube, YouTube Music and Reddit -->
+  <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
+  <string name="morphe_video_quality_default_entry_1">Tự động</string>
+  <string name="morphe_video_quality_default_wifi_title">Chất lượng video mặc định trên mạng Wi-Fi</string>
+  <string name="morphe_video_quality_default_mobile_title">Chất lượng video mặc định trên mạng di động</string>
+  <!-- Shared strings -->
+  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
+  <string name="morphe_about_screen_title">Giới thiệu</string>
+  <string name="morphe_ads_screen_title">Quảng cáo</string>
+  <string name="morphe_misc_screen_title">Khác</string>
+  <string name="morphe_navigation_bar_screen_title">Thanh điều hướng</string>
+  <string name="morphe_post_buttons_screen_title">Các nút bài viết</string>
+  <string name="morphe_custom_branding_icon_title">Biểu tượng ứng dụng</string>
+  <string name="morphe_download">Tải về</string>
+  <string name="morphe_hide_create_button_title">Ẩn nút Tạo</string>
+  <string name="morphe_hide_post_comment_button_title">Ẩn nút Bình luận</string>
+  <string name="morphe_sanitize_sharing_links_summary">Xóa các tham số theo dõi khỏi liên kết được chia sẻ</string>
+  <string name="morphe_sanitize_sharing_links_title">Rút gọn liên kết chia sẻ</string>
+  <string name="morphe_settings_add">Thêm</string>
+  <string name="morphe_settings_clear">Xóa</string>
+  <string name="morphe_settings_close">Đóng</string>
+  <string name="morphe_settings_continue">Tiếp</string>
+  <string name="morphe_settings_copy">Sao chép</string>
+  <string name="morphe_settings_delete">Xoá</string>
+  <string name="morphe_settings_remove">Xóa</string>
+  <string name="morphe_settings_update">Cập nhật</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Mô tả điều bạn muốn</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini sẽ tìm các cài đặt phù hợp cho bạn</string>
+  <string name="morphe_settings_assistant_summary_search">Tìm các cài đặt phù hợp bằng cách mô tả chúng</string>
+  <string name="morphe_settings_assistant_summary_local">Tìm kiếm AI trên điện thoại tìm thấy các cài đặt theo ý muốn của bạn</string>
+  <string name="morphe_settings_assistant_suggestions">Gợi ý từ AI</string>
+  <string name="morphe_settings_assistant_best_matches">Kết quả phù hợp nhất</string>
+  <string name="morphe_settings_ai_search_type_title">Tìm kiếm AI</string>
+  <string name="morphe_settings_ai_search_type_entry_none">Tìm kiếm không dùng AI</string>
+  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano không được hỗ trợ trên thiết bị này</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Tìm cài đặt bằng cách mô tả điều bạn muốn. Sử dụng Gemini Nano trên thiết bị</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Tìm cài đặt bằng cách mô tả điều bạn muốn. Sử dụng Gemma AI trên thiết bị</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">Tìm kiếm AI khả dụng trên các điện thoại mới hơn</string>
+  <string name="morphe_settings_ai_search_delete_title">Xóa bản tải xuống tìm kiếm AI?</string>
+  <string name="morphe_settings_ai_search_delete_message">Giải phóng %s. Nếu bạn chọn lại Gemma Embeddings, nó sẽ được tải lại qua Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Xoá</string>
+  <string name="morphe_settings_ai_search_delete_keep">Giữ lại</string>
+  <string name="morphe_settings_assistant_downloading">Đang chuẩn bị Gemini… %s%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Đang chuẩn bị Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Đang tìm trong %s…</string>
+  <string name="morphe_settings_assistant_unavailable">Câu trả lời thông minh yêu cầu điện thoại có Gemini Nano. Đang sử dụng tìm kiếm để thay thế</string>
+  <string name="morphe_settings_assistant_unavailable_download">Điện thoại này không có Gemini Nano. Hãy tải xuống Tìm kiếm AI để tìm cài đặt theo ý muốn của bạn hoặc tiếp tục sử dụng tìm kiếm theo từ khóa</string>
+  <string name="morphe_settings_assistant_model_failed">Không thể khởi động Tìm kiếm AI trên điện thoại này. Thay vào đó sẽ sử dụng tìm kiếm theo từ khóa</string>
+  <string name="morphe_settings_assistant_model_download">Tải xuống Tìm kiếm AI</string>
+  <string name="morphe_settings_assistant_model_download_title">Tải xuống Tìm kiếm AI?</string>
+  <string name="morphe_settings_assistant_model_download_message">Tìm kiếm AI tìm cài đặt theo ý muốn của bạn, không chỉ dựa trên những từ bạn nhập. Tính năng này tải xuống %s một lần và chạy trên điện thoại của bạn, vì vậy nội dung bạn nhập sẽ không bao giờ rời khỏi thiết bị.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Tải về</string>
+  <string name="morphe_settings_assistant_model_cancel">Hủy tải xuống</string>
+  <string name="morphe_settings_assistant_model_downloading">Đang tải xuống tìm kiếm AI… %s%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Đang kiểm tra bản tải xuống…</string>
+  <string name="morphe_settings_assistant_model_loading">Đang khởi động tìm kiếm AI…</string>
+  <string name="morphe_settings_assistant_model_indexing">Đang chuẩn bị tìm kiếm AI… %s%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Tải xuống thất bại. Vui lòng kiểm tra kết nối và thử lại.</string>
+  <string name="morphe_settings_assistant_model_no_space">Không đủ dung lượng lưu trữ. Bản tải xuống cần %s trống.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe chưa thể thực hiện điều đó</string>
+  <string name="morphe_settings_assistant_reason_match">Khớp với “%s”</string>
+  <string name="morphe_settings_assistant_linked_reason">Được nhắc đến bởi %s ở trên</string>
+  <string name="morphe_settings_assistant_more">Các cài đặt khác có thể hữu ích</string>
+  <string name="morphe_settings_assistant_builtin_header">Trong cài đặt riêng của %s</string>
+  <string name="morphe_settings_assistant_builtin_help">Nhấn để mở cài đặt của %s, sau đó đi theo đường dẫn.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, mở cài đặt %2$s</string>
+</resources>

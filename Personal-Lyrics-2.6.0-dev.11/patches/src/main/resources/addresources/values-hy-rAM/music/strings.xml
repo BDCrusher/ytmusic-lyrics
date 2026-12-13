@@ -1,0 +1,1445 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+        <string name="summary_key">First \'item\' text\nSecond \"item\" text</string>
+
+    Good:
+        <string name="summary_key">"First 'item' text
+Second \"item\" text"</string>
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.androidauto.androidAutoPatch -->
+  <string name="morphe_music_android_auto_last_played">Վերջին նվագվածը</string>
+  <string name="morphe_music_android_auto_subscriptions">Բաժանորդագրություններ</string>
+  <string name="morphe_music_android_auto_other_results">Այլ արդյունքներ</string>
+  <string name="morphe_music_android_auto_uploaded_songs">Վերբեռնված երգեր</string>
+  <string name="morphe_music_android_auto_uploaded_albums">Վերբեռնված ալբոմներ</string>
+  <string name="morphe_music_android_auto_uploaded_artists">Վերբեռնված կատարողներ</string>
+  <!-- app.morphe.patches.music.interaction.jam -->
+  <string name="morphe_music_jam_update_host_controls">Թարմացրեք հոսթի Jam փաչը՝ դադարեցման և վերսկսման ֆունկցիաներն օգտագործելու համար</string>
+  <string name="morphe_music_jam_probe_title">Jam հերթի կիսում</string>
+  <string name="morphe_music_jam_probe_ai_hint">Լսե՛ք ընկերների հետ միասին մոտակա սարքերի միջոցով և կիսվե՛ք մեկ ընտվացման ցուցակով Wi-Fi-ի միջոցով</string>
+  <string name="morphe_music_jam_probe_summary">Ստեղծեք կամ միացեք մոտակա Jam-ին և խմբագրեք դրա հերթը Jam Layer-ի միջոցով</string>
+  <string name="morphe_music_jam_enabled_title">Միացրեք Jam հերթի կիսումը</string>
+  <string name="morphe_music_jam_enabled_summary">Միացնում է Jam ինտեգրումը YouTube Music-ի վերագործարկումից հետո</string>
+  <string name="morphe_music_jam_download_title">Ներբեռնեք Jam Layer-ը աշխատանքի սկսելու համար</string>
+  <string name="morphe_music_jam_download_summary">Բացել Jam Layer-ի վերջին թողարկումը ձեր բրաուզերում</string>
+  <string name="morphe_music_jam_controls_title">Jam-ի կառավարման գործիքները</string>
+  <string name="morphe_music_jam_controls_summary">Հյուրընկալել կամ միանալ մոտակա Jam-ին և կառավարել սեսիան</string>
+  <string name="morphe_music_jam_companion_package_title">Jam Layer փաթեթ</string>
+  <string name="morphe_music_jam_companion_package_summary">Ընտրեք տեղադրված ուղեկից հավելվածը, որն օգտագործվում է մոտակա հերթի կիսման համար</string>
+  <string name="morphe_music_jam_package_message">Օգտագործել տեղադրված ուղեկից փաթեթը: Զուգակցումը պահանջում է ձեր հաստատումը և տեղային հնարավորությունների տոկեն</string>
+  <string name="morphe_music_jam_wifi_title">Միացնե՞լ Wi-Fi-ն։</string>
+  <string name="morphe_music_jam_wifi_message">Միացրեք Wi-Fi-ն, ապա փորձեք նորից սկսել կամ միանալ Jam-ին</string>
+  <string name="morphe_music_jam_wifi_settings">Բացել Wi-Fi կարգավորումները</string>
+  <string name="morphe_music_jam_use_package">Օգտագործել փաթեթը</string>
+  <string name="morphe_music_jam_invalid_package">Մուտքագրեք Android փաթեթի գործող անվանում</string>
+  <string name="morphe_music_jam_package_saved">Փաթեթը պահպանված է: Միացնելու համար կարգավորեք Jam Layer-ը</string>
+  <string name="morphe_music_jam_disconnected">Jam-ի կապը խզված է</string>
+  <string name="morphe_music_jam_enable_layer_first">Նախ միացրեք Jam Layer-ը</string>
+  <string name="morphe_music_jam_enable_patch_first">Միացրեք Jam հերթի կիսումը կարգավորումներում, ապա վերագործարկեք YouTube Music-ը</string>
+  <string name="morphe_music_jam_install_layer_first">Նախ տեղադրեք ընտրված Jam Layer փաթեթը</string>
+  <string name="morphe_music_jam_join_hint">Մուտքագրեք հոստի վրա ցուցադրված կոդը: Wi-Fi Aware-ը կարող է միացնել մոտակա սարքերը, նույնիսկ եթե նրանց LAN-երը տարբեր են</string>
+  <string name="morphe_music_jam_join_with_code">Միացեք կոդով</string>
+  <string name="morphe_music_jam_join">Միանալ</string>
+  <string name="morphe_music_jam_scan_qr">Սկանավորել QR-ը</string>
+  <string name="morphe_music_jam_invalid_invite">Մուտքագրեք ութնիշանոց կոդը կամ տեղադրեք հրավերը</string>
+  <string name="morphe_music_jam_join_your_jam">Միացեք ձեր Jam-ին</string>
+  <string name="morphe_music_jam_code_clip">Jam-ի կոդ</string>
+  <string name="morphe_music_jam_show_qr">Ցույց տալ QR-ը</string>
+  <string name="morphe_music_jam_done">Պատրաստ է</string>
+  <string name="morphe_music_jam_invite_title">Հրավիրեք ձեր Jam-ին</string>
+  <string name="morphe_music_jam_invite_message">Սկանավորեք՝ միանալու և խմբագրելու այս հերթը: Jam-ի ավարտը չեղարկում է հրավերը</string>
+  <string name="morphe_music_jam_copy_link">Պատճենել հղումը</string>
+  <string name="morphe_music_jam_invitation_clip">Jam-ի հրավեր</string>
+  <string name="morphe_music_jam_reconnecting_toast">Jam-ը վերամիանում է. փորձեք նորից մի փոքր ուշ</string>
+  <string name="morphe_music_jam_added_to_jam">Ավելացված է Jam-ին</string>
+  <string name="morphe_music_jam_unavailable_toast">Jam-ը հասանելի չէ. տրեկը չավելացվեց</string>
+  <string name="morphe_music_jam_your_jam">Ձեր Jam-ը</string>
+  <string name="morphe_music_jam_listening_together">Լսում ենք միասին</string>
+  <string name="morphe_music_jam_joining_jam">Միանում ենք Jam-ին</string>
+  <string name="morphe_music_jam_listen_together">Լսել միասին</string>
+  <string name="morphe_music_jam_updating">Թարմացվում է Jam-ը…</string>
+  <string name="morphe_music_jam_finding_host">Փնտրում ենք ձեր հոսթը Wi-Fi-ում…</string>
+  <string name="morphe_music_jam_waiting_people">Սպասում ենք մարդկանց</string>
+  <string name="morphe_music_jam_one_connected">%s մարդ միացավ</string>
+  <string name="morphe_music_jam_many_connected">%s մարդ միացան</string>
+  <string name="morphe_music_jam_code_expires">Մուտքագրեք այս կոդը մոտակայ սարքի վրա: Wi-Fi Aware-ը աշխատում է առանձին տեղային ցանցերի միջև, եթե այն աջակցվում է: Ժամկետը լրանում է %s րոպեի ընթացքում</string>
+  <string name="morphe_music_jam_seek_to">Տեղափոխվել %s-ի?</string>
+  <string name="morphe_music_jam_edits_open">Խմբագրումները բաց են</string>
+  <string name="morphe_music_jam_edits_locked">Խմբագրումները արգելափակված են</string>
+  <string name="morphe_music_jam_connected_aware">Միացված է Wi-Fi Aware-ի միջոցով</string>
+  <string name="morphe_music_jam_connected_wifi">Միացված է Wi-Fi-ի միջոցով</string>
+  <string name="morphe_music_jam_connected_bluetooth">Միացված է Bluetooth-ի միջոցով</string>
+  <string name="morphe_music_jam_unsupported">Չի աջակցվում Jam-ի ժամանակ</string>
+  <string name="morphe_music_jam_cancelled">Միացումը չեղարկվեց</string>
+  <string name="morphe_music_jam_reconnecting_host">Վերամիացում ձեր հոսթին…</string>
+  <string name="morphe_music_jam_share_prompt">Կիսվեք հերթով: Թույլ տվեք բոլորին ավելացնել երգեր</string>
+  <string name="morphe_music_jam_invite_people">Հրավիրել մարդկանց</string>
+  <string name="morphe_music_jam_guest_edits">Հյուրերը կարող են խմբագրել հերթը</string>
+  <string name="morphe_music_jam_end_jam">Ավարտել Jam-ը</string>
+  <string name="morphe_music_jam_participant_help">Հոսթը միացնում է երաժշտությունը: Ավելացրեք, տեղափոխեք կամ հեռացրեք երգերը անմիջապես YouTube Music-ի հերթում</string>
+  <string name="morphe_music_jam_joining_help">Պահեք երկու սարքերն էլ մոտ: Դուք կարող եք չեղարկել, մինչ մենք փնտրում ենք հոսթին</string>
+  <string name="morphe_music_jam_cancel_joining">Չեղարկել միացումը</string>
+  <string name="morphe_music_jam_leave_jam">Լքել Jam-ը</string>
+  <string name="morphe_music_jam_start_jam">Սկսել Jam</string>
+  <string name="morphe_music_jam_setup_layer">Կարգավորել Jam Layer-ը</string>
+  <string name="morphe_music_jam_details">Մանրամասներ</string>
+  <string name="morphe_music_jam_open">Բացել</string>
+  <string name="morphe_music_jam_loading_song_options">Բեռնվում են երգի տարբերակները...</string>
+  <string name="morphe_music_jam_song_options_unavailable">Երգի տարբերակները հասանելի չեն. փորձեք նորից</string>
+  <string name="morphe_music_jam_song_options_failed">Չհաջողվեց բացել երգի տարբերակները</string>
+  <string name="morphe_music_jam_no_browser">Jam Layer-ը ներբեռնելու համար բրաուզեր հասանելի չէ</string>
+  <string name="morphe_music_jam_waiting_host_queue">Սպասում ենք հոսթի հերթին</string>
+  <string name="morphe_music_jam_open_song_first">Նախ բացեք երգը YouTube Music-ում</string>
+  <string name="morphe_music_jam_play_on_host">Նվագարկել հոսթի վրա</string>
+  <string name="morphe_music_jam_quit_and_play">Դուրս եկեք Jam-ից և նվագեք տեղում</string>
+  <string name="morphe_music_jam_play_next">Նվագել հաջորդը Jam-ում</string>
+  <string name="morphe_music_jam_add_to_queue">Ավելացնել Jam-ի հերթի մեջ</string>
+  <string name="morphe_music_jam_play_track">Նվագել Jam-ի այս թրեքը</string>
+  <string name="morphe_music_jam_choose_playback">Ընտրեք, թե որտեղ նվագել</string>
+  <string name="morphe_music_jam_move_host_here">Տեղափոխել հոսթին այստեղ</string>
+  <string name="morphe_music_jam_seek_not_ready">Երգը պատրաստ չէ փոխադրման համար</string>
+  <string name="morphe_music_jam_queue_changed_gesture">Հերթը փոփոխվել է, փորձեք ժեստը նորից</string>
+  <!-- layout.branding.customBrandingPatch -->
+  <!-- layout.branding.header.changeHeaderPatch -->
+  <string name="morphe_header_logo_entry_1">Լռելյայն</string>
+  <string name="morphe_header_logo_entry_3">Անհատական</string>
+  <!-- misc.album.albumMusicVideoPatch -->
+  <string name="morphe_music_play_album_songs_title">Նվագարկել ալբոմի աուդիո թրեքները</string>
+  <string name="morphe_music_play_album_songs_summary">Նվագարկել ալբոմի երգերը՝ երգերի տեսահոլովակների փոխարեն</string>
+  <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
+  <string name="morphe_music_enable_audio_video_switch_title">Միացնել աուդիո/վիդեո փոխարկիչը</string>
+  <string name="morphe_music_enable_audio_video_switch_summary">Փորձեք փոխել աուդիո տրեկի տարբերակը և պաշտոնական երաժշտական տեսահոլովակը</string>
+  <string name="morphe_music_auto_song_version_title">Միշտ նվագարկել երգի տարբերակը</string>
+  <string name="morphe_music_auto_song_version_summary">Հերթի պաշտոնական երաժշտական հոլովակները փոխարինում է համապատասխան երգով: Պահանջում է հավելվածի «Չնվագարկել երաժշտական հոլովակներ» կարգավորումը միացնված լինի: Առանց ճշգրիտ համընկնման գրկերը մնում են անփոփոխ</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_external_downloader_menu_title">Օգտագործել արտաքին ներբեռնիչ «Ներբեռնում» մենյուի համար</string>
+  <string name="morphe_external_downloader_menu_summary">Մենյուների «Ներբեռնում» տարբերակը փոխարենը կբացի ձեր արտաքին ներբեռնիչը</string>
+  <string name="morphe_download_force_4k_summary">Պահպանում է 1440p և 4K ներբեռնումները, նույնիսկ եթե YouTube Music-ը որոշի, որ այս սարքը չի կարող նվագարկել դրանք</string>
+  <string name="morphe_music_sync_in_app_downloads_title">Ցուցադրել ներբեռնված երգերը</string>
+  <string name="morphe_music_sync_in_app_downloads_summary">Երգերի մենյուներում ներբեռնված երգերի համար ցուցադրվում է \"Ներբեռնված է\", իսկ \"Ներբեռնելը\" հարցնում է ներբեռնված երգը հեռացնելու մասին</string>
+  <string name="morphe_export_download_folder_title">Արտահանել ներբեռնումները</string>
+  <string name="morphe_export_download_folder_summary">"Արտահանեք հավելվածում պահպանված երգերը և տեսանյութերը ձեր սարքի հիշողության մեջ՝ օգտագործելով ներբեռնումների լողացող ընտրացանկը: Հպեք՝ արտահանման թղթապանակը փոխելու համար
+
+Արտահանման թղթապանակ՝ %s"</string>
+  <string name="morphe_export_download_started">Ներբեռնման արտահանում</string>
+  <string name="morphe_export_download_progress">Ներբեռնման արտահանում. %s%%</string>
+  <string name="morphe_export_download_notification_channel">Ներբեռնումների արտահանում</string>
+  <string name="morphe_export_download_saved">Ներբեռնումը արտահանված է դեպի %s</string>
+  <string name="morphe_export_download_failed">Չհաջողվեց արտահանել ներբեռնումը</string>
+  <string name="morphe_export_video_download_load_failed">Չհաջողվեց բեռնել ներբեռնման ձևաչափերը</string>
+  <string name="morphe_export_video_download_in_progress">Արդեն ներբեռնվում է</string>
+  <string name="morphe_export_video_download_started">Ներբեռնվում է</string>
+  <string name="morphe_export_video_download_progress">Ներբեռնվում է. %s%%</string>
+  <string name="morphe_export_video_download_canceled">Ներբեռնումը չեղարկվեց</string>
+  <string name="morphe_export_video_download_failed">Չհաջողվեց ներբեռնել</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Ալբոմները և пլեյլիստները չեն կարող արտահանվել փաստաթղթերի մեջ: Փոխարենը ներբեռնեք յուրաքանչյուր երգ առանձին</string>
+  <string name="morphe_export_download_all_flyout_title">Արտահանել ամենը սարքի մեջ</string>
+  <string name="morphe_export_download_all_started">Բոլոր ներբեռնումների արտահանում</string>
+  <string name="morphe_export_download_all_title">Բոլոր ներբեռնումները</string>
+  <string name="morphe_export_download_playlist_started">Ներբեռնումների արտահանում</string>
+  <string name="morphe_export_download_all_running">Ներբեռնումներն արդեն արտահանվում են</string>
+  <string name="morphe_export_download_all_saved">Արտահանվեց %2$s ներբեռնումներից %1$s-ը դեպի %3$s</string>
+  <!-- misc.medianotification.mediaNotificationControlsPatchMusic -->
+  <string name="morphe_music_replace_shuffle_with_loop_button_title">Փոխարինել Խառնել կոճակը Կրկնել կոճակով</string>
+  <string name="morphe_music_replace_shuffle_with_loop_button_summary">Ցուցադրում է Կրկնել կոճակը Խառնել կոճակի փոխարեն մեդիայի ծանուցման և կողպեքի էկրանում</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_music_screen_04_lyrics_title">Բառեր</string>
+  <string name="morphe_advanced_screen_title">Ընդլայնված</string>
+  <string name="morphe_music_app_language_title">YouTube Music-ի լեզուն</string>
+  <string name="morphe_music_app_language_summary_default">Համակարգի լեզուն</string>
+  <string name="morphe_music_app_language_summary_unsupported">Պահանջվում է Android 13 կամ ավելի նոր տարբերակ</string>
+  <!-- ad.hideAdsPatch -->
+  <string name="morphe_music_hide_get_premium_label_title">Թաքցնել \"Ձեռքբերեք Music Premium\" պիտակը</string>
+  <string name="morphe_music_hide_music_premium_promotions_title">Թաքցնել Music Premium գովազդները</string>
+  <!-- layout.hide.general.hideLayoutComponentsPatch -->
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Թաքցնել \"Խնդրել երաժշտություն\" դիպակը</string>
+  <string name="morphe_music_hide_podcast_episode_download_button_summary">Թաքցնում է «Ներբեռնել» կոճակը պոդկաստ ծրագրում</string>
+  <string name="morphe_music_hide_explore_shelf_title">Թաքցնել «Բացահայտել» դարակը</string>
+  <string name="morphe_music_hide_filter_bar_title">Թաքցնել զտիչների տողը</string>
+  <string name="morphe_music_hide_filter_bar_ai_hint">Հեռացնում է տրամադրության և գործունեության չիպերի տողը գլխավոր թեյլի վերևում</string>
+  <string name="morphe_music_hide_grid_shelves_title">Թաքցնել ցանցային դարակները</string>
+  <string name="morphe_music_hide_grid_shelves_ai_hint">Հեռացնում է բազմասյուն քարտային բաժինները գլխավոր և բրաուզեր թեյլերից</string>
+  <string name="morphe_music_hide_new_button_title">Թաքցնել «Նոր» կոճակը</string>
+  <string name="morphe_music_hide_new_button_summary">Թաքցնում է «Նոր» կոճակը «Գրադարան» ներդիրում</string>
+  <string name="morphe_music_hide_list_shelves_title">Թաքցնել ցուցակային դարակները</string>
+  <string name="morphe_music_hide_list_shelves_ai_hint">Հեռացնում է երգերի և փլեյլիստերի ուղղահայաց տողերը գլխավոր էջի և բրաուզերի ֆիդերից</string>
+  <string name="morphe_music_hide_lyrics_panel_category_title">Տեքստերի վահանակ</string>
+  <string name="morphe_music_hide_new_from_shelf_title">Թաքցնել «Նորություններ» դարակը</string>
+  <string name="morphe_music_hide_playlist_shelves_title">Թաքցնել плейլիստերի դարակները</string>
+  <string name="morphe_music_hide_speed_dial_shelf_title">Թաքցնել \"Արագ հավաքման\" դարակը</string>
+  <string name="morphe_music_hide_speed_dial_shelf_ai_hint">Հեռացնում է սիրված երգերի և արտիստների արագ ընտրության ցանցը գլխավոր էջի վերևում</string>
+  <string name="morphe_music_hide_you_may_also_like_section_title">Թաքցնել «Ձեզ դուր կարող է գալ նաև» բաժինը</string>
+  <string name="morphe_music_hide_your_downloads_shelf_title">Թաքցնել \"Ձեր ներբեռնումները\" դիպակը</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Թաքցնել Աուդիո / Վիդեո փոխանցիչը</string>
+  <string name="morphe_music_hide_repeat_button_title">Թաքցնել \"Կրկնել\" կոճակը</string>
+  <string name="morphe_music_hide_shuffle_button_title">Թաքցնել \"Խառնել\" կոճակը</string>
+  <string name="morphe_music_hide_comments_context_title">Թաքցնել համատեքստի հաղորդագրությունը</string>
+  <!-- interaction.crossfade.crossfadePatch -->
+  <string name="morphe_music_crossfade_screen_title">Crossfade</string>
+  <string name="morphe_music_crossfade_screen_summary">Հարթ կերպով միացրեք տրեկները միմյանց</string>
+  <string name="morphe_music_crossfade_enabled_title">Միացնել crossfade-ը</string>
+  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
+  <string name="morphe_music_crossfade_enabled_summary_unavailable">Crossfade-ն օգտագործելու համար փոխեք \"Spoof video streams\"-ի \"Default client\"-ը \"TV Simply\"-ի կամ \"visionOS\"-ի</string>
+  <string name="morphe_music_crossfade_curve_title">Մարման կորը</string>
+  <string name="morphe_music_crossfade_curve_entry_equal_power">Հավասար հզորություն</string>
+  <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Նուրբ պահում</string>
+  <string name="morphe_music_crossfade_curve_entry_ease_out_quad">Մեղմ անցում</string>
+  <string name="morphe_music_crossfade_curve_entry_smoothstep">Հարթ S-կոր</string>
+  <!-- Empty string because custom preference handles the title itself -->
+  <string name="morphe_music_crossfade_curve_preview_outgoing">Ելքային</string>
+  <string name="morphe_music_crossfade_curve_preview_incoming">Մուտքային</string>
+  <string name="morphe_music_crossfade_duration_title">Անցումային տևողություն</string>
+  <string name="morphe_crossfade_duration_250ms">250 միլիվայրկյան</string>
+  <string name="morphe_crossfade_duration_500ms">500 միլիվայրկյան</string>
+  <string name="morphe_crossfade_duration_750ms">750 միլիվայրկյան</string>
+  <string name="morphe_crossfade_duration_11000ms">11 վայրկյան</string>
+  <string name="morphe_crossfade_duration_12000ms">12 վայրկյան</string>
+  <string name="morphe_music_crossfade_on_skip_title">Crossfade-ի միացում ձեռքով բաց թողնելիս</string>
+  <string name="morphe_music_crossfade_on_skip_summary">Կիրառում է crossfade էֆեկտը, երբ դուք ձեռքով անցնում եք հաջորդ տրեկին</string>
+  <string name="morphe_music_crossfade_on_auto_advance_title">Crossfade-ի միացում ավտոմատ անցման ժամանակ</string>
+  <string name="morphe_music_crossfade_on_auto_advance_summary">Կիրառում է crossfade էֆեկտը, երբ տրեկն ավարտվում է բնական ճանապարհով</string>
+  <string name="morphe_music_crossfade_session_control_title">Սեսիայի կառավարում</string>
+  <string name="morphe_music_crossfade_session_control_summary">Սեղմեք shuffle կոճակը երկար՝ crossfade-ը դադարեցնելու կամ վերսկսելու համար</string>
+  <string name="morphe_music_crossfade_paused_toast">Crossfade-ը դադարեցված է այս սեսիայի համար</string>
+  <string name="morphe_music_crossfade_resumed_toast">Crossfade-ը վերսկսված է</string>
+  <string name="morphe_music_crossfade_video_mode_disabled_toast">Տեսանյութի ռեժիմը հասանելի չէ, երբ crossfade-ը միացված է</string>
+  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
+  <string name="morphe_music_crossfade_visionos_toast">Crossfade-ը չի աշխատում \"visionOS\"-ի հետ: Փոխեք \"Spoof video streams\" բաժնի \"Default client\"-ը \"TV Simply\"-ի</string>
+  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade-ը չի աշխատում այս spoof հոսքի կլիենտի հետ</string>
+  <string name="morphe_music_crossfade_cast_unstable_toast">Crossfade-ը անջատված է casting-ի ժամանակ</string>
+  <string name="morphe_music_crossfade_about_how_title">Ինչպես է այն աշխատում</string>
+  <string name="morphe_music_crossfade_about_how_summary">"Crossfade-ը համընկացնում է մի երգի ավարտը հաջորդի սկզբնակի դի հիման上で ձեր կողմից սահմանված տևողության և կորի
+
+Այն աշխատում է ավտոմատ անցման և ձեռքով բաց թողման ժամանակ, որոնցից յուրաքանչյուրն ունի իր անջատիչը: Ավտոմատ անցման դեպքում միացումը սկսվում է մի քանի վայրկյան առաջ, նախքան երգի ավարտը"</string>
+  <string name="morphe_music_crossfade_about_quirks_title">Սահմանափակումներ</string>
+  <string name="morphe_music_crossfade_about_quirks_summary">"Երաժշտական տեսահոլովակները հնչում են միայն որպես աուդիո, երբ crossfade-ը միացված է: Երկար սեղմեք shuffle-ի վրա՝ crossfade-ը դադարեցնելու և տեսահոլովակը դիտելու համար
+
+Երաժշտական տեսահոլովակը, որը սկսում է վերարտադրվել, մնում է տեսանյութի ռեժիմում մինչև հաջորդ երգը
+
+Fade-ի տևողությունից կարճ երգերը չեն crossfade-վում
+
+Կողպեքի էկրանը կամ ծանուցումը կարող են կարճ ժամանակով ցույց տալ հնացած վիճակ անցման ընթացքում
+
+Crossfade-ի դադարեցումը տեսահոլովակը դիտելու համար կարող է որոշ տեսանյութեր դարձնել սև: Crossfade-ի դադարեցումը նախքան երգն ընտրելը կխուսափեցնի դրանից"</string>
+  <string name="morphe_music_crossfade_about_unsupported_title">Չի աջակցվի</string>
+  <string name="morphe_music_crossfade_about_unsupported_summary">Աուդիոյի տրանսլյացիա կամ հայելային արտացոլում (Chromecast, էկրանի կամ աուդիոյի արտացոլում)</string>
+  <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
+  <string name="morphe_music_remember_repeat_state_title">Հիշել կրկնության վիճակը</string>
+  <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
+  <string name="morphe_music_remember_shuffle_state_title">Հիշել խառնման վիճակը</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Խառնել միայն ալբոմի չնվագված թրեկները</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Ալբոմի ընթացքում խառնմիքի միացումը պահպանում է այն թրեկները, որոնք արդեն հնչել են ընթացիկ թրեկից առաջ, և խառնում է միայն մնացածները</string>
+  <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
+  <string name="morphe_music_pause_when_muted_title">Դադարեցնել ձայնազրկման ժամանակ</string>
+  <string name="morphe_music_pause_when_muted_summary">Դադարեցնում է հետազոտումը, երբ համակարգի ձայնը ձայնազրկված է, և վերսկսում է այն, երբ ձայնը բարձրացվում է</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Հեռարձակում</string>
+  <string name="morphe_music_casting_summary">Cast կոճակը կարող է նաև առանց գովազդների հեռարձակել Cast սարքերին, ինչպես նաև հոսք ուղարկել Sonos և ձեր Wi-Fi ցանցի այլ UPnP բարձրախոսների</string>
+  <string name="morphe_music_casting_sheet_title">Միացեք սարքին</string>
+  <string name="morphe_music_casting_searching">Ձեր Wi-Fi ցանցում բարձրախոսների փնտրում…</string>
+  <string name="morphe_music_casting_choose_speaker">Ընտրեք բարձրախոս ձեր Wi-Fi ցանցում</string>
+  <string name="morphe_music_casting_to">Հեռարձակվում է դեպի %s</string>
+  <string name="morphe_music_casting_connected">Միացված է</string>
+  <string name="morphe_music_casting_disconnect">Անջատել</string>
+  <string name="morphe_music_casting_speakers_header">Բարձրախոսներ Wi-Fi-ով</string>
+  <string name="morphe_music_casting_active">Ակտիվ</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast, Nest և Google TV սարքեր</string>
+  <string name="morphe_music_casting_cast_device">Cast սարք, առանց գովազդների</string>
+  <string name="morphe_music_casting_connection_failed">Չհաջողվեց միանալ %s-ին</string>
+  <!-- video.speed.playbackSpeedPatch -->
+  <string name="morphe_music_playback_speed_title">Վերարտադրման արագություն</string>
+  <string name="morphe_music_playback_speed_summary">Արագությունը, որն օգտագործվում է բոլոր թրեկների համար: 100%-ի դեպքում օգտագործվում է հավելվածի արագությունը, օրինակ՝ փոդքասթի վերարտադրման արագությունը</string>
+  <string name="morphe_music_playback_speed_change_pitch_title">Փոխել տոնայնությունը արագության հետ</string>
+  <!-- video.effects.videoEffectsPatch -->
+  <string name="morphe_music_video_effect_menu_summary">Ավելացնում է տեսանյութի էֆեկտը նվագարկիչի մենյուին տեսանյութի ընթացքում</string>
+  <string name="morphe_music_video_effect_next_video">Էֆեկտը կցուցադրվի հաջորդ տեսանյութից սկսած</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Որակի ժամանակակից մենյու</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Ցուցադրում է տեսանյութերի որակները մենյուում, որն ունի նույն ոճը, ինչ նվագարկիչի մենյուն</string>
+  <!-- layout.captions.disableAutoCaptionsPatch -->
+  <string name="morphe_music_disable_auto_captions_title">Անջատել ավտոմատ սուբտիտրերը</string>
+  <string name="morphe_music_disable_auto_captions_summary">Տեսանյութի սկզբնության պահին սուբտիտրերը չեն միացվում ավտոմատ կերպով, ներառյալ այն սուբտիտրերը, որոնք տեսանյութը միացնում է լռելյայն</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Գրադիենտ էֆեկտներ</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Անջատել պլեյերի, «Գլխավոր» ներդիրի և վերնագրերի գրադիենտ ֆոնները</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Անջատել պլեյերի ֆոնի գրադիենտը</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Պլեյերի ֆոնը դառնում է հավելվածի ֆոնի գույնը՝ ալբոմի շապիկի գույների գրադիենտի փոխարեն</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Անջատել «Գլխավոր» ներդիրի գրադիենտը</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">«Գլխավոր» ներդիրի վերևի գունավոր գրադիենտը թաքցվում է</string>
+  <string name="morphe_music_disable_header_gradient_title">Անջատել նվագացուցակների և ալբոմների վերնագրերի գրադիենտը</string>
+  <string name="morphe_music_disable_header_gradient_summary">Պլայլիստերի և ալբոմների վերնագրերի հետևի լղոզված պատկերները և գրադիենտը թաքցված են</string>
+  <!-- interaction.audioducking.disableAudioDuckingPatch -->
+  <string name="morphe_music_disable_audio_ducking_title">Անջատել ձայնի ավտոմատ ցածրացումը</string>
+  <string name="morphe_music_disable_audio_ducking_summary">Ձայնի մակարդակը չի ցածրացնի, երբ մեկ այլ հավելված նվագում է կարճ ձայն, օրինակ՝ ծանուցում</string>
+  <!-- interaction.likefilter.queueLikeFilterPatch -->
+  <string name="morphe_music_queue_like_filter_title">Հավանությունների զտիչ հերթի համար</string>
+  <string name="morphe_music_queue_like_filter_summary">Հեռացնում է քիչ հավանություններ ունեցող երգերը միքսերից և ռադիոյից: Պլեյլիստները, ալբոմները և հերթին ավելացրած երգերը չեն փոփոխվում: Հավանությունների քանակը վերցված է Return YouTube Dislike-ից</string>
+  <string name="morphe_music_queue_like_filter_minimum_likes_title">Նվազագույն հավանություններ</string>
+  <string name="morphe_music_queue_like_filter_minimum_likes_summary">Ավելի քիչ հավանություններ ունեցող երգերը հեռացվում են հերթից</string>
+  <!-- interaction.dislikeredirection.disableDislikeRedirectionPatch -->
+  <string name="morphe_music_disable_dislike_redirection_title">Անջատել չհավանելու վերահասցեավորումը</string>
+  <string name="morphe_music_disable_dislike_redirection_summary">Կանխում է հաջորդ տրեկին անցումը, երբ սեղմվում է «Չհավանել» կոճակը</string>
+  <!-- interaction.trackswipe.disableSwipeToChangeTrackPatch -->
+  <string name="morphe_music_disable_player_swipe_to_change_track_title">Անջատել սլայդումը տրեկը փոխելու համար</string>
+  <string name="morphe_music_disable_player_swipe_to_change_track_summary">Կանխում է հաջորդ կամ նախորդ տրեկին անցումը՝ նվագիչի վրա ձախ կամ աջ սլայդելու միջոցով</string>
+  <string name="morphe_music_disable_miniplayer_swipe_to_change_track_summary">Կանխում է հաջորդ կամ նախորդ տրեկին անցումը՝ մինի-նվագիչի վրա ձախ կամ աջ սլայդելու միջոցով</string>
+  <!-- interaction.loop.loopVideoPatch -->
+  <string name="morphe_music_ab_loop_title">A-B ցիկլ</string>
+  <string name="morphe_music_ab_loop_summary">Սեղմեք և պահեք փնտրման սլայդերը՝ ցիկլի սկիզբը սահմանելու համար, կրկին՝ ցիկլի ավարտը սահմանելու, և ևս մեկ անգամ՝ ցիկլը ջնջելու համար</string>
+  <string name="morphe_music_ab_loop_toast_start">Ցիկլի սկիզբը սահմանվել է %s-ի</string>
+  <string name="morphe_music_ab_loop_toast_end">Ցիկլի ավարտը սահմանվել է %s-ի</string>
+  <string name="morphe_music_ab_loop_toast_cleared">Ցիկլը մաքրված է</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Առանց ավտոմատ միքսի</string>
+  <string name="morphe_music_no_automatic_mix_summary">Նվագում է մեկ երգ առանձին՝ միքս սկսելու փոխարեն: Միքսը նվագում է դրանից հետո միայն, եթե միացված է ավտոմատ նվագումը</string>
+  <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
+  <string name="morphe_music_playlist_track_tap_action_title">Ցուցակի տրեկի հպման գործողություն</string>
+  <string name="morphe_music_playlist_track_tap_action_entry_default">Նվագարկել ցուցակը</string>
+  <string name="morphe_music_playlist_track_tap_action_entry_play_single_track">Նվագարկել միայն ընտրված տրեկը</string>
+  <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">Ավելացնել ընտրված տրեկը հերթի մեջ</string>
+  <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
+  <string name="morphe_music_playlist_track_tap_added_to_queue">Ավելացված է հերթի մեջ</string>
+  <!-- layout.playlisttags.playlistTagsPatch -->
+  <string name="morphe_music_playlist_tags_screen_title">Պլեյլիստների թեգեր</string>
+  <string name="morphe_music_playlist_tags_screen_summary">Թեգավորեք պլեյլիստները և զտեք Գրադարանը ըստ թեգի</string>
+  <string name="morphe_music_playlist_tags_title">Միացնել պլեյլիստների թեգերը</string>
+  <string name="morphe_music_playlist_tags_summary">Ավելացնում է «Թեգեր» կետը պլեյլիստների մենյուին և թեգերի զտման կոճիրը՝ Գրադարանի տեսակման կոճիրի կողքին</string>
+  <string name="morphe_music_playlist_tags_manage_title">Կառավարել պլեյլիստների թեգերը</string>
+  <string name="morphe_music_playlist_tags_manage_summary">Ստեղծեք, վերանվանեք և ջնջեք թեգեր, ինչպես նաև թեգավորեք ձեր Գրադարանում առկա պլեյլիստները</string>
+  <string name="morphe_music_playlist_tags_menu_item_none">Չկան թեգեր</string>
+  <!-- %s is the name of the tag. -->
+  <string name="morphe_music_playlist_tags_filter_button_only">Թեգ՝ %s</string>
+  <!-- %s is the number of hidden tags. -->
+  <string name="morphe_music_playlist_tags_filter_button_hidden">Թեգեր (%s-ը թաքցված է)</string>
+  <!-- %s is the name of the playlist. -->
+  <string name="morphe_music_playlist_tags_assign_title">Թեգեր %s-ի համար</string>
+  <string name="morphe_music_playlist_tags_playlist_count_one">1 պլեյլիստ</string>
+  <!-- %s is the number of playlists that have the tag. -->
+  <string name="morphe_music_playlist_tags_playlist_count">%s պլեյլիստ</string>
+  <!-- %s is the name of the tag. -->
+  <string name="morphe_music_playlist_tags_tag_exists">%s անունով թեգն արդեն գոյություն ունի</string>
+  <string name="morphe_music_playlist_tags_filter_title">Զտել ըստ թեգի</string>
+  <string name="morphe_music_playlist_tags_filter_show_only">Ցույց տալ միայն</string>
+  <string name="morphe_music_playlist_tags_filter_all">Բոլոր պլեյլիստները</string>
+  <string name="morphe_music_playlist_tags_filter_visible">Տեսանելի թեգեր</string>
+  <string name="morphe_music_playlist_tags_none">Թեգեր դեռ չկան: Երկար սեղմեք պլեյլիստի վրա և ընտրեք «Թեգեր»՝ նորը ստեղծելու համար</string>
+  <string name="morphe_music_playlist_tags_section_playlists">Պլեյլիստներ</string>
+  <string name="morphe_music_playlist_tags_no_playlists">Բացեք Գրադարանը մեկ անգամ, որպեսզի ձեր պլեյլիստները հայտնվեն այստեղ</string>
+  <string name="morphe_music_playlist_tags_new_tag">Նոր թեգ</string>
+  <string name="morphe_music_playlist_tags_edit_tag_title">Խմբագրել թեգը</string>
+  <string name="morphe_music_playlist_tags_hidden">Թաքցված</string>
+  <!-- layout.hide.actionbuttons.hideActionButtonsPatch -->
+  <string name="morphe_music_action_buttons_screen_summary">Ընտրեք, թե որ գործողությունների կոճակները հայտնվեն նվագարկիչի տակ</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube Music displays for the button. -->
+  <string name="morphe_music_hide_live_chat_replay_button_title">Թաքցնել «Ուղիղ եթերչատի կրկնություն» կոճակը</string>
+  <!-- 'Lyrics' should be translated using the same localized wording YouTube Music displays for the button. -->
+  <string name="morphe_music_hide_lyrics_button_title">Թաքցնել «Տեքստը» կոճակը</string>
+  <!-- 'Share' should be translated using the same localized wording YouTube Music displays for the button. -->
+  <string name="morphe_music_hide_share_button_title">Թաքցնել «Կիսվել» կոճակը</string>
+  <!-- 'Save' should be translated using the same localized wording YouTube Music displays for the button. -->
+  <string name="morphe_music_hide_save_button_title">Թաքցնել «Պահպանել» կոճակը</string>
+  <!-- 'Download' should be translated using the same localized wording YouTube Music displays for the button. -->
+  <string name="morphe_music_hide_download_button_title">Թաքցնել «Ներբեռնել» կոճակը</string>
+  <!-- 'Start radio' should be translated using the same localized wording YouTube Music displays for the button. -->
+  <string name="morphe_music_hide_radio_button_title">Թաքցնել «Միացնել ռադիոն» կոճակը</string>
+  <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
+  <string name="morphe_music_hide_flyout_menu_components_screen_summary">Ընտրեք, թե որ բաղադրիչները հայտնվեն նվագարկիչի և հերթի ցուցակիչ մենյուներում</string>
+  <string name="morphe_music_hide_flyout_menu_3_column_component_title">Թաքցնել 3-սյունականի բաղադրիչը</string>
+  <string name="morphe_music_hide_flyout_menu_3_column_component_ai_hint">Հեռացնում է երգի տարբերակների թերթի վերևի երեք կոճակներից բաղկացած տողը</string>
+  <string name="morphe_music_hide_flyout_menu_taste_match_title">Թաքցնել \"Taste match\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">Թաքցնել «Ավելացնել \'Լսել ավելի ուշ\' ցուցակում» մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_add_to_queue_title">Թաքցնել «Ավելացնել հերթի մեջ» մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_captions_title">Թաքցնել Ենթագրերի մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_delete_playlist_title">Թաքցնել \"Ջնջել ցուցակը\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_dismiss_queue_title">Թաքցնել \"Հեռացնել հերթը\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_dont_recommend_artist_title">Թաքցնել \"Մի՛ առաջարկեք այս արտիստին\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_download_title">Թաքցնել Ներբեռնման մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_edit_playlist_title">Թաքցնել \"Խմբագրել playlist-ը\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_album_title">Թաքցնել \"Անցնել ալբոմին\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_artist_title">Թաքցնել \"Անցնել արտիստին\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_episode_title">Թաքցնել \"Անցնել էպիզոդին\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_podcast_title">Թաքցնել \"Անցնել փոդքասթին\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_help_title">Թաքցնել օգնության մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_mark_episode_as_played_title">Թաքցնել \"Նշել էպիզոդը որպես լսված\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_not_interested_title">Թաքցնել \"Հետաքրքիր չէ\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_pin_to_speed_dial_title">Թաքցնել \"Ամրացնել արագ հավաքման համար\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_play_next_title">Թաքցնել \"Նվագարկել հաջորդը\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_quality_title">Թաքցնել որակի մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_remove_from_library_title">Թաքցնել \"Հեռացնել գրադարանից\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_remove_from_playlist_title">Թաքցնել \"Հեռացնել պլեյլիստից\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_report_title">Թաքցնել հաշվետվության մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_save_episode_for_later_save_to_library_title">Թաքցնել \"Պահպանել էպիզոդը ավելի ուշ համար\" / \"Պահպանել գրադարանում\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_save_to_playlist_title">Թաքցնել \"Պահպանել պլեյլիստում\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_share_title">Թաքցնել կիսման մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_shuffle_play_title">Թաքցնել \"Պատահական նվագարկում\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_sleep_timer_title">Թաքցնել \"Քնի ժամանակաչափի\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_start_radio_title">Թաքցնել \"Միացնել ռադիոն\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_stats_for_nerds_title">Թաքցնել \"Վիճակագրություն գիտնականների համար\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_subscribe_title">Թաքցնել բաժանորդագրության մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_unpin_from_speed_dial_title">Թաքցնել \"Հեռացնել արագ հավաքման ցուցակից\" մենյուն</string>
+  <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Թաքցնել \"Տեսնել երգի հեղինակներին\" մենյուն</string>
+  <!-- layout.startpage.changeStartPagePatch -->
+  <string name="morphe_change_start_page_entry_charts">Չարթեր</string>
+  <string name="morphe_change_start_page_entry_device_files">Սարքի ֆայլերը</string>
+  <string name="morphe_change_start_page_entry_downloads">Ներբեռնումներ</string>
+  <string name="morphe_change_start_page_entry_episodes_for_later">Էպիզոդներ ավելի ուշ լսելու համար</string>
+  <string name="morphe_change_start_page_entry_liked_music">Հավանած երաժշտություն</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Տրամադրություններ և ժանրեր</string>
+  <string name="morphe_change_start_page_entry_new_releases">Նոր թողարկումներ</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Նոր թողարկումներ (ալբոմներ)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Նոր թողարկումներ (տեսանյութեր)</string>
+  <string name="morphe_change_start_page_entry_uploads">Վերբեռնումներ</string>
+  <!-- layout.orientation.forcePortraitOrientationPatch -->
+  <string name="morphe_music_force_portrait_orientation_title">Հարկադիր դիմանկար կողմնորոշում</string>
+  <string name="morphe_music_force_portrait_orientation_summary">Պահպանում է հավելվածը դիմանկար կողմնորոշմամբ, երբ սարքը պտտվում է</string>
+  <!-- layout.miniplayer.changeMiniplayerColorPatch -->
+  <string name="morphe_music_change_miniplayer_color_title">Փոխել գույնը</string>
+  <string name="morphe_music_change_miniplayer_color_summary">Համապատասխանեցնում է մինի-նվագիչի գույնը լիարժեք էկրանի նվագիչին</string>
+  <string name="morphe_music_change_navigation_bar_color_title">Փոխել նավիգացիոն վահանակի գույնը</string>
+  <string name="morphe_music_change_navigation_bar_color_summary">Համապատասխանեցնում է նավիգացիոն վահանակի գույնը լրամասն էկրանի նվագարկիչին</string>
+  <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
+  <string name="morphe_music_miniplayer_next_button_title">Ցուցադրել «Հաջորդ» կոճակը</string>
+  <string name="morphe_music_miniplayer_previous_button_title">Ցուցադրել «Նախորդ» կոճակը</string>
+  <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
+  <string name="morphe_music_enable_forced_miniplayer_title">Միացնել հարկադիր մինիպլեյերը</string>
+  <string name="morphe_music_enable_forced_miniplayer_summary">Խոչընդոտում է նվագիչի ավտոմատ լիարժեք էկրանի անցումը նոր թրեկի սկզբում</string>
+  <!-- layout.miniplayer.enableSwipeToDismissMiniplayerPatch -->
+  <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">Միացնել սահեցնելով փակելու հնարավորությունը</string>
+  <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Թույլ է տալիս փակել մինիպլեյերը՝ այն ներքև սահեցնելով</string>
+  <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_hide_navigation_bar_home_button_title">Թաքցնել Գլխավոր էջ կոճակը</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_hide_navigation_bar_samples_button_title">Թաքցնել Հնչյունանմուշներ կոճակը</string>
+  <string name="morphe_music_hide_navigation_bar_samples_button_ai_hint">Հեռացնում է երաժշտական կարճ հատվածների ներդիրը ներքևի վահանակից</string>
+  <!-- 'Explore' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_hide_navigation_bar_explore_button_title">Թաքցնել Բացահայտել կոճակը</string>
+  <!-- 'Library' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_hide_navigation_bar_library_button_title">Թաքցնել Հավաքածու կոճակը</string>
+  <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Թաքցնել Թարմացնել կոճակը</string>
+  <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_downloads_button_title">Ցուցադրել «Ներբեռնումներ» կոճակը</string>
+  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Երբ միացված է, հպումը բացում է Morphe-ի կարգավորումները, իսկ երկար սեղմումը՝ YouTube Music-ի կարգավորումները. անջատեք՝ դրանք փոխելու համար</string>
+  <string name="morphe_music_navigation_bar_glass_summary">Ցույց է տալիս նավիգացիայի վահանակը որպես լողացող, կլորացված, կիսաթափանցիկ պատյան</string>
+  <string name="morphe_music_navigation_bar_glass_size_title">Ապակե նավիգացիոն վահանակի չափսը և ոճը</string>
+  <string name="morphe_music_navigation_bar_glass_size_summary">Կարգավորեք ապակե նավիգացիոն վահանակի բարձրությունը, լայնությունը, կոճակների հեռավորությունը, թափանցիկությունը և եզրերի պայծառությունը՝ նախնական դիտման հնարավորությամբ: Էկրանի լայնությանը չհամապատասխանող կոճակները թաքցվում են</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Ամբողջ լայնությամբ ապակյա նավիգացիայի շերտ</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Ընդլայնում է ապակյա նավիգացիայի շերտը մինչև դրա չափսերում սահմանված լայնությունը, որը 100%-ի դեպքում հավասար է փոքրացված նվագարկիչի լայնությանը, ինչպես նաև ավելացնում է մի քանի կոճակներ</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Կլոր ապակյա նավիգացիայի շերտ</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Տալիս է ապակե նավիգացիոն զատակին կլոր ծայրեր՝ ապակե մինիպլեյերի անկյունների փոխարեն</string>
+  <string name="morphe_music_navigation_bar_glass_blur_title">Ապակե լղոզում</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">Թափանցության աստիճանը ապակե նավիգացիայի վահանակի հետևում գտնվող էջի համար (Android 12 և ավելի ուշ): 0-ի դեպքում էջը երևում է հստակ, իսկ Android 12-ից առաջ էջը ծածկված է</string>
+  <string name="morphe_music_navigation_bar_glass_light_title">Լուսավոր ապակի</string>
+  <string name="morphe_music_navigation_bar_glass_light_summary">Ներկում է ապակյա նավիգացիայի վահանակը սպիտակ՝ մուգի փոխարեն, ավելի լուսավոր և պարզ ապակու համար</string>
+  <string name="morphe_music_navigation_bar_glass_album_tint_title">Ալբոմի շապիկի երանգ</string>
+  <string name="morphe_music_navigation_bar_glass_album_tint_summary">Ապակե նավիգացիոն վահանակին հաղորդում է նվագարկվող երգի ալբոմի շապիկի գույնը</string>
+  <string name="morphe_music_navigation_bar_glass_hide_indicator_title">Թաքցնել ընտրված կոճակի ցուցիչը</string>
+  <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">Թաքցնում է կլորացված ընդգծումը ապակե նավիգացիոն վահանակի ընտրված կոճակի հետևում</string>
+  <string name="morphe_music_miniplayer_screen_summary">Փոխել մինի-նվագարկիչի ոճը, կոճակները և ժեստերը</string>
+  <string name="morphe_music_miniplayer_glass_title">Միացնել ապակու էֆեկտը</string>
+  <string name="morphe_music_miniplayer_glass_summary">Ցուցադրում է լողացող մինի-նվագարկիչը որպես կլորացված, կիսաթափանցիկ ապակե քարտ</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Միացնել նավիգացիայի շերտի հետ</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Ցուցադրում է ապակե մինիպլեյերը և ապակե նավիգացիայի շերտը որպես մեկ ապակե քարտ: Պահանջվում է ապակե նավիգացիայի շերտ</string>
+  <string name="morphe_music_miniplayer_glass_style_title">Ապակե մինի-նվագարկիչի ոճը</string>
+  <string name="morphe_music_miniplayer_glass_style_summary">Կարգավորեք ապակե մինի-նվագարկիչի անկյունների շառកությունը, շապիկի ներդիրը, եզրերի պայծառությունը և թափանցիկությունը՝ նախնական դիտման հնարավորությամբ</string>
+  <string name="morphe_music_miniplayer_glass_artwork_padding_title">Շապիկի ներդիր</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">Թափանցության աստիճանը ապակե մինի-նվագիչի հետևում գտնվող էջի համար (Android 12 և ավելի ուշ): 0-ի դեպքում էջը երևում է հստակ, իսկ Android 12-ից առաջ էջը ծածկված է</string>
+  <string name="morphe_music_miniplayer_glass_light_summary">Ապակե մինի-նվագարկիչին հաղորդում է սպիտակ երանգ՝ մուգի փոխարեն, ավելի թեթև և թափանցիկ ապակու համար</string>
+  <string name="morphe_music_miniplayer_glass_album_tint_summary">Ապակե մինի-նվագարկիչին հաղորդում է նվագարկվող երգի ալբոմի շապիկի գույնը</string>
+  <string name="morphe_music_miniplayer_glass_spinning_artwork_title">Պտտվող շապիկ</string>
+  <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Դարձնում է ապակե մինի-նվագարկիչի շապիկը կլոր և պտտում այն ինչպես and vinyl սկավառակը, երբ երգն է հնչում</string>
+  <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Թաքցնել առաջընթացի սահանակը</string>
+  <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Թաքցնում է առաջընթացի սահանակը ապակե մինի-նվագարկիչի ներքևի մասում</string>
+  <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
+  <string name="morphe_music_navigation_bar_glass_preview_home">Գլխավոր</string>
+  <string name="morphe_music_navigation_bar_glass_preview_samples">Նմուշներ</string>
+  <string name="morphe_music_navigation_bar_glass_preview_explore">Բացահայտել</string>
+  <string name="morphe_music_navigation_bar_glass_preview_library">Գրադարան</string>
+  <!-- 'Activity' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_hide_activity_button_title">Թաքցնել «Ակտիվություն» կոճակը</string>
+  <string name="morphe_music_hide_activity_button_ai_hint">Հեռացնում է ծանուցումների զանգակի պատկերակը վերևի տողից</string>
+  <!-- 'Ask Music' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_hide_ask_music_button_title">Թաքցնել \"Հարցրու Music\" կոճակը</string>
+  <string name="morphe_music_hide_history_button_title">Թաքցնել Պատմության կոճակը</string>
+  <string name="morphe_music_hide_voice_search_button_title">Թաքցնել \"Ձայնային որոնում\" կոճակը</string>
+  <string name="morphe_music_hide_sound_search_button_title">Թաքցնել \"Ձայնային որոնման\" կոճակը</string>
+  <string name="morphe_music_hide_sound_search_button_ai_hint">Հեռացնում է երգի ճանաչման ալիքի պատկերակը որոնման տողից</string>
+  <!-- interaction.scrobbling.scrobblingPatch -->
+  <string name="morphe_music_scrobbling_summary_logged_out">Չեք մուտք գործել: Կարգավորելու համար հպեք</string>
+  <string name="morphe_music_scrobbling_log_out">Ելք</string>
+  <string name="morphe_music_scrobbling_logged_out_toast">Դուք դուրս եկաք</string>
+  <!-- 'scrobbling' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_enabled_title">Միացնել scrobbling-ը</string>
+  <string name="morphe_music_scrobbling_enabled_ai_hint">Ավտոմատ կերպով գրանցեք ձեր նվագած երգերը Last.fm-ում կամ ListenBrainz-ում</string>
+  <string name="morphe_music_scrobbling_now_playing_title">Ուղարկել \"Հիմա հնչում է\" կարգավիճակը</string>
+  <string name="morphe_music_scrobbling_min_song_duration_title">Երգի նվազագույն տևողությունը</string>
+  <!-- 'scrobbled' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_min_song_duration_summary">Այս տևողությունից կարճ երգերը չեն scrobble լինի</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_delay_percent_title">Scrobble հապաղման տոկոսը</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_delay_percent_summary">Ակտիվացնել scrobble-ը երգի այս տոկոսը լսելուց հետո</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_delay_seconds_title">Scrobble հապաղման վայրկյաններ</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_delay_seconds_summary">Ակտիվացնել scrobble-ը լսելուց այսքան վայրկյան հետո</string>
+  <string name="morphe_music_listenbrainz_token_title">ListenBrainz հաշիվ</string>
+  <string name="morphe_music_listenbrainz_token_summary_logged_in">Մուտք եք կատարել: Հպեք հաշվի կառավարման համար</string>
+  <!-- 'scrobbling' must be kept untranslated -->
+  <string name="morphe_music_listenbrainz_token_dialog_instruction">Մուտքագրեք ձեր ListenBrainz-ի օգտատիրոջ տոկենը՝ scrobbling-ը միացնելու համար</string>
+  <string name="morphe_music_listenbrainz_token_dialog_hint">Տոկեն</string>
+  <string name="morphe_music_listenbrainz_token_dialog_verify">Ստուգել</string>
+  <string name="morphe_music_listenbrainz_token_status_empty">Խնդրում ենք մուտքագրել տոկենը</string>
+  <string name="morphe_music_listenbrainz_token_status_validating">Ստուգվում է…</string>
+  <string name="morphe_music_listenbrainz_token_status_valid">Վավեր տոկեն: Օգտատեր՝ %s</string>
+  <string name="morphe_music_listenbrainz_token_status_invalid">Անվավեր տոկեն՝ %s</string>
+  <string name="morphe_music_listenbrainz_token_status_invalid_unknown">անհայտ</string>
+  <string name="morphe_music_listenbrainz_token_status_failed">Ստուգումը ձախողվեց՝ %s</string>
+  <string name="morphe_music_listenbrainz_token_toast_cleared">Թոքենը ջնջված է</string>
+  <string name="morphe_music_listenbrainz_token_toast_saved">Թոքենը պահպանված է</string>
+  <string name="morphe_music_listenbrainz_token_toast_invalid_warning">Զգուշացում. Պահպանված թոքենը անվավեր է:</string>
+  <string name="morphe_music_listenbrainz_api_url_title">Սերվերի URL</string>
+  <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API-ի հասցեն։ Փոխեք սա՝ ListenBrainz-ի հետ համատեղելի սեփական սերվեր օգտագործելու համար, օրինակ՝ Maloja-ն կամ Koito-ն։ Օրինակ՝ https://example.com/apis/listenbrainz</string>
+  <string name="morphe_music_lastfm_love_on_like_title">Սիրել հավանած թրեկները</string>
+  <string name="morphe_music_lastfm_love_on_like_summary">Ավտոմատ կերպով սիրեք թրեկները Last.fm-ում, երբ դրանք հավանում եք YouTube Music-ում (և հեռացրեք սերը, երբ հավանանքը հեռացնում եք կամ նշում եք որպես «չհավանած»),</string>
+  <string name="morphe_music_lastfm_token_title">Last.fm հաշիվ</string>
+  <string name="morphe_music_lastfm_token_summary_logged_in">Մուտք եք գործել որպես %s: Հպվեք հաշիվը կառավարելու համար</string>
+  <string name="morphe_music_lastfm_token_dialog_instruction">Մուտք գործելու համար մուտքագրեք ձեր Last.fm տվյալները</string>
+  <string name="morphe_music_lastfm_token_dialog_username_hint">Օգտանուն</string>
+  <string name="morphe_music_lastfm_token_dialog_password_hint">Գաղտնաբառ</string>
+  <string name="morphe_music_lastfm_token_dialog_login">Մուտք գործել</string>
+  <string name="morphe_music_lastfm_token_status_empty">Խնդրում ենք մուտքագրել օգտանունը և գաղտնաբառը</string>
+  <string name="morphe_music_lastfm_token_status_logging_in">Մուտք է գործվում…</string>
+  <string name="morphe_music_lastfm_token_status_success">Մուտքը հաջողությամբ կատարվեց:</string>
+  <string name="morphe_music_lastfm_token_status_no_session">Չհաջողվեց սեսիա ստանալ Last.fm-ից</string>
+  <string name="morphe_music_lastfm_token_status_failed">Մուտքը ձախողվեց. %s</string>
+  <string name="morphe_music_lastfm_token_toast_saved">Last.fm-ի տվյալները պահպանվեցին:</string>
+  <string name="morphe_settings_music_scrobbling_metadata_title">Մետատվյալների մաքրում</string>
+  <string name="morphe_music_scrobbling_metadata_cleanup_title">Մաքրել մետատվյալները</string>
+  <string name="morphe_music_scrobbling_metadata_cleanup_summary">Ավտոմատ մաքրել տարածված ավելորդ տեքստերը (օրինակ՝ \"Official Video\", \"Remaster\", \"Live\") վերնագրերից, կատարողներից և ալբոմներից scrobbling-ից առաջ</string>
+  <string name="morphe_music_scrobbling_custom_regex_title">Custom regex մաքրում</string>
+  <string name="morphe_music_scrobbling_custom_regex_summary">Մուտքագրեք հատուկ կանոնավոր արտահայտություն՝ երգերի վերնագրերից, կատարողներից կամ ալբոմներից լրացուցիչ տեքստերը հեռացնելու համար: Օրինակ՝ (?i)\\s*\\((clean|explicit)\\)</string>
+  <string name="morphe_music_scrobbling_parse_title_title">Վերլուծել կատարողը և թրեկը վերնագրից</string>
+  <string name="morphe_music_scrobbling_parse_title_summary">Հանել արտիստի և թրեկի անվանումը տեսանյութի վերնագրից՝ օգտագործելով \" - \" բաժանարարը: Օգտակար է վերաբեռնված բովանդակության համար, որտեղ ալիքի անվանումը կարող է օգտագործվել որպես արտիստ</string>
+  <string name="morphe_music_scrobbling_guess_album_title">Լրացնել բաց թողնված ալբոմը</string>
+  <string name="morphe_music_scrobbling_guess_album_summary">Երբ երաժշտությունը չի ներառում ալբոմ, փնտրել այն Last.fm-ում, որպեսզի ձեր scrobble-ը լինի ամբողջական</string>
+  <!-- 'scrobbling' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_about_summary">"Scrobbling-ն ավտոմատ կերպով սինխրոնացնում է ձեր YouTube Music-ի օգտագործումը ձեր Last.fm կամ ListenBrainz պրոֆիլի հետ
+
+Որպեսզի scrobbling-ը սինխրոնացվի ֆոնային ընտացքի ժամանակ, համոզվեք, որ YouTube Music հավելվածի մարտկոցի օգտագործումը սահմանված է որպես \"Սահմանափակում չկա\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Ցույց է տալիս ձեր լսած երգը Discord-ի օգտատիրոջ պրոֆիլի կարգավիճակում</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence-ը ցույց է տալիս նվագվող թրեքը ձեր Discord պրոֆիլում
+
+Եթե Discord հավելվածը տեղադրված է այս սարքի վրա, այն ցույց է տալիս թրեքը այն հաշվի վրա, որի միջոցով մուտք եք գործել: Հակառակ դեպքում, մուտք գործեք ձեր Discord հաշվով
+
+Եթե թրեքը չի երևում, միացրեք \"Share your detected activities with others\" տարբերակը Discord-ի Activity Privacy կարգավորումներում
+
+Որպեսզի այն շարունակի աշխատել հետին պլանի վերարտադրման ժամանակ, YouTube Music-ի մարտկոցի օգտագործումը սահմանեք \"Unrestricted\"-ի վրա"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Կատարող</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Երգի վերնագիր</string>
+  <string name="morphe_discord_rpc_button_label_summary">Այն կոճակի տեքստը, որը բացում է թրեքը</string>
+  <string name="morphe_discord_rpc_details_template_summary">Տեղադրնշաններ՝ {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Հեռացնել թրեքը ձեր պրոֆիլից, երբ նվագումը դադարեցված է</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Մաքրել մետատվյալները</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Հեռացնել ավելորդ տեքստերը, ինչպիսիք են \"Official Video\"-ն, \"Remastered\"-ը և \"- Topic\"-ը</string>
+  <string name="morphe_discord_rpc_show_album_title">Ցուցադրել ալբոմի անվանումը</string>
+  <string name="morphe_discord_rpc_show_album_summary">Ցուցադրել ալբոմի անվանումը նկարի հետ միասին</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Ցուցադրել կոճակ, որը բացում է թրեկը YouTube Music-ում</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Ցուցադրել թրեկի անցած և մնացած ժամանակը</string>
+  <string name="morphe_discord_rpc_state_template_summary">Տեղադրնշաններ՝ {song.name}, {artist.name}, {album.name}</string>
+  <!-- interaction.soundproof.soundProofPatch -->
+  <!-- 'SoundProof' must be kept untranslated -->
+  <string name="morphe_music_soundproof_screen_summary">Բաց թողնել այն արտիստների թրեքները, որոնց համայնքը նշել է որպես AI</string>
+  <string name="morphe_music_soundproof_show_button_title">Ցուցադրել SoundProof կոճակը</string>
+  <string name="morphe_music_soundproof_show_button_summary">Ցուցադրում է կոճակ նվագարկիչի վերին տողում՝ ընթացիկ արտիստի համար համայնքի ձայները տեսնելու և քվեարկելու համար</string>
+  <string name="morphe_music_soundproof_skip_ai_artists_title">Բաց թողնել AI արտիստներին</string>
+  <string name="morphe_music_soundproof_skip_ai_artists_summary">Ավտոմատ կերպով բաց է թողնում այն թրեկները, որոնց կատարողը հասնում է ստորև նշված AI շեմին</string>
+  <string name="morphe_music_soundproof_toast_on_skip_summary">Ցույց է տալիս ծանուցում, երբ թրեկն ավտոմատ կերպով բաց է թողնվում</string>
+  <string name="morphe_music_soundproof_artist_whitelist_title">Արվեստների սպիտակ ցուցակ</string>
+  <string name="morphe_music_soundproof_artist_whitelist_summary">Այս արվեստների տրեկները երբեք չեն բաց թողնվում, նույնիսկ եթե համայնքը դրանք նշում է որպես AI: Մուտքագրեք արվեստների անունները՝ բաժանելով նոր տողերով</string>
+  <string name="morphe_music_soundproof_threshold_title">Հայտնաբերման շեմ</string>
+  <string name="morphe_music_soundproof_minimum_ai_percent_title">AI ձայների նվազագույն քանակ</string>
+  <string name="morphe_music_soundproof_minimum_ai_percent_summary">Կատարողը համարվում է AI, եթե նրա ձայների առնվազն այս մասն է նշում AI-ի մասին</string>
+  <string name="morphe_music_soundproof_minimum_votes_title">Ձայների նվազագույն քանակ</string>
+  <string name="morphe_music_soundproof_minimum_votes_summary">Այն կատարողները, ովքեր ունեն ավելի քիչ ձայներ, քան սա, երբեք չեն բաց թողնվում</string>
+  <!-- %1$s is the artist name, %2$s the share of AI votes. Example: Skipped 10mm (AI, 100%) -->
+  <string name="morphe_music_soundproof_skipped_toast">Բաց թողնվեց %1$s-ը (AI, %2$s%%)</string>
+  <string name="morphe_music_soundproof_button_description">SoundProof-ի ձայներ այս արտիստի համար</string>
+  <string name="morphe_music_soundproof_sheet_verified">Հաստատված</string>
+  <!-- Share of the votes on the majority side. Example: 93% AI -->
+  <string name="morphe_music_soundproof_sheet_percent_ai">%s%% AI</string>
+  <!-- Share of the votes on the majority side. Example: 92% human -->
+  <string name="morphe_music_soundproof_sheet_percent_human">%s%% մարդ</string>
+  <string name="morphe_music_soundproof_sheet_one_vote">1 ձայն</string>
+  <!-- Total number of votes, always more than one. Example: 44 votes -->
+  <string name="morphe_music_soundproof_sheet_votes">%s ձայն</string>
+  <!-- Number of votes saying the artist is human. Example: 3 human -->
+  <string name="morphe_music_soundproof_sheet_human_votes">%s մարդ</string>
+  <!-- Number of votes saying the artist is AI. Example: 41 AI -->
+  <string name="morphe_music_soundproof_sheet_ai_votes">%s AI</string>
+  <string name="morphe_music_soundproof_sheet_no_votes_title">Այս արտիստի համար դեռ ձայներ չկան</string>
+  <string name="morphe_music_soundproof_sheet_unavailable_title">SoundProof տվյալների բազան դեռ հասանելի չէ</string>
+  <string name="morphe_music_soundproof_sheet_unavailable_summary">Այն ներբեռնվում է հետին պլանում: Ոչ մի տրեկ չի բաց թողնվի, մինչև այն հասանելի դառնա:</string>
+  <!-- 'SoundProof' must be kept untranslated -->
+  <string name="morphe_music_soundproof_sheet_source">Համայնքի ձայները SoundProof տվյալների բազայից</string>
+  <string name="morphe_music_soundproof_sheet_vote_human">Մարդ</string>
+  <string name="morphe_music_soundproof_sheet_vote_ai">AI</string>
+  <string name="morphe_music_soundproof_sheet_never_skip_artist">Երբեք մի՛ բաց թողեք այս արվեստին</string>
+  <string name="morphe_music_soundproof_sheet_voting_locked">Քվեարկությունը փակ է. SoundProof-ի մոդերատորը ստուգել է այս արտիստին</string>
+  <string name="morphe_music_soundproof_sheet_live_failed">Չհաջողվեց կապ հաստատել SoundProof-ի հետ: Ձայները վերցված են ամենօրյա տվյալների բազայից, և քվեարկությունը հասանելի չէ:</string>
+  <string name="morphe_music_soundproof_vote_failed_toast">SoundProof քվեարկությունը ձախողվել է</string>
+  <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
+  <string name="morphe_music_soundproof_about_summary">"Կատարողների տվյալները ստացվում են SoundProof-Dumps-ից (github.com/NuclearBlox/SoundProof-Dumps), որը ներբեռնվում է օրական մեկ անգամ: Բաց թողնելը նշանակում է, որ ոչինչ չի ուղարկվի ձեր լսած երգերի մասին: SoundProof աղյուսակի բացումը ուղարկում է արտիստի ընթացիկ անունը SoundProof սերվերին՝ թարմ ձայներ ցուցադրելու և քվեարկելու համար: Սերվերը տարբերակում է քվեարկողներին IP հասցեով, ուստի ձեր ձայնը կարող է տարբեր կերպ արտացոլվել մեկ այլ ցանցում:
+
+Տվյալների բազան լիցենզավորված է ODC Open Database License (ODbL)-ով: xoundbyte-ի Soul Over AI-ից վերցված գրառումները լիցենզավորված են CC BY 4.0-ով: Կապված չէ և չի հաստատվել SoundProof-ի կամ Soul Over AI-ի կողմից:"</string>
+  <!-- layout.animatedartwork.animatedArtworkPatch -->
+  <string name="morphe_music_animated_artwork_screen_title">Անիմացիոն պատկերներ</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Ցուցադրել Spotify-ի, Apple Music-ի և Yandex Music-ի անիմացիոն շապատկերները նվագարկիչում</string>
+  <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
+  <string name="morphe_music_spotify_canvas_summary">Ցուցադրում է երգի Spotify Canvas-ը որպես նվագարկիչի ֆոն, եթե երգն ունի նմանը: Պահանջվում է Spotify տոկեն</string>
+  <string name="morphe_music_animated_artwork_spotify_token_title">Spotify տոկեն</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary">Spotify-ի sp_dc քուքին։ Spotify-ի տեքստերը օգտագործում են նույն տոկենը</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify-ն այլևս չի ընդունում այս տոկենը: Պատկեր하세요 նոր sp_dc քուքի տեղադրելու համար</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Yandex Music-ի տեսանյութերի հատվածներ</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Ցուցադրում է Yandex Music-ի տեսանյութի հատվածը որպես նվագարկիչի ֆոն, եթե երգն ունի նմանը: Հասանելի չէ բոլոր երկրներում</string>
+  <string name="morphe_music_artwork_background_brightness_title">Ֆոնային տեսանյութի պայծառություն</string>
+  <string name="morphe_music_apple_music_artwork_title">Apple Music-ի անիմացիոն շապատը</string>
+  <string name="morphe_music_apple_music_artwork_summary">Ցուցադրում է Apple Music-ի ալբոմի անիմացիոն շապատկերը նվագարկիչում, եթե ալբոմն ունի նմանը</string>
+  <string name="morphe_music_animated_artwork_priority_title">Նախընտրելի պատկեր</string>
+  <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
+  <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_glass_action_buttons_title">Ապակե գործողությունների կոճակներ</string>
+  <string name="morphe_music_glass_action_buttons_summary">Ցուցադրում է նվագարկիչի գործողությունների կոճակները, ինչպիսիք են «հավանելը» և «կիսվելը», ապակե ոճով, որպեսզի դրանք մնան ընթեռնելի անիմացիոն պատկերների վրա</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Լիաէկրան նվագարկիչ</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Ցուցադրում է բոլոր անիմացիոն պատկերները որպես նվագարկիչի ֆոն և թաքցնում է կառավարման կոճակները 5 վայրկյան անց կամ պատկերի վրա հպումից հետո</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Թաքցնել կարգավիճակի տողը լիաէկրան նվագարկիչում</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Թաքցնում է կարգավիճակի տողը, քանի դեռ նվագարկիչի կառավարման կոճակները թաքցված են</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Ցուցադրում է Canvas-ի կրկնվող տեսանյութը որպես նվագարկիչի ֆոն։ Օգտագործում է ձեր Spotify տոկենը, ինչպես Spotify-ի տեքստերի դեպքում։&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-ի պատկերնյութ&lt;/b&gt;&lt;br&gt;Ցուցադրում է ալբոմի անիմացիոն պատկերնյութը նվագարկիչի պատկերնյութի վրա։&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-ի տեսանյութեր&lt;/b&gt;&lt;br&gt;Ցուցադրում է կրկնվող տեսանյութը որպես նվագարկիչի ֆոն։ Հաշիվը պահանջվ지 չէ, սակայն Yandex Music-ը հասանելի չէ բոլոր երկրներում։&lt;br&gt;&lt;br&gt;&lt;b&gt;Նախընտրելի պատկերնյութ&lt;/b&gt;&lt;br&gt;Եթե միացված է մեկից ավելի տարբերակ, օգտագործվում է նախընտրելի պատկերնյութը, եթե երգն այն ունի։ Անիմացիոն պատկերնյութը չի ցուցադրվում, երբ նվագարկիչը ցուցադրում է տեսանյութ։&lt;br&gt;&lt;br&gt;&lt;b&gt;Լիաէկրան նվագարկիչ&lt;/b&gt;&lt;br&gt;Ցուցադրում է բոլոր աղբյուրների անիմացիոն պատկերնյութը որպես նվագարկիչի ֆոն։ Նվագարկիչի կառավարման կոճակները թաքցվում են 5 վայրկյան հետո կամ պատկերնյութին հպվելիս, իսկ զողովը ցույց է տալիս երգը, կենդանի տեքստերը և ընթացքը։ Հպվեք կառավարման կոճակները նորից ցուցադրելու համար կամ հպվեք տեքստերին՝ դրանք բացելու համար։&lt;br&gt;&lt;br&gt;&lt;b&gt;Ապակե գործողությունների կոճակներ&lt;/b&gt;&lt;br&gt;Նվագարկիչի գործողությունների կոճակները, ինչպիսիք են «հավանելը» և «կիսվելը», նկարում է որպես ապակե պատիճներ։ Աշխատում է թե՛ անիմացիոն պատկերնյութի հետ, թե՛ առանց դրա։&lt;br&gt;&lt;br&gt;&lt;b&gt;Հրաժարում պատասխանատվությունից&lt;/b&gt;&lt;br&gt;Spotify Canvas-ն օգտագործում է ոչ պաշտոնական Spotify API ձեր Spotify հաշվի հետ։ Օգտագործեք զգուշությամբ։</string>
+  <!-- layout.lyrics.lyricsPatch -->
+  <string name="morphe_music_lyrics_device_unavailable">Տեքստերը հասանելի չեն այս սարքի ֆայլի համար:</string>
+  <string name="morphe_music_lyrics_enabled_title">Օգտագործել երրորդ կողմի բառերը</string>
+  <string name="morphe_music_lyrics_enabled_summary">Ցուցադրում է բառերը երրորդ կողմի ծառայությունից, անցում է ներկառուցված բառերին, եթե ոչինչ չի գտնվել</string>
+  <string name="morphe_music_lyrics_keep_screen_on_title">Պահել էկրանը միացված տեքստերը դիտելիս</string>
+  <string name="morphe_music_lyrics_keep_screen_on_summary">Կանխում է էկրանի անջատումը, քանի դեռ տեքստերի վահանակը բաց է</string>
+  <string name="morphe_music_lyrics_section_service_title">Տեքստերի ծառայություն</string>
+  <string name="morphe_music_lyrics_section_font_animation_title">Տառատեսակ և անիմացիա</string>
+  <string name="morphe_music_lyrics_section_text_formatting_title">Տեքստի ձևավորում</string>
+  <string name="morphe_music_lyrics_section_visibility_title">Տեսանելիություն</string>
+  <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">Քարտեր և լիաէկրան</string>
+  <string name="morphe_music_lyrics_section_sync_title">Սինխրոնիզացիա</string>
+  <string name="morphe_music_lyrics_section_panel_title">Պանել</string>
+  <string name="morphe_music_lyrics_source_all_disabled">Բոլոր մատակարարները անջատված են՝ ներկառուցված տեքստերը և ամրացված տեքստերը</string>
+  <string name="morphe_music_lyrics_source_reset_title">Վերականգնե՞լ տրամադրողների հերթականությունը։</string>
+  <string name="morphe_music_lyrics_source_reset_message">Վերականգնել տրամադրողները լռելյայն առաջնահերթության հերթականությամբ</string>
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist-ին անհրաժեշտ է նաև UniDict. Offline Dictionary պրովայդերում նշեք \"Chinese and Cantonese characters (UniDict)\" և սպասեք, մինչև ներբեռնումն ավարտվի: Առանց դրա, նիշերը կարդացող ցուցակը կտա դատարկ արդյունք:
+
+Նշեք այն ցուցակները, որոնք Rime Wordlist-ը պետք է կարդա, ապա սեղմեք «Պահպանել»՝ դրանք ներբեռնելու համար: Ձեր կողմից ավելացված ցուցակը հեռացվում է, երբ դուք հանում եք նշումը:
+
+Յուրաքանչյուր ցուցակ ձեր սեփական բառ-ընթերցման աղյուսակն է՝ .dict.yaml ֆայլ հետևյալ տողերով.
+字 ham
+典 din2
+Առաջին սյունակը բառն է, երկրորդը՝ դրա ընթերցումը. լրացուցիչ սյունակները և առանց tab-ի տողերը անտեսվում են:"</string>
+  <string name="morphe_music_lyrics_rime_dict_no_table">Վերոհիշյալ լեզվի համար Rime-ի բառերի ոչ մի ցուցակ նշված չէ: Հպեք այս անվան վրա՝ մեկը նշելու համար, կամ ընտրեք լեզու, որն ունի ցուցակ</string>
+  <string name="morphe_music_lyrics_rime_dict_add_title">Ավելացնել Rime-ի բառերի ցուցակ</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">.dict.yaml ֆայլ կամ դրա պարունակող zip արխիվ՝ այնպիսի տողերով, ինչպիսիք են՝ 字 ham և 典 din2: Ցուցակը վերցվում է, երբ նշում եք այն և սեղմում «Պահպանել», իսկ լիցենզիան դուք պետք է ստուգեք</string>
+  <string name="morphe_music_lyrics_rime_dict_field_code">Լեզվի կոդը</string>
+  <string name="morphe_music_lyrics_rime_dict_field_code_hint">Երկու կամ երեք տառ, օրինակ՝ hak կամ wuu</string>
+  <string name="morphe_music_lyrics_rime_dict_field_label_hint">Ցուցադրվում է ընթերցման տակ, օրինակ՝ Hakka (Meixian)</string>
+  <string name="morphe_music_lyrics_rime_dict_field_url">Բառերի ցուցակի հասցեն</string>
+  <string name="morphe_music_lyrics_rime_dict_field_url_hint">https:// .dict.yaml-ի կամ դրա zip-ի հասցեն</string>
+  <string name="morphe_music_lyrics_rime_dict_field_char_source">Նիշեր, որոնք չկան բառի մեջ</string>
+  <string name="morphe_music_lyrics_rime_char_source_auto">Ավտոմատ</string>
+  <string name="morphe_music_lyrics_rime_char_source_cantonese">Կանտոներեն նիշեր</string>
+  <string name="morphe_music_lyrics_rime_char_source_pinyin">Մանդարին նիշեր</string>
+  <string name="morphe_music_lyrics_rime_char_source_none">Նիշի ընթերցման բացակայություն</string>
+  <string name="morphe_music_lyrics_rime_dict_incomplete">Լրացրեք կոդը, անվանումը և հասցեն</string>
+  <string name="morphe_music_lyrics_rime_dict_bad_code">Կոդը պետք է լինի երկու կամ երեք տառից, օրինակ՝ hak</string>
+  <string name="morphe_music_lyrics_rime_dict_bad_url">Հասցեն պետք է սկսվի https://-ով</string>
+  <string name="morphe_music_lyrics_rime_dict_bad_field">Անվանումը և հասցեն չեն կարող պարունակել ուղղահայաց գիծ</string>
+  <string name="morphe_music_lyrics_rime_dict_duplicate">%s-ն արդեն ունի բառերի աղյուսակ</string>
+  <string name="morphe_music_lyrics_rime_dict_reserved">%s-ն ընթերցվում է ներկառուցված ռոմանիզատորի կողմից և չի կարող ընդունել բառերի ցուցակ</string>
+  <string name="morphe_music_lyrics_rime_dict_reserved_row">Չի օգտագործվում. այս լեզուն արդեն ունի իր ընթերցումը, ուստի հանեք նշումը դրա համար</string>
+  <string name="morphe_music_lyrics_rime_dict_added">Ավելացված է %s. նշեք այն և սեղմեք «Պահպանել»՝ ներբեռնելու համար</string>
+  <string name="morphe_music_lyrics_rime_dict_ready">Բառերի ցուցակները պատրաստ են</string>
+  <string name="morphe_music_lyrics_rime_dict_ready_toast">Բառերի ցուցակները պատրաստ են (%s գրառում)</string>
+  <string name="morphe_music_lyrics_rime_dict_building">Բառերի ցուցակի ընթերցում՝ %s%%</string>
+  <string name="morphe_music_lyrics_rime_dict_failed">Բառերի ցուցակի ներբեռնումը ձախողվեց. կրկին սեղմեք «Պահպանել»՝ փորձելու համար</string>
+  <string name="morphe_music_lyrics_clear_cache_title">Մաքրել պահպանված տեքստերը</string>
+  <string name="morphe_music_lyrics_clear_cache_summary">Ջնջել այս սարքում պահված %s ՄԲ տեքստերը</string>
+  <string name="morphe_music_lyrics_clear_cache_done">Մաքրվեց %s ՄԲ</string>
+  <string name="morphe_music_lyrics_cache_loading_summary">Հաշվարկվում է քեշի չափը…</string>
+  <string name="morphe_music_lyrics_cache_lyrics_category_title">Տեքստերի քեշ</string>
+  <string name="morphe_music_lyrics_cache_clear_lyrics_title">Մաքրել տեքստերի քեշը</string>
+  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s ՄԲ (%2$s երգ)</string>
+  <string name="morphe_music_lyrics_cache_translation_category_title">Թարգմանության քեշ</string>
+  <string name="morphe_music_lyrics_cache_clear_translation_title">Մաքրել թարգմանության քեշը</string>
+  <string name="morphe_music_lyrics_cache_translation_summary">%1$s ՄԲ (%2$s թարգմանություն)</string>
+  <string name="morphe_music_lyrics_cache_transliteration_category_title">Տառադարձման քեշ</string>
+  <string name="morphe_music_lyrics_cache_clear_transliteration_title">Մաքրել տառադարձման քեշը</string>
+  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s ՄԲ (%2$s տառադարձում)</string>
+  <string name="morphe_music_lyrics_cache_ai_section_category_title">ԱՀ բաժնի քեշ</string>
+  <string name="morphe_music_lyrics_cache_clear_ai_section_title">Մաքրել AI հատվածների քեշը</string>
+  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s ՄԲ (%2$s հատվածների հավաքածու)</string>
+  <string name="morphe_music_lyrics_cache_card_ai_category_title">Քարտի AI քեշ</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">Մաքրել քարտի AI քեշը</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s ՄԲ (%2$s տարր)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">Ջնջե՞լ այս սարքի վրա պահպանված քեշավորված պատմությունների և բանալի բառերի քարտերի %1$s ՄԲ-ն (%2$s տարր):</string>
+  <string name="morphe_music_lyrics_cache_offset_category_title">Ժամանակավոր շեղման քեշ</string>
+  <string name="morphe_music_lyrics_cache_clear_offset_title">Մաքրել ժամանակավոր շեղման քեշը</string>
+  <string name="morphe_music_lyrics_cache_offset_summary">%2$s պահպանված թրեքի շեղումներ</string>
+  <string name="morphe_music_lyrics_cache_total_category_title">Քեշի ընդհանուր օգտագործումը</string>
+  <string name="morphe_music_lyrics_cache_clear_all_title">Մաքրել ամբողջ քեշը</string>
+  <string name="morphe_music_lyrics_cache_total_summary">%1$s ՄԲ (%2$s տարր)</string>
+  <string name="morphe_music_lyrics_cache_confirm_lyrics">Ջնջե՞լ այս սարքի վրա պահպանված քեշավորված տեքստերի %1$s ՄԲ-ն (%2$s երգ):</string>
+  <string name="morphe_music_lyrics_cache_confirm_translation">Ջնջե՞լ այս սարքի վրա պահվող %1$s ՄԲ-ն (%2$s թարգմանություն) քեշավորված թարգմանությունները։</string>
+  <string name="morphe_music_lyrics_cache_confirm_transliteration">Ջնջե՞լ այս սարքի վրա պահվող %1$s ՄԲ-ն (%2$s տրանսլիտերացիա) քեշավորված տրանսլիտերացիաները։</string>
+  <string name="morphe_music_lyrics_cache_confirm_ai_section">Ջնջե՞լ այս սարքի վրա պահվող %1$s ՄԲ-ն (%2$s բաժների հավաքածու) քեշավորված AI բաժնի պիտակները։</string>
+  <string name="morphe_music_lyrics_cache_confirm_offset">Ջնջե՞լ այս սարքի վրա պահվող %2$s պահպանված տրեկի շ 젊նությունները։</string>
+  <string name="morphe_music_lyrics_cache_offsets_cleared">Ժամանակավոր շեղումները մաքրվեցին</string>
+  <string name="morphe_music_lyrics_cache_confirm_all">Ջնջե՞լ այս սարքի վրա պահվող %1$s ՄԲ-ն (%2$s տարր) բոլոր քեշավորված երգերի տեքստերի տվյալները։</string>
+  <string name="morphe_music_token_dialog_get_token">Ստանալ թոքեն</string>
+  <string name="morphe_music_token_dialog_log_in">Մուտք գործել</string>
+  <string name="morphe_music_cookie_login_continue">Շարունակել</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView-ն հասանելի չէ: Տեղադրեք կամ միացրեք այն մուտք գործելու համար</string>
+  <string name="morphe_music_apple_music_token_title">Apple Music-ի մեդիա օգտատիրոջ տոկեն</string>
+  <string name="morphe_music_apple_music_token_dialog_instruction">"Տեղադրեք media-user-token քուքին music.apple.com կայքից
+
+Քայլերը
+1. Մուտք գործեք music.apple.com կայք՝ որպես անդամ
+2. Բացեք DevTools → Application → Cookies → music.apple.com
+3. Պատճենեք \"media-user-token\"-ի արժեքը"</string>
+  <string name="morphe_music_apple_music_token_toast_saved">Apple Music. media-user-token-ը պահպանված է</string>
+  <string name="morphe_music_apple_music_token_toast_cleared">Apple Music. media-user-token-ը ջնջված է</string>
+  <string name="morphe_music_apple_music_token_toast_invalid">Apple Music. անվավեր media-user-token. խնդրում ենք ստուգել և փորձել նորից</string>
+  <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
+  <string name="morphe_music_spotify_token_dialog_instruction">"Հպրեք Մուտք գործել՝ Spotify մուտք գործելու համար, կամ տեղադրեք sp_dc cookie-ն Spotify-ից:
+
+Cookie-ն տեղադրելու քայլերը.
+1. Մուտք գործեք open.spotify.com կայքում
+2. Բացեք DevTools → Application → Cookies → open.spotify.com
+3. Պատճենեք \"sp_dc\"-ի արժեքը"</string>
+  <string name="morphe_music_spotify_login_title">Մուտք գործեք Spotify</string>
+  <string name="morphe_music_spotify_login_confirm">"Spotify-ի մուտքի էջը բացվում է այս հավելվածում, և sp_dc cookie-ն պահպանվում է մուտք գործելուց հետո:
+
+Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապատասխանում Spotify-ի օգտագործման պայմաններին, և Spotify-ը կարող է արգելափակել կամ անջատել հաշիվը:
+
+Մուտք գործեք էլ. փոստի և գաղտնաբառի կամ մուտքի կոդի միջոցով: Google-ի, Facebook-ի կամ Apple-ի միջոցով մուտք գործելը կարող է այստեղ չաշխատել:"</string>
+  <string name="morphe_music_spotify_token_toast_saved">Spotify. sp_dc-ն պահպանված է</string>
+  <string name="morphe_music_spotify_token_toast_cleared">Spotify. sp_dc-ն ջնջված է</string>
+  <string name="morphe_music_spotify_token_toast_rejected">Spotify. sp_dc-ն այլևս չի աշխատում: Տեղադրեք նորը կարգավորումներում</string>
+  <string name="morphe_music_spotify_token_toast_invalid">Spotify. անվավեր sp_dc. խնդրում ենք ստուգել և փորձել նորից</string>
+  <string name="morphe_music_apple_token_optional_hint">Apple Music-ի տոկենը կամընտիր է: Առանց դրա կօգտագործվի Lyrically-ն որպես պահուստային տարբերակ</string>
+  <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics-ի հաճախորդի բանալին</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Ավելացրեք Morphe-ը Spicy Lyrics հավելվածի կատալոգից, այնուհետև տեղադրեք ստացած հաճախորդի բանալին
+
+Օգտագործեք հրապարակելի բանալինը (sl_pk_...): Երբեք մի մուտքագրեք գաղտնի բանալին (sl_sk_...). գաղտնի բանալինները պետք է մնան սերվերի վրա:"</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics. հաճախորդի բանալինը պահպանված է</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics. հաճախորդի բանալինը ջնջված է</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics. անվալի հաճախորդի բանալի - օգտագործեք հրապարակելի բանալի, որը սկսվում է sl_pk_-ով</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">Բանալին կամընտիր է: Առանց դրա օգտագործվում է RMM Revival-ը որպես պահեստային տարբերակ</string>
+  <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
+  <string name="morphe_music_deezer_arl_dialog_instruction">"Տեղադրեք arl cookie-ն Deezer-ից
+
+Քայլերը
+1. Մուտք գործեք deezer.com կայքում
+2. Բացեք DevTools → Application → Cookies → deezer.com
+3. Պատճենեք \"arl\"-ի արժեքը"</string>
+  <string name="morphe_music_deezer_arl_toast_saved">Deezer. arl-ը պահվեց</string>
+  <string name="morphe_music_deezer_arl_toast_cleared">Deezer. arl-ը ջնջվեց</string>
+  <string name="morphe_music_deezer_arl_toast_invalid">Deezer. անվավեր arl. խնդրում ենք ստուգել և փորձել նորից</string>
+  <string name="morphe_music_musixmatch_token_title">Musixmatch-ի տոկեն</string>
+  <string name="morphe_music_musixmatch_token_dialog_instruction">Ավելացրեք թոքեն միայն ձեր սեփական հաշվից օգտվելու համար: Այն պետք է լինի Musixmatch Android հավելվածից. musixmatch.com-ից պատճենված թոքենները պատկանում են հնացած desktop կլիենտին, և API-ն մերժում է դրանք</string>
+  <string name="morphe_music_musixmatch_token_optional_hint">Musixmatch-ն աշխատում է առանց թոքենի, ուստի այս դաշտը կարող է մնալ դատարկ</string>
+  <string name="morphe_music_musixmatch_token_dialog_hint">օգտատիրոջ տոկեն</string>
+  <string name="morphe_music_musixmatch_token_toast_saved">Musixmatch. օգտատիրոջ տոկենը պահվեց</string>
+  <string name="morphe_music_musixmatch_token_toast_cleared">Musixmatch. օգտատիրոջ տոկենը ջնջվեց</string>
+  <string name="morphe_music_musixmatch_token_toast_invalid">Musixmatch. անվավեր օգտատիրոջ թոքեն. խնդրում ենք ստուգել և փորձել նորից</string>
+  <string name="morphe_music_youtube_cookies_title">YouTube-ի cookies-ները</string>
+  <string name="morphe_music_youtube_cookies_dialog_instruction">"Տեղադրեք ձեր YouTube-ի cookies-ները՝ YouTube-ից սուբտիտրերը և ժամանակային տեքստերը հարցնելու համար:
+
+Քայլերը
+1. Բացեք youtube.com-ը բրաուզերում և մուտք գործեք
+2. Բացեք DevTools (F12) → Application → Cookies → youtube.com
+3. Պատճենեք cookies-ների ամբողջ տողը (key=value զույգեր՝ բաժանված կետ-ստորակետներով)
+
+Պահանջվող cookies-ները՝ SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID, LOGIN_INFO"</string>
+  <string name="morphe_music_youtube_cookies_toast_saved">YouTube. cookies-ները պահպանված են</string>
+  <string name="morphe_music_youtube_cookies_toast_cleared">YouTube. cookies-ները մաքրվեցին</string>
+  <string name="morphe_music_youtube_cookies_toast_invalid">YouTube. անվավեր cookies. խնդրում ենք ստուգել և փորձել նորից</string>
+  <string name="morphe_music_lyrics_tap_to_seek_title">Սեղմեք և պահեք տողը</string>
+  <string name="morphe_music_lyrics_tap_to_seek_summary">Հպրեք տողի վրա՝ երգի այդ պահին անցնելու համար: Երկար սեղմումը պատճենում է ձեր մատի տակ գտնվող բառը, կամ ամբողջ տողը, եթե սեղմումը բառի վրա չէ, կամ բացում է տողերի ընտրություն, եթե միացված է \"Երկար սեղմել տեքստն ընտրելու համար\" ֆունկցիան: Անջատելը հեռացնում է երկու ժեստերն էլ</string>
+  <string name="morphe_music_lyrics_show_section_title">Ցուցադրել բաժնի պիտակները</string>
+  <string name="morphe_music_lyrics_show_section_summary">Նշել լիրիկայի յուրաքանչյուր նոր բաժին փոքր պիտակով, օրինակ՝ Տուն կամ Կրկներ</string>
+  <string name="morphe_music_lyrics_show_copy_button_title">Ցուցադրել պատճենման կոճակը</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">Հպրեք՝ ցուցադրվող տեքստը պատճենելու համար, երկար սեղմեք՝ հում աղբյուրը և TTML ֆայլը պահպանելու համար</string>
+  <string name="morphe_music_lyrics_long_press_share_mode_title">Երկար սեղմել տեքստն ընտրելու համար</string>
+  <string name="morphe_music_lyrics_long_press_share_mode_summary">Երկար սեղմեք տեքստի տողի վրա՝ կիսվելու համար 1–5 տող ընտրելու նպատակով՝ բառի կամ տողի պատճենման փոխարեն</string>
+  <string name="morphe_music_lyrics_show_translate_button_title">Ցույց տալ թարգմանության կոճակը</string>
+  <string name="morphe_music_lyrics_show_translate_button_summary">Սեղմեք թարգմանությունը միացնելու/անջատելու համար. երկար սեղմեք՝ միայն թարգմանության համար: Օգտագործվում են միացված թարգմանչի ծառայությունները՝ ըստ նշված հերթականության</string>
+  <string name="morphe_music_lyrics_show_romanize_button_title">Ցույց տալ ռոմանիզացիայի կամ տառադարձման կոճակը</string>
+  <string name="morphe_music_lyrics_show_romanize_button_summary">Սեղմեք ռոմանիզացիան կամ տառադարձումը միացնելու/անջատելու համար. երկար սեղմեք՝ միայն ռոմանիզացիայի կամ տառադարձման համար: Օգտագործվում են միացված ռոմանիզացիայի ծառայությունները՝ ըստ նշված հերթականության</string>
+  <string name="morphe_music_lyrics_show_current_button_title">Ցուցադրել «Ընթացիկը» կոճակը</string>
+  <string name="morphe_music_lyrics_show_current_button_summary">Երգի տեքստը ձեռքով թերթելիս ցուցադրում է կոճակ, որը վերադարձնում է երգվող տողին</string>
+  <string name="morphe_music_lyrics_show_fullscreen_button_title">Ցուցադրել լիաէկրան կոճակը</string>
+  <string name="morphe_music_lyrics_show_fullscreen_button_summary">Երգի տեքստը ձեռքով թերթելիս ցույց է տալիս կոճակ, որն ընդլայնում է տեքստը լրիվ էկրանի չափով</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Շապիկը լանդշաֆտ լիաէկրանի մեջ</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Լանդշաֆտ ռեժիմում ցույց է տալիս ալբոմի շապիկը տեքստի կողքին. անջատեք, որպեսզի տեքստը զբաղեցնի ամբողջ լայնությունը</string>
+  <string name="morphe_music_lyrics_cover_style_toast">Շապիկի ոճը՝</string>
+  <string name="morphe_music_lyrics_fullscreen_enter">Տեքստը լրիվ էկրանով</string>
+  <string name="morphe_music_lyrics_fullscreen_exit">Դուրս գալ լրիվ էկրանից</string>
+  <string name="morphe_music_lyrics_allow_transliteration_title">Միացնել տառադարձումը</string>
+  <string name="morphe_music_lyrics_allow_transliteration_summary">Թույլատրել ոչ լատինական ընթերցումները տեքստի աղբյուրից. անջատված լինելու դեպքում կպահպանվեն միայն լատինական տառերը, շեշտադրված տառերը և տոնային թվերը</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Կարդում է ժամանակային լիրիկայի յուրաքանչյուր բառ (բառերի սինխրոնիզացիան միացված է). կորեերենի համար ներբեռնում պետք չէ, քսաներեք գրեր կիսում են մեկ CLDR ներբեռնումը, Han նշանները կարդացվում են Rime Wordlist-ի կողմից, երբ դրա բառերի աղյուսակը ընդգրկում է լեզուն</string>
+  <string name="morphe_music_lyrics_local_romanization_download_started">Կարդալու բառարանների ներբեռնում...</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_ready">Ընթերցումները պատրաստ են (%s գրառում)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_failed">Ներբեռնումը ձախողվեց. անջատեք և նորից միացրեք սա՝ կրկնելու համար</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_ja_parent">Ճապոներեն</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_zh_parent">Չինարեն</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 ՄԲ) — արագ մորֆոլոգիական վերլուծիչ և ruby</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict (~75 ՄԲ) — ճապոներեն բառերի ամբողջական բառարան</string>
+  <string name="morphe_music_lyrics_japanese_dict_engine_title">Առաջնահերթություն և պահուստային հերթականություն</string>
+  <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromoji-ի առաջնահերթություն (SudachiDict-ի պահուստային տարբերակ)</string>
+  <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict-ի առաջնահերթություն (Kuromoji-ի պահուստային տարբերակ)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">CLDR ընթերցման ոճը</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">BGN/PCGN առաջնահերթություն (պարզ ընթերցում, առանց ակադեմիական նշանների)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">CLDR ստանդարտ առաջնահերթություն (ակադեմիական տրանսլիտերացիա)</string>
+  <string name="morphe_music_lyrics_custom_font_title">Երգերի տեքստերի հատուկ տառատեսակ</string>
+  <string name="morphe_music_lyrics_custom_font_summary_default">Համակարգի լռելյայն տառատեսակը (հպրեք .ttf կամ .otf տառատեսակի ֆայլ վերբեռնելու համար)</string>
+  <string name="morphe_music_lyrics_custom_font_summary_active">Ակտիվ տառատեսակ՝ %s</string>
+  <string name="morphe_music_lyrics_custom_font_dialog_message">Վերբեռնեք .ttf կամ .otf տառատեսակի ֆայլ (օրինակ՝ SF Pro Bold, Inter Bold կամ Inter ExtraBold) ձեր սարքի հիշողությունից՝ երգերի տեքստերի տեսարանում օգտագործելու համար:</string>
+  <string name="morphe_music_lyrics_custom_font_choose">Վերբեռնել տառատեսակը</string>
+  <string name="morphe_music_lyrics_custom_font_reset">Վերադարձնել լռելյայն արժեքին</string>
+  <string name="morphe_music_lyrics_custom_font_applied">Կիրառվել է տեքստի հատուկ տառատեսակ՝ %s</string>
+  <string name="morphe_music_lyrics_custom_font_cleared">Վերադարձվել է տեքստի լռելյայն տառատեսակին</string>
+  <string name="morphe_music_lyrics_custom_font_invalid">Անվավեր կամ չաջակցվող տառատեսակի ֆայլ (պահանջվում է .ttf կամ .otf)</string>
+  <string name="morphe_music_lyrics_share_preview_title">Կիսվել տեքստով</string>
+  <string name="morphe_music_lyrics_share_button">Կիսվել</string>
+  <string name="morphe_music_lyrics_share_select_hint">Հպեք 1–5 տողի</string>
+  <string name="morphe_music_lyrics_share_max_lines">Առավելագույնը 5 տող</string>
+  <string name="morphe_music_lyrics_share_failed">Չհաջողվեց ստեղծել տեքստի կիսման քարտը</string>
+  <string name="morphe_music_lyrics_share_bg_blur">Մշուշում</string>
+  <string name="morphe_music_lyrics_share_bg_cover">Շապիկ</string>
+  <string name="morphe_music_lyrics_share_bg_color">Գույն</string>
+  <string name="morphe_music_lyrics_share_bg_photo">Լուսանկար</string>
+  <string name="morphe_music_lyrics_share_branding_logo">Լոգո</string>
+  <string name="morphe_music_lyrics_share_layer_romaji">Ռոմաջի</string>
+  <string name="morphe_music_lyrics_share_layer_translate">Թարգմանել</string>
+  <string name="morphe_music_lyrics_share_layer_bg">Ֆոն</string>
+  <string name="morphe_music_lyrics_share_layer_date">Ամսաթիվ</string>
+  <string name="morphe_music_lyrics_share_layer_time">Ժամ</string>
+  <string name="morphe_music_lyrics_share_time_clock">Ժամացույցի ժամը</string>
+  <string name="morphe_music_lyrics_share_time_period">Օրվա ժամանակահատված (կեսօր)</string>
+  <string name="morphe_music_lyrics_share_time_literary">Գրական ժամանակ</string>
+  <string name="morphe_music_lyrics_share_time_literary_00_02">Կեսգիշեր</string>
+  <string name="morphe_music_lyrics_share_time_literary_02_04">Լուսամփոսի ժամեր</string>
+  <string name="morphe_music_lyrics_share_time_literary_04_06">Առաջին լույսերը</string>
+  <string name="morphe_music_lyrics_share_time_literary_06_08">Վաղ առավոտ</string>
+  <string name="morphe_music_lyrics_share_time_literary_08_11">Առավոտ</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">Կեսօր</string>
+  <string name="morphe_music_lyrics_share_time_literary_13_15">Կեսօրից հետո</string>
+  <string name="morphe_music_lyrics_share_time_literary_15_17">Կեսկերևակ</string>
+  <string name="morphe_music_lyrics_share_time_literary_17_18">Մթնոլորտ</string>
+  <string name="morphe_music_lyrics_share_time_literary_18_19">Երեկո</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">Երեկոյան մթնում</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">Գիշերվա խորքը</string>
+  <string name="morphe_music_lyrics_share_layer_weekday">Աշխատանքային օր</string>
+  <string name="morphe_music_lyrics_share_guess">Կռահիր</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">Կռահի՛ր երգը։</string>
+  <string name="morphe_music_lyrics_share_guess_caption">Կռահի՛ր երգը: Հարցն այստեղ է:</string>
+  <string name="morphe_music_lyrics_share_mode_lyrics">Տեքստեր</string>
+  <string name="morphe_music_lyrics_share_mode_story">Պատմություն</string>
+  <string name="morphe_music_lyrics_share_mode_word_cloud">Բառերի ամպ</string>
+  <string name="morphe_music_lyrics_share_layer_keyword">Բանալի բառեր</string>
+  <string name="morphe_music_lyrics_share_layer_mood">Տրամադրություն</string>
+  <string name="morphe_music_lyrics_share_layer_story_text">Պատմություն</string>
+  <string name="morphe_music_lyrics_share_layer_hook">Հուկ</string>
+  <string name="morphe_music_lyrics_share_layer_source">Աղբյուր</string>
+  <string name="morphe_music_lyrics_share_layer_background">Ֆոն</string>
+  <string name="morphe_music_lyrics_share_layer_imagery">Պատկերներ</string>
+  <string name="morphe_music_lyrics_share_keyword_loading">Հիմնաբառերի արտահանում...</string>
+  <string name="morphe_music_lyrics_share_keyword_failed">Չհաջողվեց արտահանել հիմնաբառերը</string>
+  <string name="morphe_music_lyrics_share_word_cloud_loading">Բառերի ամպի ստեղծում...</string>
+  <string name="morphe_music_lyrics_share_word_cloud_empty">Չկան բառեր ամպի համար</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">Բառերի ամպի ստոպբառեր</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">Բառեր, որոնք անտեսվում են տեղային բառերի ամպի կողմից: Հպրեք խմբագրելու համար</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">Անտեսվող բառեր (բաժանված ստորակետով, բացատով կամ տողով)</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Բառերի ամպի հատուկ գոյականներ</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Անուններ, որոնք բաց են թողնվել տեղային բառերի ամպից: Հպրեք խմբագրելու համար</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Սեփական անուններ (բաժանված ստորակետով, բացատով կամ տողով)</string>
+  <string name="morphe_music_lyrics_cover_style_params_title">Շապիկի ոճի պարամետրեր</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Շապիկի նախապահված բոլոր պարամետրերը մեկ JSON-ում: Հպրեք՝ խմբագրելու համար</string>
+  <string name="morphe_music_lyrics_cover_style_params_label">Պարամետրերի JSON</string>
+  <string name="morphe_music_lyrics_share_story_loading">Պատմությունը ստեղծվում է…</string>
+  <string name="morphe_music_lyrics_share_story_failed">Չհաջողվեց ստեղծել պատմությունը</string>
+  <string name="morphe_music_lyrics_story_source_lyrics">Բառերի պատկերներ</string>
+  <string name="morphe_music_lyrics_share_source_line">Ստեղծված է %s-ից</string>
+  <string name="morphe_music_lyrics_share_source_ai_line">Ստեղծված է AI-ի կողմից</string>
+  <string name="morphe_music_lyrics_share_custom_color">Անհատական գույն</string>
+  <string name="morphe_music_lyrics_share_text_color">Բառերի տեքստի գույնը</string>
+  <string name="morphe_music_lyrics_share_photo_failed">Չհաջողվեց բեռնել ընտրված պատկերը</string>
+  <string name="morphe_music_lyrics_share_card_cta">Կիսվել քարտով</string>
+  <string name="morphe_music_lyrics_copy_text_cta">Պատճենել տեքստը</string>
+  <string name="morphe_music_lyrics_share_back">Վերադառնալ տեքստի ընտրության էջ</string>
+  <string name="morphe_music_lyrics_share_loading_photo">Լուսանկարի բեռնում...</string>
+  <string name="morphe_music_lyrics_share_preparing">Քարտի ստեղծում...</string>
+  <string name="morphe_music_lyrics_share_color_swatch">Գույնի նմուշ %s</string>
+  <string name="morphe_music_lyrics_share_unknown_track">Անհայտ տրեկ</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_unidict">Չինարեն և կանտոներեն նիշեր (UniDict, ~8 ՄԲ)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_chinese">Չինարեն բառեր (pinyin-pro, ~17 ՄԲ)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_jieba">Չինարեն բառերի սեգմենտացիա (jieba, ~5 ՄԲ)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Հունարեն, սլավոնական կիրիլիցա (ներառյալ՝ ռուսերեն, ուկրաիներեն, բուլղարերեն, սերբերեն, բելառուսերեն, մակեդոներեն), վրացերեն, հայերեն, եբրայերեն, արաբերեն, ամհարիկերեն, սիրիական և ինը հնդիկ գրեր (դեվանագարի, բենգալի, գուջարատի, գուրմուխի, կաննադա, մալայալամ, օրիյա, տամիլ, տելուգու) տրանսլիտերացիա. BGN/PCGN ընթերցման ոճը կամընտիր է (CLDR, ~0.5 ՄԲ)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO. 58 լեզուների համար նախադասության կառուցվածքային բառեր, որոնք օգտագործվում են բառերի ամպի համար (~0.2 ՄԲ)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Սեփական անուններ. 400+ լեզուներով մարդկանց, վայրերի և կազմակերպությունների անուններ, որոնք օգտագործվում են բառերի ամպի համար (~68 ՄԲ)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Թայերեն բառեր տեղական սեգմենտացիայի համար + RTGS (PyThaiNLP words_th, ~1 ՄԲ)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_building">Կարդացվում է %1$s-ը․ %2$s%%</string>
+  <string name="morphe_music_lyrics_show_refresh_button_title">Ցույց տալ Refresh կոճակը</string>
+  <string name="morphe_music_lyrics_show_refresh_button_summary">Հպեք՝ հաջորդ տեքստի տարբերակին անցնելու համար. սեղմեք երկար՝ ըստ երգի վերնագրի և կատարողի տեքստեր փնտրելու համար</string>
+  <string name="morphe_music_lyrics_search_dialog_title">Փնտրել տեքստերը</string>
+  <string name="morphe_music_lyrics_search_title_hint">Երգի վերնագիր</string>
+  <string name="morphe_music_lyrics_search_artist_hint">Արտիստ</string>
+  <string name="morphe_music_lyrics_search_empty">Մուտքագրեք երգի վերնագիրը և արտիստին</string>
+  <string name="morphe_music_lyrics_search_google">Փնտրել Google-ով</string>
+  <string name="morphe_music_lyrics_search_no_providers">Ակտիվացված մատակարարներից ոչ մեկը չի կարող փնտրել այլ երգեր</string>
+  <string name="morphe_music_lyrics_import_ttml">Ներմուծել TTML ֆայլը</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Բառերը ներմուծվեցին ֆայլից</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Ֆայլը չունի TTML բառեր</string>
+  <string name="morphe_music_lyrics_saved">Պահպանված է</string>
+  <string name="morphe_music_lyrics_written_by">Գրված է՝ %s</string>
+  <string name="morphe_music_lyrics_word_sync_title">Ընդգծել սինխրոնացված բառերը կամ վանկերը</string>
+  <string name="morphe_music_lyrics_word_sync_summary">Առաջնահերթություն տալ բառ առ բառ տեքստերին, երբ դրանք հասանելի են: Երբ տեքստերը ունեն բառերի ժամանակային տվյալներ, ընդգծվում է յուրաքանչյուր բառ կամ վանկ՝ համահունչ երաժշտությանը</string>
+  <string name="morphe_music_lyrics_word_animation_mode_title">Բառերի ընդգծման ոճը</string>
+  <string name="morphe_music_lyrics_word_anim_style_label">Ընդգծման ոճը</string>
+  <string name="morphe_music_lyrics_word_anim_smooth">Հարթ անցում և փայլ</string>
+  <string name="morphe_music_lyrics_word_anim_smooth_desc">Փափուկ գրադիենտային անցում՝ թեթև բարձրացմամբ, մասշտաբավորմամբ և փայլով պահած բառերի համար</string>
+  <string name="morphe_music_lyrics_word_anim_sharp">Կտրուկ անցում</string>
+  <string name="morphe_music_lyrics_word_anim_sharp_desc">Պրոգրեսիվ անցում յուրաքանչյուր բառի վրայով՝ հստակ սահմանով և առանց փայլի</string>
+  <string name="morphe_music_lyrics_word_anim_character">Նիշերի սահմաններ</string>
+  <string name="morphe_music_lyrics_word_anim_character_desc">Լուսավորում է յուրաքանչյուր բառը կամ միավորը միանգամից, երբ սկսվում է դրա ժամանակային նշումը</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke">Կարաոկե</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke_desc">Ընդգծում է միայն ակտիվ բառը և նորից մթնեցնում է նախորդ բառերը</string>
+  <string name="morphe_music_lyrics_spring_scroll_title">Օգտագործել զնբർկող թերթում</string>
+  <string name="morphe_music_lyrics_spring_scroll_summary">Թերթում է երգի տեքստը զնբർկող ֆիզիկայի միջոցով և յուրաքանչյուր տողը մի փոքր տեղաշարժում է նախորդից հետո: Անջատեք՝ դանդաղ սարքերի վրա մարտկոցի ծախսը նվազեցնելու համար</string>
+  <string name="morphe_music_lyrics_relax_scroll_title">Հանգիստ թափառում</string>
+  <string name="morphe_music_lyrics_relax_scroll_summary">Դանդաղեցնում է երգի տեքստի թափառման անիմացիան և ոչ ակտիվ տողերը թողնում է ամբողջական չափսի</string>
+  <string name="morphe_music_lyrics_blur_inactive_title">Շատել ոչ ակտիվ տողերը</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Մեղմորեն շատում է յուրաքանչյուր տող, որը տվյալ պահին չի երգվում, իսկ որքան հեռու է, այնքան ավելի ուժեղ (Android 12 և ավելի ուշ): Android 12-ից առաջ ոչ ակտիվ տողերը մնում են հստակ</string>
+  <string name="morphe_music_lyrics_gap_dots_title">Ցույց տալ ինստրումենտալ դադարի կետերը</string>
+  <string name="morphe_music_lyrics_gap_dots_summary">Ցույց է տալիս երեք կետեր տողերի միջև երկար ինստրումենտալ դադարի ժամանակ, որոնք լցվում են դադարի ավարտի հետ մեկ ساتھ</string>
+  <string name="morphe_music_lyrics_focus_spotlight_title">Ավելի մոռացնել հեռավոր տողերը</string>
+  <string name="morphe_music_lyrics_focus_spotlight_summary">Ավելի շատ մոռացնում է յուրաքանչյուր ոչ ակտիվ տողը, որքան այն հեռու է երգվող տողից: Անջատված լինելիս բոլոր ոչ ակտիվ տողերը մոռացվում են նույն չափով</string>
+  <string name="morphe_music_lyrics_line_scale_title">Փոքրացնել ոչ ակտիվ տողերը</string>
+  <string name="morphe_music_lyrics_line_scale_summary">Այն տողերը, որոնք տվյալ պահին չեն երգվում, դարձնում է մի փոքր ավելի փոքր և գունամոռացնում</string>
+  <string name="morphe_music_lyrics_split_background_title">Ցուցադրել հետնապլանի վոկալը առանձին</string>
+  <string name="morphe_music_lyrics_split_background_summary">Առանձնացնում է հետնապլանի վոկալը և ներդաշնակությունը հիմնական տողից: Փակագծերում գրված հետնապլանի վոկալը, օրինակ՝ \"(Oh) I want you\", տեղափոխում է երգվող տողից դեպի իր սեփական ավելի մգլի տողը</string>
+  <string name="morphe_music_lyrics_hide_played_title">Թաքցնել հնչեցված տեքստերը</string>
+  <string name="morphe_music_lyrics_hide_played_summary">Թաքցնել տեքստի տողերը, որոնք գտնվում են ընթացիկ տողից վերև</string>
+  <string name="morphe_music_lyrics_hide_unplayed_title">Թաքցնել չհնչեցված տեքստերը</string>
+  <string name="morphe_music_lyrics_hide_unplayed_summary">Թաքցնել տեքստի տողերը, որոնք գտնվում են ընթացիկ տողից ներքև</string>
+  <string name="morphe_music_lyrics_dynamic_background_animated_title">Անիմացնել դինամիկ ֆոնը</string>
+  <string name="morphe_music_lyrics_dynamic_background_animated_summary">Շարժել ֆոնը նվագարկման ժամանակ և համաժամեցնել այն երաժշտության հետ, եթե YouTube Music-ը ունի միկրոֆոնի թույլտվություն: Անջատեք՝ անշարժ ֆոնի համար, որն ավելի քիչ է սպառում մարտկոցը</string>
+  <string name="morphe_music_lyrics_panel_bg_title">Լիրիկայի ֆոնը</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Կարգավորեք լռելյայն ֆոնը, դինամիկ ֆոնը, ալբոմի շապիկը, միագույնը, լուսանկարը կամ անիմացիոն պատկերը</string>
+  <string name="morphe_music_lyrics_panel_bg_style_label">Ֆոնի ոճը</string>
+  <string name="morphe_music_lyrics_panel_bg_default">Լռելյայն (Հավելվածի ֆոն)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic">Դինամիկ</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Անիմացիոն պատկեր</string>
+  <string name="morphe_music_lyrics_panel_bg_default_hint">Օգտագործում է YouTube Music-ի սովորական լռելյայն ֆոնը՝ առանց դինամիկ ֆոնի կամ հատուկ շերտերի</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Նվագում է երգի անիմացիոն պատկերը, եթե Անիմացիոն պատկերը միացված է և երգն ունի այդպիսին: Հակառակ դեպքում օգտագործում է դինամիկ ֆոնը</string>
+  <string name="morphe_music_lyrics_panel_bg_cover_hint">Օգտագործում է ակտիվ թրեքի ալբոմի շապիկը՝ բառերի հետևում մուգ շերտով՝ ընթեռնելիության համար</string>
+  <string name="morphe_music_lyrics_panel_bg_color_label">Ֆոնի գույնը</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_label">Անհատական լուսանկար</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_saved">Պահպանված հատուկ լուսանկարը պատրաստ է</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_empty">Լուսանկար չի ընտրվել (կկիրառվի լռելյայն տարբերակը)</string>
+  <string name="morphe_music_lyrics_panel_bg_choose_photo">Ընտրել լուսանկարը</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_applied">Բառերի հատուկ ֆոնային լուսանկարը պահպանված է</string>
+  <string name="morphe_music_lyrics_appearance_separate_title">Առանձնացնել վահանակը և ամբողջ էկրանը</string>
+  <string name="morphe_music_lyrics_bg_separate_summary">Օգտագործել ֆոնի տարբեր ոճեր բառերի վահանակի և ամբողջ էկրանի համար</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Օգտագործեք տեքստի տարբեր չափսեր և գույներ երգերի վահանակի և լրիվ էկրանի համար</string>
+  <string name="morphe_music_lyrics_surface_panel">Վահանակ</string>
+  <string name="morphe_music_lyrics_surface_fullscreen">Լրամասն էկրան</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Պատուհան՝ %1$s · Լրամասն էկրան՝ %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Երկուսն էլ</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Դինամիկ (Անիմացիոն)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Դինամիկ (Ստատիկ)</string>
+  <string name="morphe_music_lyrics_panel_bg_off">Անջատված (Հավելվածի լռելյայն)</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both">Լրամասն էկրան &amp; պատուհան</string>
+  <string name="morphe_music_lyrics_text_color_swatch_label">Տեքստի գույնը</string>
+  <string name="morphe_music_lyrics_text_color_auto">Ալբոմի գույնը</string>
+  <string name="morphe_music_lyrics_text_color_preset_1">Հնարյուն</string>
+  <string name="morphe_music_lyrics_text_color_preset_2">Կոռալ</string>
+  <string name="morphe_music_lyrics_text_color_preset_3">Անանուխ</string>
+  <string name="morphe_music_lyrics_text_color_preset_4">Երկնագույն</string>
+  <string name="morphe_music_lyrics_text_color_preset_5">Լավանդա</string>
+  <string name="morphe_music_lyrics_text_color_preset_6">Տաք սպիտակ</string>
+  <string name="morphe_music_lyrics_text_color_preset_7">Սև</string>
+  <string name="morphe_music_lyrics_duet_palette">Խմբագրել դուետի գույները</string>
+  <string name="morphe_music_lyrics_duet_colors_title">Դուետի վոկալի գույները</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Հպեք գործակալին՝ նախապես սահմանված գույները փոխելու համար: Սեղմած պահեք՝ հատուկ գույն սահմանելու համար</string>
+  <string name="morphe_music_lyrics_preview_line_active">Տեքստի ընթացիկ տողը</string>
+  <string name="morphe_music_lyrics_preview_line_translation">Թարգմանված կամ երկրորդային տողը</string>
+  <string name="morphe_music_lyrics_preview_line_next">Տեքստի հաջորդ տողը</string>
+  <string name="morphe_music_lyrics_preview_line_background">Ֆոնային վոկալ</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Ֆոնային թարգմանված կամ լրացուցիչ տող</string>
+  <string name="morphe_music_lyrics_mediasession_title">Ցուցադրել MediaSession-ի տեքստերը կողպված էկրանին</string>
+  <string name="morphe_music_lyrics_mediasession_summary">Ցուցադրում է ընթացիկ տողը կողպելու էկրանին, Android Auto-ում և Bluetooth-ով</string>
+  <string name="morphe_music_lyrics_miniplayer_title">Ցուցադրել մինի-նվագարկիչի տեքստերը</string>
+  <string name="morphe_music_lyrics_miniplayer_summary">Ցուցադրում է ընթացիկ տողը մինիպլայերում, իսկ թրեքը տեղափոխվում է ենթավերնագրի տող</string>
+  <string name="morphe_music_lyrics_player_live_title">Ցուցադրել կենդանի տեքստերը թրեքի վերնագրի ներքևում</string>
+  <string name="morphe_music_lyrics_player_live_summary">Ցուցադրում է սինխրոնացված միտող karaoke նախադիտում երգի վերնագրի և կատարողի ներքևում: Հետևում է միայն ակտիվ թարգմանությանը, միայն ռոմանիզացիային կամ երկակի ռեժիմին</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Բեռնում է տեքստերը</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Երգը սկսվում է</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Երաժշտությունը սկսվում է</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Նախաբան</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Շուտով կսկսվի</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Ինստրումենտալ</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Ինստրումենտալ դադար</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Երաժշտական դադար</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Միջերկու</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Բառերը ավարտվեցին</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Բառերի ավարտ</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Գործիքային վերջաբան</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Վերջաբան</string>
+  <string name="morphe_music_lyrics_mini_track_format_title">Երգի վերնագիր/կատարողի ձևաչափ</string>
+  <string name="morphe_music_lyrics_mini_track_format_summary">Մինիպլեյերում և MediaSession-ում բառերի հետ ցուցադրվող թրեկի ձևաչափը: {t}-ն վերնագիրն է, {a}-ն կատարողը, իսկ {v}-ն տարբերակը, օրինակ՝ Acoustic, եթե բառերի աղբյուրը տրամադրում է այդպիսին: Երկու կետերի միջև գրված տեքստը ցուցադրվում է միայն այն դեպքում, երբ դրա ներսի բոլոր փոփոխականները ունեն արժեք. սովորական կետի համար գրեք \\: Յուրաքանչյուր տող ցուցադրվում է հերթով՝ փոխվելով բառերի փոփոխության հետ մեկտեղ</string>
+  <string name="morphe_music_lyrics_mini_encapsulation_title">Լիրիկայի տողի ձևաչափ</string>
+  <string name="morphe_music_lyrics_mini_encapsulation_summary">Լիրիկայի տողի ձևաչափը մինի-նվագարկիչում և MediaSession-ում: {lrc}-ն տողն է, իսկ {n}-ը՝ թե քանի անգամ է այն երգվում հաջորդաբար: Վերջակետների միջև գտնվող տեքստը ցուցադրվում է միայն, երբ տողը կրկնվում է: Վերջակետի համար օգտագործեք \\:</string>
+  <string name="morphe_music_lyrics_mini_encapsulation_invalid">Ձևաչափը պետք է պարունակի {lrc}</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Արտիստ-տողի կաղապար և անիմացիայի ժամանակացույց</string>
+  <string name="morphe_music_lyrics_mini_artist_min_label">Էկրանի նվազագույն ժամանակը (մվ)</string>
+  <string name="morphe_music_lyrics_mini_artist_max_label">Էկրանի առավելագույն ժամանակը (մվ)</string>
+  <string name="morphe_music_lyrics_mini_artist_timing_explanation">Միայն բազմատող անիմացիաների համար: Պահպանեք յուրաքանչյուր կադրը առնվազն նվազագույն ժամանակի ընթացքում: Առավելագույնի դեպքում, առաջացնեք արտիստի տողը, նույնիսկ եթե լիրիկան մնում է նույնը:</string>
+  <string name="morphe_music_lyrics_mini_artist_timing_invalid">Նվազագույնը պետք է լինի 0 կամ ավելի: Առավելագույնը պետք է լինի ավելի մեծ, քան 0-ն, և առնվազն հավասար նվազագույնին:</string>
+  <string name="morphe_music_lyrics_mini_line_limits_title">Տողի երկարության սահմանափակումներ</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Բառերի և արտիստի տողի սահմանափակումներ, և լրիվ լայնությամբ նիշի կշիռը</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Բառերի տողի սահմանափակում
+Բաժանել ավելի երկար բառերը հավասար կեսերի: 0-ն անջատում է բաժանումը:"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_artist">"Արտիստի տողի սահմանափակում
+Բաժանել լրացված թրեքի ձևաչափը փոխվող շրջանակների: 0-ն անջատում է բաժանումը:"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_weight">"Լրիվ լայնությամբ նիշի կշիռը
+Կիրառվում է երկու սահմանափակումների համար էլ: 1.75-ի դեպքում չորս լրիվ լայնությամբ նիշերը հաշվարկվում են որպես 7:"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_invalid">Մուտքագրեք ամբողջ թվային սահմանափակումներ 0-ից 10000-ի միջակայքում և նիշի կշիռ, որը մեծ է 0-ից</string>
+  <string name="morphe_music_lyrics_mini_instrumental_title">Ինստրումենտալ դադար</string>
+  <string name="morphe_music_lyrics_mini_instrumental_summary">Ցուցադրվում է փոքրացված նվագարկիչում և MediaSession-ում գործիքային դադարի ժամանակ: Յուրաքանչյուր տողը մեկ անիմացիոն կադր է: {t}-ն վերնագիրն է, {a}-ն՝ արտիստը, իսկ {lrc}-ն՝ լիրիկայի վերջին տողը</string>
+  <string name="morphe_music_lyrics_mini_next_offset_ms_title">Փոքրացված նվագարկիչի և MediaSession-ի ժամանակային շեղում</string>
+  <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Տեղաշարժում է այն պահը, երբ հաջորդ տողը ցուցադրվում է փոքրացված նվագարկիչում և MediaSession-ում: Օգտագործեք բացասական արժեք, եթե տողերը ուշ են հայտնվում, օրինակ՝ կողպեքի էկրանին</string>
+  <string name="morphe_settings_music_lyrics_metadata_title">Զտիչներ</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Օգտագործել LiteRT-LM նմանության զտիչը</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Նաև հեռացնում է այն տողերը և վերնագրի զարդարանքները, որոնք համապատասխանում են ձեր պահպանած զտիչներին՝ օգտագործելով սարքի վրա ներբեռնված ներդրման մոդելը: Սեփական անունները և ստոփ-բառերը պաշտպանում են միայն տեքստը: Պահանջվում է AI որոնման մոդել. հնարավոր չէ միացնել, քանի դեռ այն ներբեռնված չէ</string>
+  <string name="morphe_music_lyrics_custom_regex_title">Մետատվյալների regex</string>
+  <string name="morphe_music_lyrics_custom_regex_summary">Կանոնավոր արտահայտություն, որը կիրառվում է վերնագրերի, կատարողների և ալբոմների վրա՝ նախքան տեքստերի որոնումը և երկու վերնագրերի համապատասխանությունը գնահատելիս: Թողեք դատարկ՝ երկուսն էլ անջատելու համար: Լռելյայն տարբերակը հեռացնում է տարածված ավելորդությունները, ինչպիսիք են \"Official Video\"-ն, \"Remaster\"-ը, \"【插曲】\"-ը և \"- Topic\"-ը</string>
+  <string name="morphe_music_lyrics_text_filter_title">Տեքստերի զտիչի regex</string>
+  <string name="morphe_music_lyrics_text_filter_summary">Կանոնավոր արտահայտություն, որը կիրառվում է միայն տեքստերի բնօրինակ տեքստի վրա (ոչ թե թարգմանությունների կամ ռոմանիզացիայի): Թողեք դատարկ՝ անջատելու համար</string>
+  <string name="morphe_music_lyrics_credit_line_regex_title">Տեղեկատվական տողերի նշաններ</string>
+  <string name="morphe_music_lyrics_credit_line_regex_summary">Եթե տեքստերը սխալ կերպով են զտվել դեպի ներքև, կարգավորեք կամ մաքրեք սա: Ստորակետով բաժանված նշաններ. նշան պարունակող տողերը, որոնց հաջորդում է վերջակետ, ցուցադրվում են որպես հեղինակային տեղեկություն ներքևում: Թողեք դատարկ՝ անջատելու համար</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Տեքստի նորմալացում</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Նորմալացնում է երգերի տեքստերի մեծատառությունը. յուրաքանչյուր տողի առաջին տառը, \"Ես\" դերանունը և լատինական, կիրիլիցա ու հունական տարածված հապավումները, միևնույն ժամանակ i.e./e.g./т.д./π.χ.-ները թողնելով փոքրատառ, իսկ միշտ փոփոխական ռեգիստրով գրված բառերը՝ անփոփոխ</string>
+  <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Հեռացնել վերջնակետային նշանները</string>
+  <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Հեռացնում է վերջակետները, ստորակետները, երկչնակները և կիսավերջակետները երգի տողերի վերջից: Հարցականները, բացականչական նշանները, ellipsis-ները, չակերտները և փակագծերը պահպանվում են:</string>
+  <string name="morphe_music_lyrics_han_form_title">Չինարենի ձևի փոխակերպում</string>
+  <string name="morphe_music_lyrics_han_form_summary">Միացված լինելիս հետևում է թարգմանության թիրախ լեզվին՝ լիրիկան պարզեցված և ավանդական գրության միջև փոխակերպելու համար</string>
+  <string name="morphe_music_lyrics_text_size_title">Տեքստի չափսը և գույնը</string>
+  <string name="morphe_music_lyrics_text_size_summary">Երգերի տեքստի չափսը և գույնը</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Տեքստի չափսը</string>
+  <string name="morphe_music_lyrics_offset_ms_title">Ժամանակային գլոբալ շեղում</string>
+  <string name="morphe_music_lyrics_offset_ms_summary">Սինխրոնացված տեքստերը հետևում են վերարտադրմանը: Եթե դրանք շեղվում են, կարգավորեք ժամանակային շեղումը: Տեղափոխեք սինխրոնացված տեքստերը առաջ կամ հետ: Օգտագործեք դրական արժեք, եթե տեքստերը գնում են երգից առաջ</string>
+  <string name="morphe_music_lyrics_offset_slider_hint">"Սլիդ하세요 հորիզոնականորեն՝ ժամանակավոր շեղում սահմանելու համար
+Հպեք ներքևում երկու անգամ՝ SponsorBlock հատված ձայնագրելու համար"</string>
+  <string name="morphe_music_lyrics_sb_matching_title">Օգտագործել SponsorBlock հատվածները լիրիկայի շեղման համար</string>
+  <string name="morphe_music_lyrics_sb_matching_summary">Համադրել՝ առանց SponsorBlock-ի բաց թողնած հատվածների, և տեղափոխել լիրիկան թողարկված աուդիոյի վրա: «Անջատված» տարբերակը ամբողջությամբ անտեսում է SponsorBlock-ը</string>
+  <string name="morphe_music_lyrics_sb_no_video">Այս թրեքը չունի տեսանյութի ID՝ ներկայացնելու համար</string>
+  <!-- Shown under the lyrics. The placeholder is a service name such as LRCLIB. -->
+  <string name="morphe_music_lyrics_source_label">Աղբյուր՝ %s</string>
+  <string name="morphe_music_lyrics_contribute_credit">Սեղմեք պատճենման կոճակը երկար՝ այս LRC-ը պահպանելու համար. եթե կարողանաք կատարելագործել ժամանակացույցերը և կիսվել դրանցով համայնքային մատակարարների հետ, մենք շատ երախտապարտ կլինենք</string>
+  <string name="morphe_music_lyrics_translated_by_google">Թարգմանված է Google-ի կողմից</string>
+  <string name="morphe_music_lyrics_romanized_by_google">Ռոմանիզացված է Google-ի կողմից</string>
+  <string name="morphe_music_lyrics_translated_by_ai">Թարգմանված է %s-ի կողմից</string>
+  <string name="morphe_music_lyrics_romanized_by">Տրանսլիտերացրել է %s</string>
+  <string name="morphe_music_lyrics_with_ruby_provider">%1$s (%2$s-ի միջոցով)</string>
+  <!-- Tappable label under the lyrics that turns the translation on. -->
+  <string name="morphe_music_lyrics_translate_hide">Թարգմանված</string>
+  <string name="morphe_music_lyrics_romanize_language_title">Ռոմանիզացման կամ տրանսլիտերացիայի լեզուն</string>
+  <string name="morphe_music_lyrics_translation_target_language">"Թարգմանության թիրախ լեզու
+%s"</string>
+  <string name="morphe_music_lyrics_romanization_target_language">"Ռոմանիզացիայի կամ տառադարձման թիրախ լեզու
+%s"</string>
+  <string name="morphe_music_lyrics_translate_failed">Չհաջողվեց թարգմանել բառերը</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Չհաջողվեց թարգմանել տեքստը. %s</string>
+  <string name="morphe_music_lyrics_romanize_hide">Ռոմանիզացված</string>
+  <string name="morphe_romanize_language_DEFAULT">Ավտոմատ</string>
+  <string name="morphe_music_lyrics_romanizing">Ռոմանիզացվում է...</string>
+  <string name="morphe_music_lyrics_romanize_failed">Չհաջողվեց ռոմանիզացնել տեքստերը</string>
+  <string name="morphe_music_lyrics_romanize_language_none">Ոչինչ</string>
+  <string name="morphe_music_lyrics_ruby_language_title">Ruby-ի թիրախ</string>
+  <string name="morphe_music_lyrics_ruby_language_ai_hint">Ընտրեք, թե որ լեզվի համար լինեն ֆուրիգանան կամ արտասանության ուղեցույցները նիշերի վերևում</string>
+  <string name="morphe_music_lyrics_romanize_only">Միայն տառադարձում</string>
+  <string name="morphe_music_lyrics_dual_only">Երկակի ռեժիմ</string>
+  <string name="morphe_music_lyrics_copied">Պատճենված է հիշողության մեջ</string>
+  <string name="morphe_music_lyrics_current">Ընթացիկ</string>
+  <string name="morphe_music_lyrics_refreshing">Թարմացվում է</string>
+  <string name="morphe_music_lyrics_refreshed">Թարմացված է</string>
+  <string name="morphe_music_lyrics_transcribe_key_title">QuickLRC API բանալին</string>
+  <string name="morphe_music_lyrics_transcribe_key_summary">QuickLRC-ն տրանսկրիբացնում է կամ ժամանակային համապատասխանեցնում է ընթացիկ թրեկի տեքստերը</string>
+  <string name="morphe_music_lyrics_transcribe_key_set_summary">QuickLRC բանալին պահպանված է: Օգտագործեք համապատասխանեցման կոճակը երգերի տեքստերի որոնման պատուհանում կամ վահանակի հուշումը, երբ տրեկը չունի տեքստ</string>
+  <string name="morphe_music_lyrics_transcribe_key_saved">QuickLRC API բանալին պահպանված է</string>
+  <string name="morphe_music_lyrics_transcribe_key_rejected">QuickLRC-ը չընդունեց այդ բանալին</string>
+  <string name="morphe_music_lyrics_transcribe_key_cleared">QuickLRC API բանալին ջնջված է</string>
+  <string name="morphe_music_lyrics_transcribe_key_dialog_instruction">QuickLRC-ն ժամանակային նշումներ է ավելացնում այն տեքստերին, որոնք չունեն դրանք, կամ տրանսկրիպցիայի է ենթարկում տրեկը՝ կրեդիտների հաշվին: Բանալիի առկայության դեպքում, առանց տեքստի տրեկերը կառաջարկեն տրանսկրիպցիա, իսկ որոնման պատուհանում կհայտնվի համապատասխանեցման կոճակ</string>
+  <string name="morphe_music_lyrics_transcribe_align">Հարցումել QuickLRC համապատասխանեցում</string>
+  <string name="morphe_music_lyrics_transcribe_aligning">Համապատասխանեցում</string>
+  <string name="morphe_music_lyrics_transcribe_apply_align">Կիրառել համապատասխանեցումը</string>
+  <string name="morphe_music_lyrics_transcribe_prompt">Հարցումել QuickLRC տրանսկրիպցիա</string>
+  <string name="morphe_music_lyrics_transcribe_working">Տրանսկրիպցիա</string>
+  <string name="morphe_music_lyrics_transcribe_cancelled">Տրանսկրիպցիան չեղարկվեց</string>
+  <string name="morphe_music_lyrics_transcribe_local_unsupported">Միայն YouTube-ից նվագարկվող տրեկները կարող են տրանսկրիբացվել</string>
+  <string name="morphe_music_lyrics_transcribe_no_text">Համապատասխանեցնելու տեքստ չկա. փոխարենը կատարվում է տրանսկրիպցիա</string>
+  <string name="morphe_music_lyrics_transcribe_failed">QuickLRC-ն չկարողացավ մշակել այս տրեկը</string>
+  <string name="morphe_music_lyrics_transcribe_out_of_credits">QuickLRC-ի կրեդիտները սպառված են այս տրեկի համար</string>
+  <string name="morphe_music_lyrics_about_summary">" lyrics-ները համապատասխանեցվում են ըստ վերնագրի և կատարողի, անսովոր մետատվյալները կարող են ոչինչ չգտնել կամ գտնել սխալ տարբերակը: Տարբերակները փոխելու համար օգտագործեք refresh-ը: * նշանով մատակարարներին անհրաժեշտ է թոքեն: Միացված բոլոր մատակարարներին միշտ չէ, որ հարցումն ուղարկվում է Ձեր նշած հերթականությամբ, այլ պատասխանը ստացվում է ըստ նրանց արագության:
+
+Lyrics-ները տրամադրվում են երրորդ կողմի ծառայությունների կողմից, որոնք կապված չեն Morphe-ի հետ, չեն հովանավորվում կամ խրախուսվում նրա կողմից: Յուրաքանչյուրը օգտագործվում է այնպես, ինչպես կա. lyrics-ները, դրանց հասանելիությունը և լիցենզավորումը մնում են այդ ծառայությունների և նրանց լիցենզարուների մոտ, իսկ դրանց օգտագործումը կարող է ենթակա լինել նրանց օգտագործման պայմաններին: Միացված ծառայությանը հասնում է միայն Ձեր խնդրած հարցումը՝ վերնագիրը, կատարողը և, այնտեղ, որտեղ այդ ծառայությանը դա անհրաժեշտ է, տեսանյութի ID-ն: Լրացուցիչ AI endpoint-ը և QuickLRC տրանսկրիպցիան աշխատում են միայն Ձեր կողմից կոնֆիգուրացիայից հետո և ստանում են lyrics-ների տեքստը կամ տրեկի տեսանյութի URL-ը:"</string>
+  <string name="morphe_music_lyrics_source_advice_summary">Ակտիվացրեք միայն ձեր օգտագործած մատակարարները կամ պահպանեք լռելյայն կարգավորումները. հաճախակի հարցումները կարող են գերբեռնել լիրիկայի փոքր համայնքային կայքերը</string>
+  <string name="morphe_music_lyrics_hide_info_title">Թաքցնել հեղինակության տողը</string>
+  <string name="morphe_music_lyrics_hide_info_summary">Թաքցնել տեքստի ներքևում ցուցադրվող հեղինակության տողը</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics-ը չի թույլատրում երգերի տեքստերի արտահանում ֆայլերի մեջ</string>
+  <string name="morphe_music_lyrics_swap_trans_roma_title">Փոխել թարգմանության և տառադարձման տեղերը</string>
+  <string name="morphe_music_lyrics_swap_trans_roma_summary">Տեղափոխում է թարգմանությունը լիրիկայի վերև; ընթերցումը և ռոմանիզացիան մնում են ներքևում</string>
+  <string name="morphe_music_lyrics_alignment_mode_title">Բառերի համապատասխանեցում</string>
+  <string name="morphe_music_lyrics_alignment_default">Լռելյայն (հետևել TTML-ին)</string>
+  <string name="morphe_music_lyrics_alignment_same_side">Միշտ նույն կողմում</string>
+  <string name="morphe_music_lyrics_alignment_center">Միշտ կենտրոնում</string>
+  <string name="morphe_music_lyrics_providers_keep_one">Առնվազն մեկ մատակարար պետք է մնա միացված</string>
+  <string name="morphe_music_lyrics_translation_provider_title">Թարգմանություն</string>
+  <string name="morphe_music_lyrics_romanization_provider_title">Ռոմանիզացիա կամ տրանսլիտերացիա</string>
+  <string name="morphe_music_lyrics_romanization_provider_local">Անցանցային բառարան</string>
+  <string name="morphe_music_lyrics_romanization_provider_rime">Rime բառերի ցուցակ</string>
+  <string name="morphe_music_lyrics_romanization_provider_icu">ICU տրանսլիտերատոր</string>
+  <string name="morphe_music_lyrics_use_ai_section_title">Հայտնաբերել հատվածները AI-ի միջոցով</string>
+  <string name="morphe_music_lyrics_use_ai_section_summary">Օգտագործվում է միայն այն դեպքում, երբ մատակարարը չի տրամադրում հատվածների պիտակներ, ինչպիսիք են Կրկներգը կամ Տունը, որոնք այնուհետև հայտնաբերվում են ձեր OpenAI-համատեղելի մոդելի կողմից: Տողի խմբագրումը նաև բացում է դրա հուշումը</string>
+  <string name="morphe_music_lyrics_share_use_ai_title">ԱԻ-ն կիսման քարտերի համար</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">Ամփոփեք ընտրված երգի տեքստը պատմության տեսքով և առանձնացրեք բանալի տարրերը Story քարտերի համար: Տողի խմբագրումը թույլ է տալիս կոնֆիգուրացնել ընդհանուր OpenAI-համատեղ endpoint-ը և դրա երկու հրահանգները</string>
+  <string name="morphe_music_lyrics_ai_config_story_prompt_label">Պատմության հրահանգ</string>
+  <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">Բանալի բառերի հրահանգ</string>
+  <string name="morphe_music_lyrics_ai_config_base_url_hint">API endpoint-ի URL-ը (օրինակ՝ https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)</string>
+  <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Տեղապահներ՝ {task}, {language}, {title}, {artist}, {count}, {lines}: Անհայտները թողնվում են այնպես, ինչպես գրված են</string>
+  <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Կարգավորումները պահվեցին, բայց AI վերջնակետը դեռ հասանելի չէ</string>
+  <string name="morphe_music_lyrics_ai_config_toast_saved">Կարգավորումները պահվեցին</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Պահվեց %s սլոտում</string>
+  <string name="morphe_music_lyrics_ai_config_toast_reset">Կարգավորումները վերականգնվեցին լռելյայն արժեքներին</string>
+  <string name="morphe_music_lyrics_ai_config_status_invalid_url">Հիմնական URL-ը պետք է սկսվի http:// կամ https://-ով</string>
+  <string name="morphe_music_lyrics_ai_config_status_invalid">Կարգավորումները թերի են կամ մերժվել են մատակարարի կողմից</string>
+  <string name="morphe_music_lyrics_ai_config_status_validating">Կապի ստուգում...</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano-ն տեղադրված չէ կամ հասանելի չէ այս սարքի վրա</string>
+  <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Միացված է: (%2$s)</string>
+  <string name="morphe_music_lyrics_ai_config_status_failed_reason">Միացումը ձախողվեց. %s</string>
+  <string name="morphe_music_lyrics_ai_config_test_connection">Ստուգել կապը</string>
+  <string name="morphe_music_lyrics_ai_config_fetching_models">Մոդելների բեռնում…</string>
+  <string name="morphe_music_lyrics_ai_config_fetch_models">Ստանալ մոդելները</string>
+  <string name="morphe_music_lyrics_ai_config_fetch_models_success">Ընտրեք մոդելը</string>
+  <string name="morphe_music_lyrics_ai_config_fetch_models_failed">Չհաջողվեց բեռնել մոդելները: Ստուգեք API բանալին կամ կապը:</string>
+  <string name="morphe_music_lyrics_ai_config_prompt_label">Հուշում</string>
+  <string name="morphe_music_lyrics_ai_config_ruby_prompt_label">Ruby հուշում (Կանա)</string>
+  <string name="morphe_music_lyrics_ai_config_model_label">Մոդել</string>
+  <string name="morphe_music_lyrics_ai_config_base_url_label">Հիմնական URL</string>
+  <string name="morphe_music_lyrics_ai_config_base_url_presets">Ծառայության նախադրված կարգավորումները</string>
+  <string name="morphe_music_lyrics_ai_config_base_url_presets_title">Ընտրեք ծառայությունը</string>
+  <string name="morphe_music_lyrics_ai_config_api_token_label">API բանալի (ըստ ցանկության)</string>
+  <string name="morphe_music_lyrics_ai_config_extra_body_label">Հարցման լրացուցիչ մարմին (ըստ ցանկության JSON)</string>
+  <string name="morphe_music_lyrics_ai_config_extra_headers_label">Հարցման լրացուցիչ վերնագրեր (կամընտիր JSON)</string>
+  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Չակերտներով նշեք անվանումները և արժեքները, օրինակ՝ {\"api-key\": \"abc\"}: Առանց չակերտների / կամ : պարունակող արժեքը կամ թիվը կմերժվի: Դատարկ արժեքը հեռացնում է վերնագիրը:</string>
+  <string name="morphe_music_lyrics_ai_config_extra_body_hint">Չակերտներով նշեք անվանումները և արժեքները, օրինակ՝ {\"temperature\": 0.3}: Առանց չակերտների / կամ : պարունակող արժեքը կմերժվի: Մոդելը և հաղորդագրությունները չեն կարող սահմանվել այստեղ:</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Արտադրություն</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Ընտրել արտադրությունը</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort">Դատողական ջ andսերտություն</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Լռելյայն</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Շատ բարձր</string>
+  <string name="morphe_music_lyrics_ai_config_deepl_key_label">Ավտորիզացիայի բանալի (Free կամ Pro)</string>
+  <string name="morphe_music_lyrics_ai_section_failed">AI-ն չկարողացավ հայտնաբերել հատվածները այս թրեկի համար</string>
+  <string name="morphe_music_lyrics_ai_section_detecting">Հայտնաբերում է</string>
+  <string name="morphe_music_lyrics_ai_section_apply">Կիրառել հատվածները</string>
+  <string name="morphe_music_lyrics_ai_section_cancelled">Հայտնաբերումը չեղարկվեց</string>
+  <string name="morphe_music_lyrics_ai_section_no_text">Չկան բառեր հատվածների հայտնաբերման համար</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Անջատել թավ տառերով սիմվոլները</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">Վերականգնել նվագարկիչի «Հաջորդը», «Լիրիկան» և «Կապված» ներդիրները</string>
+  <!-- Shared YouTube Music strings -->
+  <string name="morphe_music_manage">Կառավարել</string>
+  <string name="morphe_music_opacity_title">Թափանցիկություն</string>
+  <string name="morphe_music_rim_brightness_title">Եզրերի պայծառություն</string>
+  <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
+  <string name="morphe_music_tags">Պիտակներ</string>
+  <string name="morphe_crossfade_duration_1500ms">1.5 վայրկյան</string>
+  <string name="morphe_crossfade_duration_150ms">150 միլիվայրկյան</string>
+  <string name="morphe_crossfade_duration_400ms">400 միլիվայրկյան</string>
+  <string name="morphe_crossfade_duration_600ms">600 միլիվայրկյան</string>
+  <string name="morphe_crossfade_duration_800ms">800 միլիվայրկյան</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Փոխանցում հեռարձակման ժամանակ</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">Փոխանցումը չի աջակցվում հեռարձակման ժամանակ: Դուք դեռ կարող եք հեռարձակել, և երգերը կփոխվեն առանց փոխանցման, մինչև դադարեցնեք հեռարձակումը:</string>
+  <string name="morphe_music_crossfade_on_seek_title">Crossfade փնտրման ժամանակ</string>
+  <string name="morphe_music_crossfade_on_seek_summary">Փնտրելիս սահունに անցում է կատարում դեպի նոր դիրքը՝ փոխարեն ուղղակի ցատկելու</string>
+  <string name="morphe_music_crossfade_pause_fade_title">Ձայնի մարում դադարեցման ժամանակ</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">Սահուն կերպով իջեցնում է ձայնի մակարդակը դադարեցնելուց առաջ, ներառյալ այն դեպքերը, երբ մեկ այլ հավելված է սկսում ձայնային հեռարձակում</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">Դադարեցման և վերսկսման մարման տևողությունը</string>
+  <string name="morphe_music_crossfade_resume_fade_title">Ձայնի հայտն appearing վերսկսելու ժամանակ</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">Սահուն կերպով բարձրացնում է ձայնի մակարդակը, երբ վերսկսվում է վերարտադրումը դադարեցումից հետո</string>
+  <string name="morphe_music_crossfade_seek_duration_title">Փոխանցման տևողությունը</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade-ը միաժամանակ նվագում է երկու երգ, ինչը հնարավոր չէ ընթացիկ սթրիմինգի դեպքում: Այն պահանջում է միացնել \"Spoof video streams\"-ը \"TV Simply\" հաճախորդով:
+
+Crossfade-ի միացումը փոխում է այս կարգավորումները ձեր փոխարեն: Հավելվածը կվերագործարկվի, երբ դուրս գաք կարգավորումներից։"</string>
+  <string name="morphe_music_crossfade_setup_dialog_confirm">Միացնել</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">Արտաքին PoToken մատակարարը (PotHelper)-ը չի օգտագործվի, քանի դեռ \"Spoof video streams\"-ը միացված է։</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">Կարգավորել crossfade-ը</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-ի համար անհրաժեշտ է \'Spoof video streams\' փաչը: Փաչ edin հավելվածը նորից՝ ներառելով այն:</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_title">Հարթ անիմացիայի սինխրոնացված բառերը</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Յուրաքանչյուր բառն ընդգծվում է փափուկ անցումով, փայլով և թեթև բարձրացումով երգվելու պահին: Անջատեք մարտկոցը խնայելու համար կամ դանդաղ սարքերի վրա կտրուկ լրացման համար</string>
+  <!-- misc.musiclinks.openMusicLinksPatch -->
+  <!-- Name of the share target in the system share sheet. -->
+  <string name="morphe_music_open_music_links_share_label">Լսել YouTube Music-ում</string>
+  <string name="morphe_music_open_music_links_searching">Փնտրում ենք YouTube Music-ում</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Կարելի է միայն նվագարկել ցուցակի %2$s երգերից առաջին %1$s-ը</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%2$s երգերից %1$s-ը բեռնված է</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Պլեյլիստը բեռնված է. %2$s երգերից %1$s-ը գտնվել է</string>
+  <string name="morphe_music_open_music_links_not_found">Չի գտնվել YouTube Music-ում</string>
+  <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music կամ Deezer հղումներ չեն գտնվել</string>
+  <string name="morphe_music_background_audio_video_search_title">Որոնում հետին պլանում</string>
+  <string name="morphe_music_background_audio_video_search_summary">Որոնում է յուրաքանչյուր թրեքի մյուս տարբերակը նրա հնչելու ընթացքում, որպեսզի անցումն ավելի արագ լինի, իսկ անցման կոճակի վրայի կետը ցույց է տալիս, որ գտնվել է երաժշտական տեսահոլովակ: Օգտագործում է ավելի շատ տվյալներ և մարտկոցի զարյացվածություն</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Որոնում միայն Wi-Fi-ով</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Հետին պլանում որոնումը դադարեցված է բջջային տվյալների դեպքում: Անցման կոճակին սեղմելը դեռևս իրականացնում է որոնում</string>
+  <string name="morphe_music_audio_video_switch_versions">Ընտրել տարբերակը</string>
+  <string name="morphe_music_audio_video_switch_search_again">Փնտրել նորից</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Ցուցադրել ընթացիկ տեսանյութը</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Չհաջողվեց փոխել տարբերակները ընթացիկ հերթում</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Ձայնի ուժի խելացի կառավարում</string>
+  <string name="morphe_music_smart_loudness_ai_hint">Հավասարեցնում է թրեկների ձայնի մակարդակը՝ հաշվի առնելով դանդաղ և բարձր երգերը, նվագարկի մենյուից</string>
+  <string name="morphe_music_smart_loudness_summary">Ավելացնում է Smart բարձրության կառավարում նվագարկիչի մենյուին՝ բարձրության թիրախը փոխելու համար: Չի ունենա ազդեցություն բարձրախոսի միջոցով հոսքի ժամանակ կամ բարձրության նորմալացումը անջատված լինելու դեպքում</string>
+  <!-- LKFS is a unit of loudness. %s is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Ձայնի ուժի թիրախ</string>
+  <string name="morphe_music_smart_loudness_max_gain">Առավելագույն ուժեղացում</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%s դԲ</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+3 դԲ-ից բարձր ուժեղացումը կարող է հանգեցնել աղավաղման: Ներկայիս առավելագույն ուժեղացումն է +%s դԲ</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Աղավաղումը նվազեցնել ավտոմատ կերպով</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Սահմանափակում է ուժեղացումը մինչև +2 դԲ։ Առանց սրա ավելի բարձր ուժեղացումը պահանջում է հաստատում</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Ուժեղացնե՞լ հանդարտ թրեքները մինչև +%s դԲ: Բարձր հատվածները սեղմվում են, իսկ Crossfade-ը սահմանափակում է համընկնող թրեքները, սակայն աուդիոն դեռ կարող է կտրվել և աղավաղվել:</string>
+  <string name="morphe_music_smart_loudness_song_boost">Երգի ձայնի ուժեղացում</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Ազդանշանի ամպլիտուդն ուժեղացնում է մինչև երկու անգամ (+6 դԲ): Ավելի բարձր հզորությունը կարող էបերել կլիփինգի, հատկապես բարձր ձայնով տրեկների դեպքում:</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Ուժեղացնել բոլոր երգերը %s%%-ով: Ավելի բարձր հզորությունը կարող էបերել կլիփինգի և աղավաղման: Բարձր ձայնը կարող է վնասել ձեր լսողությունը, բարձրախոսները և ականջակալները:</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Խելացի ներբեռնումներ</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Ավտոմատ կերպով ներբեռնեք այն երգերը, որոնք հաճախ եք լսում</string>
+  <string name="morphe_music_smart_downloads_title">Միացնել խելացի ներբեռնումները</string>
+  <string name="morphe_music_smart_downloads_summary">Երգերը ներբեռնվում են մի քանի անգամ լսելուց հետո և հեռացվում են, երբ այլևս չեն լսվում: Ձեր կողմից ներբեռնված երգերը երբեք չեն հեռացվում</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Լսումների քանակը նախքան ներբեռնումը</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 լսում</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 լսում</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 լսում</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Երգերի առավելագույն քանակը</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Ամենաշատ երգերը, որոնք Smart ներբեռնումները պահում են ներբեռնված</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Պահեստի առավելագույն չափը</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Պահեստի առավելագույն չափը, որն օգտագործում են Smart ներբեռնումների երգերը</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Պահեստի ռեժիմ</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Խնայել պահեստը</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Հավասարակշռված</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Պահել ավելի շատ երգեր</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Մաքրում</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Ավտոմատ</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Հեռացնել ոչ ակտիվ երգերը ձեռքով</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Երբեք չհեռացնել երգերը</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Հեռացնել ոչ ակտիվ երգերը</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">7 օր լսไม่ելուց հետո</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">14 օր լսไม่ելուց հետո</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">30 օր լսไม่ելուց հետո</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Երբեք</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Պարբերաբար վերսկսել</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Անջատված</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Յուրաքանչյուր 30 օրը</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Յուրաքանչյուր 60 օրը</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Միայն Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Երգերը ներբեռնվում են միայն անսահմանափակ Wi-Fi ցանցի միջոցով</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Ներբեռնել հավանած երգերը</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Երգերը ներբեռնվում են անմիջապես, երբ դուք հավանում եք դրանք</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Դադարեցնել ցածր մարտկոցի դեպքում</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Երգերը չեն ներբեռնվում, երբ մարտկոցի մակարդակը ցածր է 15%-ից և այն լիցքավորված չէ</string>
+  <string name="morphe_music_smart_downloads_status_title">Կարգավիճակ</string>
+  <string name="morphe_music_smart_downloads_status_summary">Ցուցադրել երգերը և Smart ներբեռնումների գործողությունները</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Մաքրել</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Հեռացրեք կամ պաշտպանեք երգերը, կամ հեռացրեք բոլոր այն երգերը, որոնք ամրացված կամ պաշտպանված չեն</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s երգ - %3$s/%4$s ՄԲ - %5$s ամրացված</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music-ը չկարողացավ սկսել ներբեռնումը</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Երգերը դեռ հնարավոր չէ հեռացնել: Նվագեք մի երգ կամ բացեք ձեր ներբեռնումները, ապա փորձեք նորից</string>
+  <string name="morphe_music_smart_downloads_activity_score">Միավոր %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Ներբեռնված է</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Հեռացված է ձեր կողմից</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Բացառվել է ձեր կողմից</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Վերսկսվել է</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Հեռացվել են բոլոր երգերը, որոնք ամրացված կամ պաշտպանված չեն</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Պահուստային պատճենը վերականգնվել է</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s երգեր վերականգնվել է, %2$s-ը հերթագրվել է</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Հեռացվել է YouTube Music-ի ներբեռնումներից</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Չի նվագվել %s օր</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Գերազանցել է երգերի կամ պահեստի առավելագույն քանակը</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Մաքրվել է ձեր կողմից</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Ներբեռնվում է նշված երգը</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Ամրացնել խելացի ներբեռնումներում</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Հեռացնել ամրացումը խելացի ներբեռնումներից</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Ամրացված է խելացի ներբեռնումներում</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Հեռացված է ամրացումը խելացի ներբեռնումներից</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Խելացի ներբեռնումներ</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s հերթագրված է</string>
+  <string name="morphe_music_smart_downloads_search_hint">Փնտրել վերնագրով կամ կատարողով</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Տեսակավորում՝ %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Միավոր</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Նվագումներ</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Վերջերս</string>
+  <string name="morphe_music_smart_downloads_sort_size">Չափսը</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Երգեր</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Ակնարկ</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Ակտիվություն</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Վերլուծություն</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Պահպանել</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Վերականգնել</string>
+  <string name="morphe_music_smart_downloads_btn_close">Փակել</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Պահպանման պատճենը պահպանված է %s-ում</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Չհաջողվեց պահպանել and պահեստային պատճենը</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s երգ վերականգնված է, %2$s-ը հերթում է</string>
+  <string name="morphe_music_smart_downloads_restore_none">Պահեստային պատճեն չի գտնվել</string>
+  <string name="morphe_music_smart_downloads_action_pin">Ամրացնել</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Հեռացնել ամրացումը</string>
+  <string name="morphe_music_smart_downloads_action_protect">Պաշտպանել</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Հեռացնել պաշտպանությունը</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Ներբեռնել հիմա</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Բացառել և հեռացնել</string>
+  <string name="morphe_music_smart_downloads_action_delete">Հեռացնել</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Պաշտպանված</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Չպաշտպանված</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Ներբեռնում է հաջորդը</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Բացառված</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Հեռացված</string>
+  <string name="morphe_music_smart_downloads_state_cached">Ներբեռնված</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Ներբեռնում է</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s լսում</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Ամրացված</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Պաշտպանված</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Հավանեցված</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Երգեր
+- Ներբեռնված՝ %1$s / %2$s
+- Ներբեռնվում է՝ %3$s
+- Ամրացված՝ %4$s
+- Պաշտպանված՝ %5$s
+- Հավանած՝ %6$s
+- Հերթում՝ %7$s
+- Ձախողված՝ %8$s
+
+Պահոց
+- Օգտագործված (մոտավոր)՝ %9$s ՄԲ
+- Առավելագույնը՝ %10$s ՄԲ (%11$s)
+- Մնացած՝ %12$s ՄԲ
+- Ազատ սարքի վրա՝ %13$s ՄԲ
+- Մաքրում՝ %14$s
+- Մաքրելու երգեր՝ %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Դեռևս գործողություն չկա</string>
+  <string name="morphe_music_smart_downloads_insights_top">Ամենաշատ նվագվողները</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Գրեթե բավարար նվագվել է</string>
+  <string name="morphe_music_smart_downloads_insights_none">Ոչ մի</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Հերթ</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Հերթը դատարկ է</string>
+  <string name="morphe_music_smart_downloads_clear_title">Մաքրել</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Ցույց տալ մաքրվող երգերը</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Հեռացնել երգերը</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Պաշտպանել երգերը</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Հեռացնել բոլոր երգերը, որոնք ամրացված կամ պաշտպանված չեն</string>
+  <string name="morphe_music_smart_downloads_preview_title">Մաքրել</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Չկան մաքրվող երգեր</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Մաքրվող երգեր (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Մաքրել</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s երգ հեռացվեց</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Խելացի ներբեռնումները դեռ չունեն երգեր</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Հեռացնել երգերը</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Հեռացնել</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s երգ հեռացվեց</string>
+  <string name="morphe_music_smart_downloads_protect_title">Պաշտպանել երգերը</string>
+  <string name="morphe_music_smart_downloads_done">Պատրաստ է</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Հեռացնե՞լ բոլոր երգերը։</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Ամրացված և պաշտպանված երգերը կպահպանվեն:</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Հեռացնել</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Երգերը հեռացվեցին</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">օր.՝ թաքցնել թարմացման կոճակը, ցուցադրել տեքստերը, բաց թողնել հովարտվող հատվածները</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ես գտնում եմ միայն կարգավորումներ YouTube Music հավելվածը հարմարեցնելու և մոդիֆիկացնելու համար: Փորձեք օրինակ՝ \"թաքցնել թարմացման կոճակը\" կամ \"ցուցադրել տեքստերը\":</string>
+  <string name="morphe_music_builtin_restricted_mode_title">Սահմանափակված ռեժիմ</string>
+  <string name="morphe_music_builtin_restricted_mode_path">Կարգավորումներ &gt; Ընդհանուր &gt; Սահմանափակված ռեժիմ</string>
+  <string name="morphe_music_builtin_restricted_mode_does">Թաքցնում է երգերը և տեսանյութերը, որոնք կարող են լինել intended for mature audiences:</string>
+  <string name="morphe_music_builtin_captions_title">Ենթագրեր</string>
+  <string name="morphe_music_builtin_captions_path">Կարգավորումներ &gt; Ընդհանուր &gt; Ենթագրեր</string>
+  <string name="morphe_music_builtin_captions_does">Սահմանում է ենթագրերի նախընտրությունները:</string>
+  <string name="morphe_music_builtin_equalizer_title">Էկվալիզատոր</string>
+  <string name="morphe_music_builtin_equalizer_path">Կարգավորումներ &gt; Վերարտադրում &gt; Էկվալիզատոր</string>
+  <string name="morphe_music_builtin_equalizer_does">Կարգավորում է ձայնը, օրինակ՝ բասերը և սոպրանը:</string>
+  <string name="morphe_music_builtin_autoplay_title">Ավտոմատ նվագարկում</string>
+  <string name="morphe_music_builtin_autoplay_path">Կարգավորումներ &gt; Վերարտադրում &gt; Ավտոմատ նվագարկում</string>
+  <string name="morphe_music_builtin_autoplay_does">Ավելացնում է նմանատիպ երգեր, երբ ձեր հերթականացումն ավարտվում է:</string>
+  <string name="morphe_music_builtin_external_devices_title">Թույլ տվեք արտաքին սարքերին սկսել վերարտադրումը</string>
+  <string name="morphe_music_builtin_external_devices_path">Կարգավորումներ &gt; Վերարտադրում &gt; Թույլ տվեք արտաքին սարքերին սկսել վերարտադրումը</string>
+  <string name="morphe_music_builtin_external_devices_does">Թույլ է տալիս մեքենայի Bluetooth-ին կամ ականջակալներին միացնել երաժշտությունը:</string>
+  <string name="morphe_music_builtin_double_tap_seek_title">Կրկնակի հպում՝ առաջ ឬ հետ գնալու համար</string>
+  <string name="morphe_music_builtin_double_tap_seek_path">Կարգավորումներ &gt; Վերարտադրում &gt; Կրկնակի հպում՝ առաջ կամ հետ գնալու համար</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">Սահմանում է, թե քանի վայրկյան է բաց թողնում կրկնակի հպումը:</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_title">Աուդիո որակը բջջային ցանցում</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_path">Կարգավորումներ &gt; Տվյալների խնայողություն &gt; Աուդիո որակը բջջային ցանցում</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">Սահմանում է հոսքի որակը բջջային տվյալների դեպքում:</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_title">Աուդիո որակը Wi-Fi-ով</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_path">Կարգավորումներ &gt; Տվյալների խնայողություն &gt; Աուդիո որակը Wi-Fi-ով</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">Սահմանում է սթրիմինգի որակը Wi-Fi-ի դեպքում։</string>
+  <string name="morphe_music_builtin_limit_mobile_data_title">Սահմանափակել բջջային տվյալների օգտագործումը</string>
+  <string name="morphe_music_builtin_limit_mobile_data_path">Կարգավորումներ &gt; Տվյալների խնայողություն &gt; Սահմանափակել բջջային տվյալների օգտագործումը</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">HD տեսանյութերը հոսքի է արձակում միայն Wi-Fi-ի դեպքում։</string>
+  <string name="morphe_music_builtin_no_music_videos_title">Չնվագարկել երաժշտական տեսահոլովակներ</string>
+  <string name="morphe_music_builtin_no_music_videos_path">Կարգավորումներ &gt; Տվյալների խնայողություն &gt; Չնվագարկել երաժշտական տեսահոլովակներ</string>
+  <string name="morphe_music_builtin_no_music_videos_does">Երաժշտական տեսահոլովակների փոխարեն նվագարկում է միայն աուդիո տարբերակները։</string>
+  <string name="morphe_music_builtin_no_podcast_videos_title">Չնվագարկել փոդքաստների տեսանյութեր</string>
+  <string name="morphe_music_builtin_no_podcast_videos_path">Կարգավորումներ &gt; Տվյալների խնայողություն &gt; Չնվագարկել փոդքաստների տեսանյութեր</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">Նվագում է փոդքասթի էպիզոդները միայն որպես աուդիո:</string>
+  <string name="morphe_music_builtin_device_files_title">Ցուցադրել սարքի ֆայլերը</string>
+  <string name="morphe_music_builtin_device_files_path">Կարգավորումներ &gt; Ներբեռնումներ և պահեստ &gt; Ցուցադրել սարքի ֆայլերը</string>
+  <string name="morphe_music_builtin_device_files_does">Ցուցադրում է ձեր հեռախոսում պահպանված աուդիո ֆայլերը:</string>
+  <string name="morphe_music_builtin_download_wifi_title">Ներբեռնել միայն Wi-Fi-ով</string>
+  <string name="morphe_music_builtin_download_wifi_path">Կարգավորումներ &gt; Ներբեռնումներ և պահեստ &gt; Ներբեռնել միայն Wi-Fi-ով</string>
+  <string name="morphe_music_builtin_download_wifi_does">Ներբեռնումներ միայն Wi-Fi-ով:</string>
+  <string name="morphe_music_builtin_download_quality_title">Ներբեռնման որակ</string>
+  <string name="morphe_music_builtin_download_quality_path">Կարգավորումներ &gt; Ներբեռնումներ և պահեստ &gt; Աուդիո որակ / Տեսանյութի որակ</string>
+  <string name="morphe_music_builtin_download_quality_does">Սահմանում է ներբեռնումների որակը:</string>
+  <string name="morphe_music_builtin_smart_downloads_title">Խելացի ներբեռնումներ</string>
+  <string name="morphe_music_builtin_smart_downloads_path">Կարգավորումներ &gt; Ներբեռնումներ &amp; պահեստ &gt; Խելացի ներբեռնումներ</string>
+  <string name="morphe_music_builtin_smart_downloads_does">Ավտոմատ կերպով ներբեռնում է վերջերս նվագված երգերը:</string>
+  <string name="morphe_music_builtin_notifications_title">Ծանուցումներ</string>
+  <string name="morphe_music_builtin_notifications_path">Կարգավորումներ &gt; Ծանուցումներ</string>
+  <string name="morphe_music_builtin_notifications_does">Ընտրում է, թե ինչ ծանուցումներ ուղարկի ձեզ YouTube Music-ը:</string>
+  <string name="morphe_music_builtin_history_title">Դիտման և որոնման պատմություն</string>
+  <string name="morphe_music_builtin_history_path">Կարգավորումներ &gt; Գաղտնիություն և տվյալներ &gt; Դադարեցնել դիտման պատմությունը / Դադարեցնել որոնման պատմությունը</string>
+  <string name="morphe_music_builtin_history_does">Դադարեցնում է ձեր դիտման կամ որոնման պատմությունը:</string>
+</resources>

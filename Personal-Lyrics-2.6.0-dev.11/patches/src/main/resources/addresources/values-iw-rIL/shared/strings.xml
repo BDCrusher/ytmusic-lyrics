@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+        <string name="summary_key">First \'item\' text\nSecond \"item\" text</string>
+
+    Good:
+        <string name="summary_key">"First 'item' text
+Second \"item\" text"</string>
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.settings.settingsResourcePatch -->
+  <string name="morphe_settings_confirm_user_dialog_title">האם אתה בטוח שברצונך להמשיך?</string>
+  <string name="morphe_settings_save">שמור</string>
+  <string name="morphe_settings_reset">איפוס</string>
+  <string name="morphe_settings_reset_color">אפס צבע</string>
+  <string name="morphe_settings_move_up">העברה למעלה</string>
+  <string name="morphe_settings_move_down">הזז למטה</string>
+  <string name="morphe_settings_color_invalid">צבע לא תקין</string>
+  <string name="morphe_settings_restart_title">נדרשת הפעלה מחדש</string>
+  <string name="morphe_settings_restart_dialog_message">יש להפעיל מחדש את היישום כדי שהשינוי ייכנס לתוקף</string>
+  <string name="morphe_settings_restart">הפעלה מחדש</string>
+  <string name="morphe_settings_import">ייבוא</string>
+  <string name="morphe_settings_import_reset">הגדרות Morphe אופסו לברירת מחדל</string>
+  <string name="morphe_settings_import_success">יובאו %s הגדרות</string>
+  <string name="morphe_settings_import_failure_parse">ייבוא נכשל: %s</string>
+  <string name="morphe_settings_navigate_up">ניווט למעלה</string>
+  <string name="morphe_settings_search_hint">חפש בהגדרות</string>
+  <string name="morphe_settings_search_bar_hint">חיפוש %s</string>
+  <string name="morphe_settings_search_idle_description">חיפוש הגדרות Morphe</string>
+  <string name="morphe_settings_screen_info_title">אודות</string>
+  <string name="morphe_settings_search_no_results_title">לא נמצאו תוצאות עבור \'%s\'</string>
+  <string name="morphe_settings_search_no_results_summary">נסה מילת מפתח אחרת</string>
+  <string name="morphe_settings_search_recent_searches">חיפושים אחרונים</string>
+  <string name="morphe_settings_search_more_results">תוצאות נוספות</string>
+  <string name="morphe_settings_search_remove_message">להסיר מהיסטוריית החיפוש?</string>
+  <string name="morphe_settings_search_remove">הסר מהיסטוריית החיפוש</string>
+  <string name="morphe_settings_search_clear_history">נקה היסטוריית חיפושים</string>
+  <string name="morphe_settings_search_clear_history_message">האם אתה בטוח שברצונך למחוק את כל היסטוריית החיפושים?</string>
+  <string name="morphe_settings_search_tips_title">טיפים לחיפוש</string>
+  <string name="morphe_settings_search_tips_summary">"• הקש על נתיב כדי לנווט אליו
+• לחיצה ארוכה על הגדרה כדי לנווט אליה
+• לחץ על Enter כדי לשמור שאילתת חיפוש להיסטוריה
+• החיפוש מתעלם מאותיות גדולות/קטנות וסימני פיסוק
+• הגדרות הורים מופיעות מעל הגדרות ילדים מושבתות"</string>
+  <string name="morphe_settings_search_empty_history_title">היסטוריית החיפוש ריקה</string>
+  <string name="morphe_settings_search_empty_history_summary">כדי לשמור היסטוריית חיפוש, הקלד שאילתת חיפוש ולחץ על Enter</string>
+  <string name="morphe_settings_search_history_title">הצג הגדרות היסטוריית חיפוש</string>
+  <string name="morphe_settings_search_bar_title">הצג שורת חיפוש בהגדרות</string>
+  <string name="morphe_settings_search_bar_summary">מסך ההגדרות מציג שורת חיפוש עם כפתורי שפה ו\"אודות\", במקום את שם ההגדרות וכפתור חיפוש</string>
+  <string name="morphe_settings_name_title">שם ההגדרות של Morphe</string>
+  <string name="morphe_settings_name_default_item">ברירת מחדל</string>
+  <string name="morphe_settings_name_entry_2">תוספות</string>
+  <string name="morphe_settings_name_entry_3">התאמות</string>
+  <string name="morphe_settings_name_entry_4">זמן מורפינג</string>
+  <string name="morphe_settings_name_custom_item">מותאם אישית</string>
+  <string name="morphe_settings_name_custom_item_hint">הזן שם</string>
+  <string name="morphe_settings_name_empty_warning">השם לא יכול להיות ריק</string>
+  <string name="morphe_settings_new_indicator_days_title">הבלט הגדרות חדשות</string>
+  <string name="morphe_settings_new_indicator_days_summary">מספר הימים שבהם נקודה תוצג לצד הגדרות ואפשרויות שנוספו בעדכון</string>
+  <string name="morphe_settings_new_indicator_days_off">כבוי</string>
+  <string name="morphe_settings_new_indicator_clear_title">סמן את כל ההגדרות כנצפות</string>
+  <string name="morphe_settings_new_indicator_clear_summary">הסר את הנקודה מכל ההגדרות והאפשרויות החדשות</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_title">סמן את כל ההגדרות כנצפות?</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">הנקודה מוסרת מכל ההגדרות והאפשרויות החדשות. הגדרות שיוספו בעדכונים עתידיים עדיין יסומנו.</string>
+  <string name="morphe_show_menu_icons_title">הצג סמלי הגדרות Morphe</string>
+  <string name="morphe_settings_menu_copy_path">הועתק: %s</string>
+  <string name="morphe_language_title">שפת Morphe</string>
+  <string name="morphe_language_ai_hint">השתמש באפליקציה בשפה שונה מזו של הטלפון</string>
+  <string name="morphe_language_user_dialog_message">"תרגומים עבור שפות מסוימות עשויים להיות חסרים או לא מלאים.
+
+כדי לתרגם שפות חדשות או לשפר את התרגומים הקיימים, בקר ב-morphe.software/translate"</string>
+  <string name="morphe_language_DEFAULT">שפת היישום</string>
+  <string name="morphe_pref_import_export_title">ייבוא / ייצוא</string>
+  <string name="morphe_pref_import_export_summary">ייבוא / ייצוא הגדרות Morphe</string>
+  <string name="morphe_settings_import_file">ייבוא מתוך קובץ</string>
+  <string name="morphe_settings_import_file_success">ההגדרות יובאו בהצלחה, הקש על שמירה כדי להחיל</string>
+  <string name="morphe_settings_import_file_failed">נכשל ייבוא הגדרות</string>
+  <string name="morphe_settings_export_file">ייצוא לקובץ</string>
+  <string name="morphe_settings_export_file_success">ההגדרות יוצאו בהצלחה</string>
+  <string name="morphe_settings_export_file_failed">ייצוא ההגדרות נכשל</string>
+  <string name="morphe_settings_copy_too_large_title">ההגדרות גדולות מדי כדי להעתקה</string>
+  <string name="morphe_settings_copy_too_large_message">"ההגדרות שלך גדולות מדי עבור חלק ממקלדות להעתקה, וייתכן שחלק מההגדרות יאבדו.
+
+ייצא את ההגדרות לקובץ כדי לשמור את כולן, או העתק ללא ההגדרות הגדולות ביותר."</string>
+  <string name="morphe_settings_copy_without_large">העתק ללא הגדרות גדולות</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">ההגדרות הועתקו, למעט: %s</string>
+  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
+  <string name="morphe_settings_about_component">טלאים</string>
+  <string name="morphe_settings_about_version">גרסה</string>
+  <string name="morphe_settings_about_prerelease">גרסת Pre-release</string>
+  <string name="morphe_settings_about_update_available">עדכון זמין: %s</string>
+  <string name="morphe_settings_about_update_hint">כדי לעדכן את הפאצ\'ים שלך, השתמש ב-Morphe כדי להחיל את הפאצ\'ים מחדש על אפליקציה זו</string>
+  <string name="morphe_settings_about_links_header">קישורים רשמיים</string>
+  <string name="morphe_settings_about_links_website">אתר אינטרנט</string>
+  <string name="morphe_settings_about_links_donate">תרומה</string>
+  <string name="morphe_settings_about_links_translations">תרגומים</string>
+  <string name="morphe_settings_about_links_dev_header_up_to_date">עדכני</string>
+  <string name="morphe_settings_about_contributors">תורמים</string>
+  <!-- Periods the contributors are listed for, picked from a menu in the header -->
+  <string name="morphe_settings_about_contributors_all_time">כל הזמן</string>
+  <string name="morphe_settings_about_contributors_6_months">6 חודשים</string>
+  <string name="morphe_settings_about_contributors_3_months">3 חודשים</string>
+  <!-- Spoken name of the button in the header that opens the menu of periods -->
+  <string name="morphe_settings_about_contributors_period_menu">תקופת זמן</string>
+  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
+  <string name="morphe_settings_about_contributors_count">%s משתמשים</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s קומיט</string>
+  <string name="morphe_settings_about_contributor_commits">+%s קומיטים</string>
+  <string name="morphe_settings_about_contributor_profile">פרופיל GitHub</string>
+  <!-- People who donate to Morphe -->
+  <string name="morphe_settings_about_supporters">תומכים</string>
+  <string name="morphe_settings_about_supporters_summary">תומכים ב-Open Collective</string>
+  <string name="morphe_settings_about_supporters_become">הפוך לתומך</string>
+  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
+  <string name="morphe_settings_about_people_more">ועוד %s נוספים</string>
+  <string name="morphe_settings_about_people_unavailable">לא ניתן היה לטעון את הרשימה</string>
+  <string name="morphe_settings_about_contributors_current">פיתוח נוכחי</string>
+  <string name="morphe_settings_about_contributors_prior">פיתוח קודם</string>
+  <string name="morphe_settings_about_links_morphe">פיתוח פעיל</string>
+  <string name="morphe_settings_about_links_rvx">2022 – 2025</string>
+  <string name="morphe_settings_about_links_rv">2022 – 2025</string>
+  <string name="morphe_settings_about_links_vanced">2019 – 2022</string>
+  <string name="morphe_settings_about_links_licenses">הודעות רישיון</string>
+  <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_screen_title">איתור באגים</string>
+  <string name="morphe_debug_screen_summary">הגדרת אפשרויות מפתחים ודיאגנוסטיקה</string>
+  <string name="morphe_debug_level_title">רישום איתור באגים</string>
+  <string name="morphe_debug_level_entry_disabled">מושבת</string>
+  <string name="morphe_debug_level_entry_debug">ניפוי באגים</string>
+  <string name="morphe_debug_level_entry_verbose">מפורט</string>
+  <string name="morphe_debug_toast_on_error_title">הצג הודעה קופצת בעת שגיאת Morphe</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"השבתת הודעות שגיאה קופצות מסתירה את כל הודעות השגיאה של Morphe.
+
+לא תקבל הודעה על אירועים בלתי צפויים"</string>
+  <string name="morphe_debug_export_logs_title">ייצוא יומני איתור באגים</string>
+  <string name="morphe_debug_export_logs_summary">ייצוא יומני איתור באגים Morphe</string>
+  <string name="morphe_debug_export_logs_success">יומני איתור הבאגים יוצאו בהצלחה</string>
+  <string name="morphe_debug_export_logs_failed">נכשל לייצא יומני איתור באגים</string>
+  <string name="morphe_debug_logs_search_hint">חפש ביומני איתור באגים…</string>
+  <string name="morphe_debug_logs_disabled">תיעוד איתור באגים מושבת</string>
+  <string name="morphe_debug_logs_none_found">לא נמצאו יומני איתור באגים</string>
+  <string name="morphe_debug_logs_copied_to_clipboard">יומני איתור באגים הועתקו</string>
+  <string name="morphe_debug_logs_failed_to_export">ייצוא יומני איתור הבאגים נכשל: %s</string>
+  <string name="morphe_debug_logs_clear_toast">יומני איתור באגים נוקו</string>
+  <string name="morphe_debug_feature_flags_manager_title">מנהל דגלי תכונות</string>
+  <string name="morphe_debug_feature_flags_manager_summary">נהל דגלי תכונות בוליאניים</string>
+  <string name="morphe_debug_feature_flags_manager_search_hint">חפש דגלי תכונה…</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_inactive">לא פעילים (%s)</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_active">פעילים (%s)</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_blocked">חסומים (%s)</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_forced">כפויים (%s)</string>
+  <string name="morphe_debug_feature_flags_manager_action_force_on">הפעל בכפייה</string>
+  <string name="morphe_debug_feature_flags_manager_action_force_off">חסום</string>
+  <string name="morphe_debug_feature_flags_manager_toast_saved">דגלי תכונות נשמרו</string>
+  <string name="morphe_debug_feature_flags_manager_toast_reset">דגלי התכונה אופסו</string>
+  <string name="morphe_debug_feature_flags_manager_toast_copied">הדגלים הועתקו ללוח</string>
+  <string name="morphe_debug_feature_flags_manager_toast_no_flags">הפעל מחדש את האפליקציה כדי להשתמש בהגדרה זו</string>
+  <string name="morphe_debug_feature_flags_manager_import_export_title">ייצוא וייבוא</string>
+  <string name="morphe_debug_feature_flags_manager_import_success">יובאו %s דגלי תכונה</string>
+  <string name="morphe_debug_feature_flags_manager_import_failed">לא נמצאו דגלי תכונה</string>
+  <string name="morphe_debug_feature_flags_manager_export_file_success">דגלי התכונה יוצאו בהצלחה</string>
+  <string name="morphe_debug_feature_flags_manager_export_file_failed">ייצוא דגלי התכונה נכשל</string>
+  <string name="morphe_debug_feature_flags_manager_import_file_success">דגלי התכונה נטענו, הקש על שמירה כדי להחיל</string>
+  <string name="morphe_debug_feature_flags_manager_import_file_failed">קריאת הקובץ נכשלה</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_title">חיפוש בינארי</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_start_message">"מוצא איזה דגל תכונה גורם להתנהגות של אפליקציה.
+
+חצי מ-%s הדגלים חסומים, ולאחר כל הפעלה מחדש תציין אם ההתנהגות עדיין קיימת.
+
+שחזר את ההתנהגות פעם אחת לפני שתתחיל, אחרת דגלים שהאפליקציה לא ביקשה עדיין חסרים מהחיפוש."</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_start_button">התחלה</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_no_candidates">"אין דגלי תכונה לחיפוש.
+
+רק דגלים שהאפליקציה נתקלה בהם ואינם מופעלים בכפייה כעת יכולים לשמש בחיפוש בינארי."</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_status">"שלב %1$s
+
+נותרו %2$s דגלים, %3$s מהם חסומים לשלב זה.
+
+הפעל מחדש את האפליקציה, בדוק אם ההתנהגות קיימת, וענה למטה."</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_in_progress">חיפוש דגלי תכונה בתהליך</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_present">ההתנהגות קיימת</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_absent">ההתנהגות אינה קיימת</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_cancel">בטל חיפוש בינארי</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_canceled">החיפוש הבינארי בוטל</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_found">"דגל התכונה %s גורם להתנהגות.
+
+הוא נחסם כעת."</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_exhausted">"לא ניתן היה למצוא דגל תכונה.
+
+נראה שהתנהגות האפליקציה אינה נשלטת על ידי דגל תכונה."</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_exhausted_multiple">"לא ניתן היה למצוא אפילו דגל תכונה אחד.
+
+ההתנהגות נעלמה מוקדם יותר בחיפוש, כך שייתכן שמעורבים יותר מדגל אחד או שאחת מהתשובות הייתה שגויה."</string>
+  <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
+  <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">הגדר אפשרויות של MicroG</string>
+  <string name="microg_settings_ai_hint">ניהול הגדרות כניסה לחשבון Google, GmsCore והתראות דחיפה ברקע</string>
+  <string name="microg_settings_summary">פתח את הגדרות MicroG</string>
+  <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
+  <string name="gms_core_toast_not_installed_message">MicroG אינו מותקן. התקן אותו</string>
+  <string name="gms_core_dialog_title">דרושה פעולה</string>
+  <string name="gms_core_dialog_outdated_message">"גרסת MicroG v%1$s שלך אינה מעודכנת ועלולה לגרום לבעיות.
+
+אנא עדכן את MicroG לגרסה האחרונה v%2$s"</string>
+  <string name="gms_core_dialog_ignore_text">התעלם</string>
+  <string name="gms_core_dialog_conflict_message">"גרסת ה-MicroG המותקנת אינה מומלצת על ידי Morphe:
+
+%s
+
+הקש להסרתה, לאחר מכן פתח מחדש אפליקציה זו והתקן את MicroG RE"</string>
+  <string name="gms_core_dialog_uninstall_text">הסר</string>
+  <!-- "Don't kill my app" should be kept in English and not translated -->
+  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"ל-MicroG אין הרשאה לפעול ברקע.
+
+קרא את המדריך \"Don't kill my app\" למכשיר שלך ויישם את ההוראות בהתקנת ה-MicroG.
+
+פעולה זו נדרשת כדי שהאפליקציה תעבוד"</string>
+  <string name="gms_core_dialog_open_website_text">פתח אתר</string>
+  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"יש להשבית את אופטימיזציית הסוללה של MicroG כדי למנוע בעיות.
+
+השבתת אופטימיזציית הסוללה עבור MicroG לא תשפיע לרעה על שימוש בסוללה.
+
+הקש על כפתור ההמשך ואפשר שינויים באופטימיזציה"</string>
+  <string name="morphe_gms_core_battery_optimization_dialog_title">הצג תיבת דו-שיח לאופטימיזציית סוללה של MicroG</string>
+  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"ביטול האפשרות יסתר את ההודעה של MicroG לאופטימיזציית הסוללה.
+
+אם הגדרות האופטימיזציה של הסוללה לא ישונו, ייתכן שתחוו:
+• האפליקציה עלולה להיסגר באופן אקראי
+• התראות עלולות לא לעבוד
+• השמעת מוזיקה ברקע עלולה לא לעבוד"</string>
+  <string name="morphe_gms_core_remote_auth_title">כניסה לאפליקציות Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">מאפשר כניסה לאפליקציות Google אחרות באמצעות MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">דורש עדכון לגרסה האחרונה של MicroG-RE</string>
+  <!-- misc.sharesheet.openSystemShareSheetPatch -->
+  <string name="morphe_open_system_share_sheet_title">פתח את גיליון השיתוף של המערכת</string>
+  <string name="morphe_open_system_share_sheet_summary">פותח את גליון השיתוף של המערכת במקום את גליון השיתוף שבתוך האפליקציה בעת שיתוף תוכן</string>
+  <!-- misc.gms.linkHandlingPatch -->
+  <string name="morphe_link_handling_title">טיפול בקישורים באפליקציה</string>
+  <string name="morphe_link_handling_summary">הגדר קישורים שייפתחו באפליקציה זו</string>
+  <string name="morphe_link_handling_step1_title">שלב 1: השבת קישורים לאפליקציה המקורית</string>
+  <string name="morphe_link_handling_step1_message">פתח את הגדרות האפליקציה המקורית והשבת את כל קישורי הדומיין</string>
+  <string name="morphe_link_handling_step2_title">שלב 2: הפעלה של קישורים לאפליקציה המתוקנת</string>
+  <string name="morphe_link_handling_step2_message">פתח את הגדרות האפליקציה המתוקנת והפעל את כל קישורי הדומיין</string>
+  <string name="morphe_link_handling_open">פתח הגדרות</string>
+  <!-- misc.checks.experimentalAppNoticePatch -->
+  <string name="morphe_experimental_app_version_dialog_title">🚨 התראה ניסיונית 🚨</string>
+  <string name="morphe_experimental_app_version_dialog_message">"אתה משתמש בגרסה ניסיונית של האפליקציה ⚠️ &lt;b&gt;%1$s&lt;/b&gt;
+&lt;br/&gt;&lt;br/&gt;
+🔧 צפה להתנהגות מוזרה באפליקציה או באגים בלתי מזוהים בזמן שאנו מכוונים את התיקונים עבור גרסת האפליקציה הזו.
+&lt;br/&gt;&lt;br/&gt;
+אם אתה רוצה את החוויה הנטולת הבעיות ביותר, אז &lt;b&gt;הסר התקנה&lt;/b&gt; של זה ותקן את גרסת האפליקציה המומלצת ✅ &lt;b&gt;%2$s&lt;/b&gt;"</string>
+  <string name="morphe_experimental_app_version_dialog_confirm">⚠️ אני רוצה גרסה ניסיונית</string>
+  <string name="morphe_experimental_app_version_dialog_open_homepage">✅ אני רוצה גרסה יציבה</string>
+  <!-- misc.announcements.patchesUpdateNoticePatch -->
+  <string name="morphe_patches_update_notice_title">הצג התראה בתוך האפליקציה עבור עדכוני תיקון</string>
+  <string name="morphe_patches_update_notice_entry_off">כבוי</string>
+  <string name="morphe_patches_update_notice_entry_stable">גרסאות יציבות</string>
+  <string name="morphe_patches_update_notice_entry_dev">גרסאות יציבות וגרסאות פיתוח</string>
+  <string name="morphe_patches_update_notice_dialog_title">תיקונים חדשים זמינים</string>
+  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (נוכחי: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_features">✨ תכונות חדשות</string>
+  <string name="morphe_patches_update_notice_dialog_fixes">🐛 תיקוני באגים</string>
+  <string name="morphe_patches_update_notice_dialog_other">🚀 שינויים אחרים</string>
+  <string name="morphe_patches_update_notice_dialog_more">…ועוד %s</string>
+  <string name="morphe_patches_update_notice_dialog_dismiss">דחה</string>
+  <!-- misc.crashlog.crashLogPatch -->
+  <string name="morphe_crash_log_saved_documents">יומן קריסה נשמר למסמכי המשתמש: %s</string>
+  <string name="morphe_crash_log_saved">יומן קריסה נשמר: %s</string>
+  <!-- Default video quality of YouTube, YouTube Music and Reddit -->
+  <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
+  <string name="morphe_video_quality_default_entry_1">אוטומטי</string>
+  <string name="morphe_video_quality_default_wifi_title">איכות וידאו ברירת מחדל ברשת אלחוטית</string>
+  <string name="morphe_video_quality_default_mobile_title">איכות וידאו ברירת מחדל ברשת סלולרית</string>
+  <!-- Shared strings -->
+  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
+  <string name="morphe_about_screen_title">אודות</string>
+  <string name="morphe_ads_screen_title">מודעות</string>
+  <string name="morphe_misc_screen_title">שונות</string>
+  <string name="morphe_navigation_bar_screen_title">סרגל ניווט</string>
+  <string name="morphe_post_buttons_screen_title">לחצני פוסט</string>
+  <string name="morphe_custom_branding_icon_title">אייקון האפליקציה</string>
+  <string name="morphe_download">הורדה</string>
+  <string name="morphe_hide_create_button_title">הסתר לחצן יצירה</string>
+  <string name="morphe_hide_post_comment_button_title">הסתר לחצן תגובה</string>
+  <string name="morphe_sanitize_sharing_links_summary">מסיר פרמטרי שאילתה של מעקב מקישורי שיתוף</string>
+  <string name="morphe_sanitize_sharing_links_title">טיהור קישורי שיתוף</string>
+  <string name="morphe_settings_add">הוספה</string>
+  <string name="morphe_settings_clear">ניקוי</string>
+  <string name="morphe_settings_close">סגירה</string>
+  <string name="morphe_settings_continue">המשך</string>
+  <string name="morphe_settings_copy">העתק</string>
+  <string name="morphe_settings_delete">מחק</string>
+  <string name="morphe_settings_remove">הסר</string>
+  <string name="morphe_settings_update">עדכן</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">תאר מה תרצה</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini מוצא עבורך את ההגדרות המתאימות</string>
+  <string name="morphe_settings_assistant_summary_search">מצא את ההגדרות המתאימות על ידי תיאורן</string>
+  <string name="morphe_settings_assistant_summary_local">חיפוש AI בטלפון שלך מוצא הגדרות לפי הכוונה שלך</string>
+  <string name="morphe_settings_assistant_suggestions">הצעות AI</string>
+  <string name="morphe_settings_assistant_best_matches">ההתאמות הטובות ביותר</string>
+  <string name="morphe_settings_ai_search_type_title">חיפוש AI</string>
+  <string name="morphe_settings_ai_search_type_entry_none">חיפוש ללא AI</string>
+  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano אינו נתמך במכשיר זה</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">מצא הגדרות על ידי תיאור של מה שאתה רוצה. משתמש ב-Gemini Nano המובנה במכשיר</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">מצא הגדרות על ידי תיאור של מה שאתה רוצה. משתמש ב-Gemma AI המובנה במכשיר</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">חיפוש AI זמין בטלפונים חדישים יותר</string>
+  <string name="morphe_settings_ai_search_delete_title">למחוק את ההורדה של חיפוש AI?</string>
+  <string name="morphe_settings_ai_search_delete_message">מפנה %s. אם תבחר שוב ב-Gemma Embeddings, הוא יורד שוב דרך Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">מחק</string>
+  <string name="morphe_settings_ai_search_delete_keep">שמור</string>
+  <string name="morphe_settings_assistant_downloading">מכין את Gemini... %s%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">מכין את Gemini...</string>
+  <string name="morphe_settings_assistant_looking">מחפש ב-%s…</string>
+  <string name="morphe_settings_assistant_unavailable">תשובות חכמות דורשות טלפון עם Gemini Nano. משתמש בחיפוש במקום זאת</string>
+  <string name="morphe_settings_assistant_unavailable_download">בטלפון זה אין Gemini Nano. הורד את חיפוש ה-AI כדי למצוא הגדרות לפי הכוונה שלך, או המשך להשתמש בחיפוש מילים</string>
+  <string name="morphe_settings_assistant_model_failed">לא ניתן היה להפעיל את חיפוש ה-AI בטלפון זה. נעשה שימוש בחיפוש מילים במקום זאת</string>
+  <string name="morphe_settings_assistant_model_download">הורד את חיפוש ה-AI</string>
+  <string name="morphe_settings_assistant_model_download_title">להוריד את חיפוש ה-AI?</string>
+  <string name="morphe_settings_assistant_model_download_message">חיפוש ה-AI מוצא הגדרות לפי הכוונה שלך, ולא רק לפי המילים שהקלדת. הוא מוריד את %s פעם אחת ורץ על המכשיר שלך, כך שמה שאתה מקליד לעולם לא עוזב אותו.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">הורדה</string>
+  <string name="morphe_settings_assistant_model_cancel">ביטול ההורדה</string>
+  <string name="morphe_settings_assistant_model_downloading">מוריד חיפוש AI... %s%%</string>
+  <string name="morphe_settings_assistant_model_verifying">בודק את ההורדה…</string>
+  <string name="morphe_settings_assistant_model_loading">מתחיל חיפוש AI…</string>
+  <string name="morphe_settings_assistant_model_indexing">מכין חיפוש AI... %s%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">ההורדה נכשלה. בדוק את החיבור ונסה שוב.</string>
+  <string name="morphe_settings_assistant_model_no_space">אין מספיק מקום באחסון. ההורדה דורשת %s פנוי.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe עדיין לא יכול לעשות זאת</string>
+  <string name="morphe_settings_assistant_reason_match">תואם ל-“%s”</string>
+  <string name="morphe_settings_assistant_linked_reason">הוזכר על ידי %s למעלה</string>
+  <string name="morphe_settings_assistant_more">הגדרות נוספות שעשויות לעזור</string>
+  <string name="morphe_settings_assistant_builtin_header">בהגדרות של %s</string>
+  <string name="morphe_settings_assistant_builtin_help">הקש כדי לפתוח את ההגדרות של %s, ולאחר מכן עקב אחר הנתיב.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, פתח את הגדרות %2$s</string>
+</resources>

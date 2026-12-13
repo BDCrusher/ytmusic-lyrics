@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+        <string name="summary_key">First \'item\' text\nSecond \"item\" text</string>
+
+    Good:
+        <string name="summary_key">"First 'item' text
+Second \"item\" text"</string>
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.settings.settingsResourcePatch -->
+  <string name="morphe_settings_confirm_user_dialog_title">Bi rastî dixwazî bidomînî?</string>
+  <string name="morphe_settings_save">Hilîne</string>
+  <string name="morphe_settings_reset">Saz bike</string>
+  <string name="morphe_settings_reset_color">Reng saz bike</string>
+  <string name="morphe_settings_move_up">Jor bibe</string>
+  <string name="morphe_settings_move_down">Jêr bibe</string>
+  <string name="morphe_settings_color_invalid">Reng nebaş</string>
+  <string name="morphe_settings_restart_title">Nûtin hewce ye</string>
+  <string name="morphe_settings_restart_dialog_message">Ji bo ku ev guhertin bikeve kar, serlêdanê ji nû ve veke</string>
+  <string name="morphe_settings_restart">Nûtinê bike</string>
+  <string name="morphe_settings_import">Importe kirin</string>
+  <string name="morphe_settings_import_reset">Mîhengên Morphe vegerandin ser ya bixweber</string>
+  <string name="morphe_settings_import_success">Mîhengên %s hatin importkirin</string>
+  <string name="morphe_settings_import_failure_parse">Importkirin serneket: %s</string>
+  <string name="morphe_settings_navigate_up">Biçe jor</string>
+  <string name="morphe_settings_search_hint">Mîhengan bigere</string>
+  <string name="morphe_settings_search_bar_hint">%s Lêgerîn</string>
+  <string name="morphe_settings_search_idle_description">Li mîhengên Morphe bigere</string>
+  <string name="morphe_settings_screen_info_title">Derbarê</string>
+  <string name="morphe_settings_search_no_results_title">Ji bo \'%s\' tu encam ne dîtin</string>
+  <string name="morphe_settings_search_no_results_summary">Peyveke din biceribîne</string>
+  <string name="morphe_settings_search_recent_searches">Lêgerînên dawî</string>
+  <string name="morphe_settings_search_more_results">Zêdetir encam</string>
+  <string name="morphe_settings_search_remove_message">Ji dîroka lêgerînê were rakirin?</string>
+  <string name="morphe_settings_search_remove">Ji dîroka lêgerînê rake</string>
+  <string name="morphe_settings_search_clear_history">Dîroka lêgerînê paqij bike</string>
+  <string name="morphe_settings_search_clear_history_message">Bi rastî dixwazî hemû dîroka lêgerînê paqij bikî?</string>
+  <string name="morphe_settings_search_tips_title">Şîretên lêgerînê</string>
+  <string name="morphe_settings_search_tips_summary">"• Li ser rêyekê bitikîne da ku biçî wê
+• Mîhengekê dirêj bitikîne da ku biçî wê
+• Enter bitikîne da ku lêgerînê di dîrokê de tomar bike
+• Lêgerîn tîpên mezin û piçûk û nîşanan hesab nake
+• Mîhengên dêûbav li jor mîhengên zarokên neçalak xuya dibin"</string>
+  <string name="morphe_settings_search_empty_history_title">Dîroka lêgerînê vala ye</string>
+  <string name="morphe_settings_search_empty_history_summary">Ji bo tomarkirina dîroka lêgerînê, lêgerînekê binivîse û Enter bitikîne</string>
+  <string name="morphe_settings_search_history_title">Dîroka lêgerînên mîhengan nîşan bide</string>
+  <string name="morphe_settings_search_bar_title">Şirîta lêgeran di mîhengên de nîşan bide</string>
+  <string name="morphe_settings_search_bar_summary">Ekranê mîhengên şirîteke lêgerînê bi butonên Ziman û Derbarê re nîşan dide, li şûna navê mîhengan û butoneke lêgerînê</string>
+  <string name="morphe_settings_name_title">Navê mîhengên Morphe</string>
+  <string name="morphe_settings_name_default_item">Bixweber</string>
+  <string name="morphe_settings_name_entry_2">Zêdekirin</string>
+  <string name="morphe_settings_name_entry_3">Tweak</string>
+  <string name="morphe_settings_name_entry_4">Dema morphingê</string>
+  <string name="morphe_settings_name_custom_item">Taybet</string>
+  <string name="morphe_settings_name_custom_item_hint">Navekî binivîse</string>
+  <string name="morphe_settings_name_empty_warning">Nav nikare vala be</string>
+  <string name="morphe_settings_new_indicator_days_title">Sazayên nû nîşan bide</string>
+  <string name="morphe_settings_new_indicator_days_summary">Hejmara rojên ku xaleke nîşandere li kêleka mîheng û vebijarkên bi nûkirinê hatine zêdekirin tê nîşandan</string>
+  <string name="morphe_settings_new_indicator_days_off">Girtî</string>
+  <string name="morphe_settings_new_indicator_clear_title">Hemû mîheng wekî dîtî nîşan bide</string>
+  <string name="morphe_settings_new_indicator_clear_summary">Xala nîşander ji hemû mîheng û vebijarkên nû rake</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_title">Hemû mîheng wekî dîtî nîşan bidin?</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Xal ji hemû mîheng û vebijarkên nû hat rakirin. Ew mîhengên ku bi nûkirinên pejeng dê hatin zêdekirin hîşta nayên jêbirin.</string>
+  <string name="morphe_show_menu_icons_title">Îkonên mîhengên Morphe nîşan bide</string>
+  <string name="morphe_settings_menu_copy_path">Kopîkirî: %s</string>
+  <string name="morphe_language_title">Zimanê Morphe</string>
+  <string name="morphe_language_ai_hint">Appê bi zimanekî cuda ji ya telefonê bikar bîne</string>
+  <string name="morphe_language_user_dialog_message">"Wergerandinên hin zimanan dibe ku tune an ne temam bin.
+
+Ji bo wergerandina zimanên nû an baştirkirina wergerandinên heyî, here morphe.software/translate."</string>
+  <string name="morphe_language_DEFAULT">Zimanê sepanê</string>
+  <string name="morphe_pref_import_export_title">Importe kirin / Export kirin</string>
+  <string name="morphe_pref_import_export_summary">Importe kirin / Export kirin sazkirina Morphe</string>
+  <string name="morphe_settings_import_file">Ji pelê import bike</string>
+  <string name="morphe_settings_import_file_success">Mîheng bi serkeftî hatin importkirin, ji bo sepandinê li \"Hilîne\" bitikîne</string>
+  <string name="morphe_settings_import_file_failed">Importkirina mîhengan neserket</string>
+  <string name="morphe_settings_export_file">Ber bi pelê ve export bike</string>
+  <string name="morphe_settings_export_file_success">Mîheng bi serkeftî ber bi pelê ve hatin exportkirin</string>
+  <string name="morphe_settings_export_file_failed">Exportkirina mîhengan neserket</string>
+  <string name="morphe_settings_copy_too_large_title">Mîhengên pir me ne ji bo kopîkirinê</string>
+  <string name="morphe_settings_copy_too_large_message">"Mîhengên we ji bo hin klavyeyan pir me ne ku kopî bikin, û dibe ku beşek ji mîhengan winda bibe.
+
+Mîhengan ji bo hemanîyê bi fayleyekê dernîşe, an bêyî mîhengên herî me kopî bike."</string>
+  <string name="morphe_settings_copy_without_large">Bêyî herî me kopî bike</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Mîheng hatin kopîkirin, ji bilî: %s</string>
+  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
+  <string name="morphe_settings_about_component">Patchên</string>
+  <string name="morphe_settings_about_version">Versiyon</string>
+  <string name="morphe_settings_about_prerelease">Berî berhemê</string>
+  <string name="morphe_settings_about_update_available">Nûvekirin heye: %s</string>
+  <string name="morphe_settings_about_update_hint">Ji bo nûkirina patchên xwe, Morphe bikar bîne da ku vê appê dîsa patch bike</string>
+  <string name="morphe_settings_about_links_header">Girêdanên fermî</string>
+  <string name="morphe_settings_about_links_website">Malper</string>
+  <string name="morphe_settings_about_links_donate">Bexşîn</string>
+  <string name="morphe_settings_about_links_translations">Wergerandin</string>
+  <string name="morphe_settings_about_links_dev_header_up_to_date">Sergona</string>
+  <string name="morphe_settings_about_contributors">Karsaz</string>
+  <!-- Periods the contributors are listed for, picked from a menu in the header -->
+  <string name="morphe_settings_about_contributors_all_time">Hemû demen</string>
+  <string name="morphe_settings_about_contributors_6_months">6 mehv</string>
+  <string name="morphe_settings_about_contributors_3_months">3 mehv</string>
+  <!-- Spoken name of the button in the header that opens the menu of periods -->
+  <string name="morphe_settings_about_contributors_period_menu">Demên wext</string>
+  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
+  <string name="morphe_settings_about_contributors_count">%s bikarhêner</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s commit</string>
+  <string name="morphe_settings_about_contributor_commits">+%s commitan</string>
+  <string name="morphe_settings_about_contributor_profile">Profilê GitHub</string>
+  <!-- People who donate to Morphe -->
+  <string name="morphe_settings_about_supporters">Piştgir</string>
+  <string name="morphe_settings_about_supporters_summary">Piştgirên li ser Open Collective</string>
+  <string name="morphe_settings_about_supporters_become">Bibên piştgir</string>
+  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
+  <string name="morphe_settings_about_people_more">Û %s din</string>
+  <string name="morphe_settings_about_people_unavailable">Lîste nehat barkirin</string>
+  <string name="morphe_settings_about_contributors_current">Pêşxistina heyî</string>
+  <string name="morphe_settings_about_contributors_prior">Pêşxistinên berê</string>
+  <string name="morphe_settings_about_links_morphe">Pêşxistina çalak</string>
+  <string name="morphe_settings_about_links_rvx">2022 – 2025</string>
+  <string name="morphe_settings_about_links_rv">2022 – 2025</string>
+  <string name="morphe_settings_about_links_vanced">2019 – 2022</string>
+  <string name="morphe_settings_about_links_licenses">Agahiyên lîsansê</string>
+  <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_screen_title">Debug</string>
+  <string name="morphe_debug_screen_summary">Vebijarkên pêşkeftî yên pêşdebiran û tomarên teşhîsê mîheng bike</string>
+  <string name="morphe_debug_level_title">Logginga debug-ê</string>
+  <string name="morphe_debug_level_entry_disabled">Vemirandî</string>
+  <string name="morphe_debug_level_entry_debug">Debuggerkirin</string>
+  <string name="morphe_debug_level_entry_verbose">VERBOSE</string>
+  <string name="morphe_debug_toast_on_error_title">Li ser xeleta Morphe toastekê nîşan bide</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Girtina toastên çewtiyan hemû agahdariyên çewtiya Morphe vedişêre.
+
+Tu ê ji bûyerên nedîtî agahdar nebî"</string>
+  <string name="morphe_debug_export_logs_title">Logên debugê export bike</string>
+  <string name="morphe_debug_export_logs_summary">Logên debugê yên Morphe export bike</string>
+  <string name="morphe_debug_export_logs_success">Logên debugê bi serkeftî hatin exportkirin</string>
+  <string name="morphe_debug_export_logs_failed">Exportkirina logên debugê neserket</string>
+  <string name="morphe_debug_logs_search_hint">Logên debugê bigerin…</string>
+  <string name="morphe_debug_logs_disabled">Tomarkirina logê neçalak e</string>
+  <string name="morphe_debug_logs_none_found">Tu logên debugê nehatin dîtin</string>
+  <string name="morphe_debug_logs_copied_to_clipboard">Logên debugê li ser clipboardê hatin kopîkirin</string>
+  <string name="morphe_debug_logs_failed_to_export">Exportkirina logên debugê neserket: %s</string>
+  <string name="morphe_debug_logs_clear_toast">Logên debugê hatin paqijkirin</string>
+  <string name="morphe_debug_feature_flags_manager_title">Birêvebirê alayên taybetmendiyê</string>
+  <string name="morphe_debug_feature_flags_manager_summary">Alayên boolean bi rêve bibe</string>
+  <string name="morphe_debug_feature_flags_manager_search_hint">Nîşanên taybetmendiyê bigerin…</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_inactive">Naçalak (%s)</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_active">Çalak (%s)</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_blocked">Blokkirî (%s)</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_forced">Zoravî (%s)</string>
+  <string name="morphe_debug_feature_flags_manager_action_force_on">Bi zor veke</string>
+  <string name="morphe_debug_feature_flags_manager_action_force_off">Bloke bike</string>
+  <string name="morphe_debug_feature_flags_manager_toast_saved">Alayên taybetmendiyê hatin tomarkirin</string>
+  <string name="morphe_debug_feature_flags_manager_toast_reset">Alayên taybetmendiyê hatin vegerandin</string>
+  <string name="morphe_debug_feature_flags_manager_toast_copied">Alayên taybetmendiyê li ser clipboardê hatin kopîkirin</string>
+  <string name="morphe_debug_feature_flags_manager_toast_no_flags">Ji bo bikaranîna vê mîhengê, serlêdanê ji nû ve bidin destpêkirin</string>
+  <string name="morphe_debug_feature_flags_manager_import_export_title">Eksport û import</string>
+  <string name="morphe_debug_feature_flags_manager_import_success">%s alayên taybetmendiyê hatin importkirin</string>
+  <string name="morphe_debug_feature_flags_manager_import_failed">Tu nîşanên taybetmendiyê nehatin dîtin</string>
+  <string name="morphe_debug_feature_flags_manager_export_file_success">Nîşanên taybetmendiyê bi serketî hatin derxistin</string>
+  <string name="morphe_debug_feature_flags_manager_export_file_failed">Derxistina nîşanên taybetmendiyê bi ser neket</string>
+  <string name="morphe_debug_feature_flags_manager_import_file_success">Nîşanên taybetmendiyê hatin barkirin, ji bo sepandin li Save bitikîne</string>
+  <string name="morphe_debug_feature_flags_manager_import_file_failed">Xwendina pelê bi ser neket</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_title">Lêgerîna bîner</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_start_message">"Dibîne kîjan alaya taybetmendiyê dibe sedema tevgera serlêdanê.
+
+Nîvê %s alayan hatine blokkirin, û piştî her destpêkirinê tu dibêjî ka tevger hîn heye.
+
+Berî destpêkirinê tevgerê carekê biceribîne, wekî din alayên ku serlêdan hîn lê nexwestine dê di lêgerînê de winda bibin"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_start_button">Destpêk</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_no_candidates">"Tu nîşaneyên taybetmendiyê ji bo lêgerînê tune ne.
+
+Tenê ew nîşaneyên ku aplikasyon gihîştiye û niha bi zorê nehatine vekirin dikarin di lêgerîna binarî de werin bikaranîn"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_status">"Gav %1$s
+
+%2$s alayên mayî, %3$s ji wan ji bo vê gavê hatine blokkirin.
+
+Serlêdanê dîsa veke, kontrol bike ka tevger heye, paşê li jêr bersivê bide"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_in_progress">Lêgerîna alaya taybetmendiyê berdewam dike</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_present">Tevger heye</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_absent">Tevger tune ye</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_cancel">Lêgerîna binarî betal bike</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_canceled">Lêgerîna binarî hat betalkirin</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_found">"Alaya taybetmendiyê %s dibe sedema tevgerê.
+
+Niha blok kirî ye"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_exhausted">"Alayek taybetmendiyê nehat dîtin.
+
+Xuya dike ku tevgera serlêdanê ji hêla alayek taybetmendiyê ve nayê kontrolkirin"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_exhausted_multiple">"Nehat dîtin tenê alayek taybetmendiyê.
+
+Tevger di destpêka lêgerînê de winda bû, ji ber vê yekê dibe ku ji yekê zêdetir alay tevlî bin an yek ji bersivan şaş bû"</string>
+  <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
+  <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Optionên MicroG konfîgure bike</string>
+  <string name="microg_settings_ai_hint">Têketina hesabê Google, GmsCore û mîhengên agahdariya push a li piştperdeyê birêve bibe</string>
+  <string name="microg_settings_summary">Sazîna MicroG veke</string>
+  <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
+  <string name="gms_core_toast_not_installed_message">MicroG nehatiye sazkirin. Saz bike</string>
+  <string name="gms_core_dialog_title">Çalakiyek pêwîst e</string>
+  <string name="gms_core_dialog_outdated_message">"MicroG v%1$s ya we kevn e û dibe ku pirsgirêkan çêke.
+
+Ji kerema xwe MicroG bo guhertoya herî dawî v%2$s nûve bikin"</string>
+  <string name="gms_core_dialog_ignore_text">Paşguh kirin</string>
+  <string name="gms_core_dialog_conflict_message">"MicroG ya sazkirî ji aliyê Morphe ve nayê pêşniyar kirin:
+
+%s
+
+Ji bo jêbirinê li ser bitikîne, paşê vê serlêdanê dîsa veke û MicroG RE saz bike"</string>
+  <string name="gms_core_dialog_uninstall_text">Jêbirin</string>
+  <!-- "Don't kill my app" should be kept in English and not translated -->
+  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG destûr nîne ku li paşperdeyê bixebite.
+
+Ji bo telefona xwe rêbera \"Don't kill my app\" bişopîne, û rêwerzan li ser sazkirina MicroG ya xwe bicîh bîne.
+
+Ev ji bo xebitandina serlêdanê pêwîst e"</string>
+  <string name="gms_core_dialog_open_website_text">Malper veke</string>
+  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"MicroG divê optîmîzasyonên bataryayê neçalak bibin da ku pirsgirêk çênebin.
+
+Neçalakkirina optîmîzasyonên bataryayê ji bo MicroG bandorekê neyînî li ser bikaranîna bataryayê nake.
+
+Li bişkoja berdewamkirinê bitikîne û guhertinên optîmîzasyonê qebûl bike"</string>
+  <string name="morphe_gms_core_battery_optimization_dialog_title">Diyaloga optîmîzasyona bataryayê ya MicroG nîşan bide</string>
+  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Vê neçalak bike da ku banga optîmîzasyona bataryayê ya MicroG nayê nîşandan.
+
+Heger optîmîzasyonên bataryayê neyên guhartin, dibe ku hûn ev tiştan bibînin:
+• Serlêdan carinan bi xweber digire
+• Agahdarî nexebitin
+• Lêdana li paşperdeyê nexebite"</string>
+  <string name="morphe_gms_core_remote_auth_title">Bi sepanên Google ve bikeve</string>
+  <string name="morphe_gms_core_remote_auth_summary">Rêwîyîyê dide ku bi rêya MicroG bi sepanên din ên Google ve bikeve</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Nûkirina MicroG-RE ya herî dawî pêwîst e</string>
+  <!-- misc.sharesheet.openSystemShareSheetPatch -->
+  <string name="morphe_open_system_share_sheet_title">Panela parvekirinê ya sîstemê veke</string>
+  <string name="morphe_open_system_share_sheet_summary">Dema naverok parve dikî, panela parvekirinê ya sîstemê vedike li şûna ya appê</string>
+  <!-- misc.gms.linkHandlingPatch -->
+  <string name="morphe_link_handling_title">Birêvebirina lînkên serlêdanê</string>
+  <string name="morphe_link_handling_summary">Mîhengkirina lînkan ku di vê serlêdanê de vebin</string>
+  <string name="morphe_link_handling_step1_title">Gav 1: Girêdanên serlêdana orjînal neçalak bike</string>
+  <string name="morphe_link_handling_step1_message">Mîhengên serlêdana orjînal veke û hemû girêdanên domainê neçalak bike</string>
+  <string name="morphe_link_handling_step2_title">Gav 2: Girêdanên serlêdana patch kirî çalak bike</string>
+  <string name="morphe_link_handling_step2_message">Mîhengên serlêdana patch kirî veke û hemû girêdanên domainê çalak bike</string>
+  <string name="morphe_link_handling_open">Mîhengan veke</string>
+  <!-- misc.checks.experimentalAppNoticePatch -->
+  <string name="morphe_experimental_app_version_dialog_title">🚨 Hişyariya ezmûnî 🚨</string>
+  <string name="morphe_experimental_app_version_dialog_message">"Hûn guhertoyek ezmûnî ya ⚠️ &lt;b&gt;%1$s&lt;/b&gt; bikar tînin.
+&lt;br/&gt;&lt;br/&gt;
+🔧 Dema ku em patchan ji bo vê guhertoya serlêdanê baştir dikin, tevgera nediyar an xeletiyên nenas dibe ku derkevin.
+&lt;br/&gt;&lt;br/&gt;
+Heke hûn ezmûna herî bêpirsgirêk dixwazin, vê yekê &lt;b&gt;rakin&lt;/b&gt; û guhertoya pêşniyarkirî ✅ &lt;b&gt;%2$s&lt;/b&gt; patch bikin"</string>
+  <string name="morphe_experimental_app_version_dialog_confirm">⚠️ Ez guhertoya ezmûnî dixwazim</string>
+  <string name="morphe_experimental_app_version_dialog_open_homepage">✅ Ez guhertoya stabîl dixwazim</string>
+  <!-- misc.announcements.patchesUpdateNoticePatch -->
+  <string name="morphe_patches_update_notice_title">Agahdariya di nav aplikasyonê de ji bo nûkirinên patchê nîşan bide</string>
+  <string name="morphe_patches_update_notice_entry_off">Dabe</string>
+  <string name="morphe_patches_update_notice_entry_stable">Berhemên îstehkir</string>
+  <string name="morphe_patches_update_notice_entry_dev">Berhemên îstehkir û geşepêdanê</string>
+  <string name="morphe_patches_update_notice_dialog_title">Patchên nû hene</string>
+  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (niha: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_features">✨ Taybetmendiyên nû</string>
+  <string name="morphe_patches_update_notice_dialog_fixes">🐛 Çareseriyên bugan</string>
+  <string name="morphe_patches_update_notice_dialog_other">🚀 Guherînên din</string>
+  <string name="morphe_patches_update_notice_dialog_more">…û %s din</string>
+  <string name="morphe_patches_update_notice_dialog_dismiss">Paqij bike</string>
+  <!-- misc.crashlog.crashLogPatch -->
+  <string name="morphe_crash_log_saved_documents">Loga çewtiyê li belgeyên bikarhêner hat hilanîn: %s</string>
+  <string name="morphe_crash_log_saved">Loga çewtiyê hat hilanîn: %s</string>
+  <!-- Default video quality of YouTube, YouTube Music and Reddit -->
+  <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
+  <string name="morphe_video_quality_default_entry_1">Otomatîk</string>
+  <string name="morphe_video_quality_default_wifi_title">Kalîteya vîdyoyê ya pêşîn li ser tora Wi-Fi</string>
+  <string name="morphe_video_quality_default_mobile_title">Kalîteya vîdyoyê ya pêşîn li ser tora mobaylê</string>
+  <!-- Shared strings -->
+  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
+  <string name="morphe_about_screen_title">Derbarê</string>
+  <string name="morphe_ads_screen_title">Reklam</string>
+  <string name="morphe_misc_screen_title">Misc</string>
+  <string name="morphe_navigation_bar_screen_title">Barê navîgasyonê</string>
+  <string name="morphe_post_buttons_screen_title">Bişkojên postê</string>
+  <string name="morphe_custom_branding_icon_title">Îkona aplikasyonê</string>
+  <string name="morphe_download">Daxistin</string>
+  <string name="morphe_hide_create_button_title">Bişkoja Create veşêre</string>
+  <string name="morphe_hide_post_comment_button_title">Bişkoja veşandina şîroveyan</string>
+  <string name="morphe_sanitize_sharing_links_summary">Parametreyên şopandinê ji lînkên parvekirî tên jêbirin</string>
+  <string name="morphe_sanitize_sharing_links_title">Paqijkirina girêdanên parvekirinê</string>
+  <string name="morphe_settings_add">Zêde bike</string>
+  <string name="morphe_settings_clear">Paqij bike</string>
+  <string name="morphe_settings_close">Bigire</string>
+  <string name="morphe_settings_continue">Berdewam bike</string>
+  <string name="morphe_settings_copy">Kopî bike</string>
+  <string name="morphe_settings_delete">Jêbirin</string>
+  <string name="morphe_settings_remove">Jê bibe</string>
+  <string name="morphe_settings_update">Nûkirin</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Wesif bike ka tu çi dixwazî</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini mîhengên rast ji bo te dibîne</string>
+  <string name="morphe_settings_assistant_summary_search">Bi wesifkirinê mîhengên rast bibîne</string>
+  <string name="morphe_settings_assistant_summary_local">Lêgerîna AI ya li ser telefona te mîhengan li gorî wêya tu weke wate dixwazî dibîne</string>
+  <string name="morphe_settings_assistant_suggestions">Pêşniyarên AI</string>
+  <string name="morphe_settings_assistant_best_matches">Yên herî rast</string>
+  <string name="morphe_settings_ai_search_type_title">Lêgerîna AI</string>
+  <string name="morphe_settings_ai_search_type_entry_none">Lêgerîna ne AI</string>
+  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano li ser vê amûrê piştgirî nayê kirin</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Bi şirovekirina tiştê ku tu dixwazî, mîhengên xwe bibîne. Gemini Nano ya li ser amûrê bikar tîne</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Bi şirovekirina tiştê ku tu dixwazî, mîhengên xwe bibîne. Gemma AI ya li ser amûrê bikar tîne</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">Lêgerîna AI li ser telefonên nûyî heye</string>
+  <string name="morphe_settings_ai_search_delete_title">Daxistina lêgerîna AI jê bibe?</string>
+  <string name="morphe_settings_ai_search_delete_message">%s azad dike. Heke hûn dîsa Gemma Embeddings hilbijêrin, wê dîsa li ser Wi-Fi were daxistin.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Jêbirin</string>
+  <string name="morphe_settings_ai_search_delete_keep">Bipehive</string>
+  <string name="morphe_settings_assistant_downloading">Amadekirina Gemini... %s%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Amadekirina Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Li %s lê digere…</string>
+  <string name="morphe_settings_assistant_unavailable">Bersivên jîr hewceyî telefoneke bi Gemini Nano ne. Li şûma wê lêgerîn tê bikaranîn</string>
+  <string name="morphe_settings_assistant_unavailable_download">Ev telefon Gemini Nano tune ye. Lêgerîna AI daxbikişîne da ku rênivîşan bi wateya xwe bibîne, yan jî lêgerîna peyvan bikar bîne</string>
+  <string name="morphe_settings_assistant_model_failed">Lêgerîna AI li ser vê telefonê dest pê nekir. Li şûma wê lêgerîna peyvan tê bikaranîn</string>
+  <string name="morphe_settings_assistant_model_download">Lêgerîna AI daxistine</string>
+  <string name="morphe_settings_assistant_model_download_title">Lêgerîna AI daxistine?</string>
+  <string name="morphe_settings_assistant_model_download_message">Lêgerîna AI mîhengên li gorî wîneyê te digere, ne tenê li gorî peyvên ku tu dinivîsî. Ew %s carekê daxistine û li ser telefona te dixebite, lewma tiştên ku tu dinivîsî qet jê naçin.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Daxistin</string>
+  <string name="morphe_settings_assistant_model_cancel">Daxistinê betal bike</string>
+  <string name="morphe_settings_assistant_model_downloading">Lêgerîna AI tê daxistin… %s%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Daxistin tê kontrolkirin…</string>
+  <string name="morphe_settings_assistant_model_loading">Lêgerîna AI dest pê dike…</string>
+  <string name="morphe_settings_assistant_model_indexing">Lêgerîna AI tê amadekirin… %s%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Daxîyandin bi ser neket. Girêdana xwe kontrol bike û dîsa biceribîne.</string>
+  <string name="morphe_settings_assistant_model_no_space">Cihê vala nîn e. Ji bo daxîyandinê %s cihê vala pêwîst e.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe hîn nikare wê bikar bîne</string>
+  <string name="morphe_settings_assistant_reason_match">Li gel “%s” diguhere</string>
+  <string name="morphe_settings_assistant_linked_reason">Li jor ji hêla %s ve hatî gotin</string>
+  <string name="morphe_settings_assistant_more">Mîsakên din ên mîhengên ku dibe ku alîkar bin</string>
+  <string name="morphe_settings_assistant_builtin_header">Di mîhengên %s de</string>
+  <string name="morphe_settings_assistant_builtin_help">Ji bo vekirina mîhengên %s bitikîne, piştre rêyê bişopîne.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, mîhengên %2$s veke</string>
+</resources>

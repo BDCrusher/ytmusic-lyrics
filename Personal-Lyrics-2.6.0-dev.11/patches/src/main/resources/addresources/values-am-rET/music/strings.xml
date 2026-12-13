@@ -1,0 +1,1445 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+        <string name="summary_key">First \'item\' text\nSecond \"item\" text</string>
+
+    Good:
+        <string name="summary_key">"First 'item' text
+Second \"item\" text"</string>
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.androidauto.androidAutoPatch -->
+  <string name="morphe_music_android_auto_last_played">የመጨረሻ የተጫወተው</string>
+  <string name="morphe_music_android_auto_subscriptions">የደንበኝነት ምዝገባዎች</string>
+  <string name="morphe_music_android_auto_other_results">ሌሎች ውጤቶች</string>
+  <string name="morphe_music_android_auto_uploaded_songs">የተጫኑ ዘፈኖች</string>
+  <string name="morphe_music_android_auto_uploaded_albums">የተጫኑ አልበሞች</string>
+  <string name="morphe_music_android_auto_uploaded_artists">የተጫኑ አርቲስቶች</string>
+  <!-- app.morphe.patches.music.interaction.jam -->
+  <string name="morphe_music_jam_update_host_controls">ማቆሚያ እና መቀጠል ለመጠቀም የአስተናጋጁን የJam ፓች ያዘምኑ</string>
+  <string name="morphe_music_jam_probe_title">የጃም ተራ ማጋራት</string>
+  <string name="morphe_music_jam_probe_ai_hint">በአቅራቢያ ባሉ መሳሪያዎች ላይ ከጓደኞች ጋር አብረው ያዳምጡ እና አንድ የሙዚቃ ዝርዝር በ Wi-Fi ያጋሩ</string>
+  <string name="morphe_music_jam_probe_summary">በአቅራቢያዎ ያለ Jam ያስተናግዱ ወይም ይቀላቀሉ እና በJam Layer በኩል ተራውን ያርሙ</string>
+  <string name="morphe_music_jam_enabled_title">የጃም ተራ ማጋራትን ያግብሩ</string>
+  <string name="morphe_music_jam_enabled_summary">YouTube Music እንደገና ሲጀመር የJam ውህደቱን ያነቃቃል</string>
+  <string name="morphe_music_jam_download_title">ለመስራት Jam Layerን ያውርዱ</string>
+  <string name="morphe_music_jam_download_summary">የቅርብ ጊዜውን የJam Layer ስሪት በብሮውዘርዎ ይክፈቱ</string>
+  <string name="morphe_music_jam_controls_title">የጃም መቆጣጠሪያዎች</string>
+  <string name="morphe_music_jam_controls_summary">በአቅራቢያዎ ያለ Jam ያስተናግዱ ወይም ይቀላቀሉ እና ክፍለ ጊዜውን ያስተዳድሩ</string>
+  <string name="morphe_music_jam_companion_package_title">የጃም ሌየር ፓኬጅ</string>
+  <string name="morphe_music_jam_companion_package_summary">ለአቅራቢያ ተራ ማጋራት የሚያገለግለውን የተጫነ ረዳት መተግበሪያ ይምረጡ</string>
+  <string name="morphe_music_jam_package_message">የተጫነ አጋዥ ጥቅልን ይጠቀሙ። ጥምረት የእርስዎን ይሁንታ እና የአካባቢ ብቃት ማረጋገጫ token ይጠይቃል</string>
+  <string name="morphe_music_jam_wifi_title">Wi-Fi ይብራ?</string>
+  <string name="morphe_music_jam_wifi_message">Wi-Fi ያብሩ፣ ከዚያ Jam-ን እንደገና ለመጀመር ወይም ለመቀላቀል ይሞክሩ</string>
+  <string name="morphe_music_jam_wifi_settings">የWi-Fi ቅንብሮችን ይክፈቱ</string>
+  <string name="morphe_music_jam_use_package">ፓኬጅን ይጠቀሙ</string>
+  <string name="morphe_music_jam_invalid_package">ትክክለኛ የአንድሮይድ ፓኬጅ ስም ያስገቡ</string>
+  <string name="morphe_music_jam_package_saved">ጥቅሉ ተቀምጧል። ለመገናኘት Jam Layer-ን ያዋቅሩ</string>
+  <string name="morphe_music_jam_disconnected">ጃም ተቋርጧል</string>
+  <string name="morphe_music_jam_enable_layer_first">መጀመሪያ Jam Layerን ያግብሩ</string>
+  <string name="morphe_music_jam_enable_patch_first">በቅንብሮች ውስጥ የጃም ተራ ማጋራትን ያግብሩ፣ ከዚያም YouTube Musicን እንደገና ያስጀምሩ</string>
+  <string name="morphe_music_jam_install_layer_first">መጀመሪያ የተመረጠውን የጃም ሌየር ፓኬጅ ይጫኑ</string>
+  <string name="morphe_music_jam_join_hint">በመስተናጋጁ ላይ የሚታየውን ኮድ ያስገቡ። Wi-Fi Aware የLAN አውታረ መረቦቻቸው የተለያየ ቢሆንም እንኳ በአቅራቢያ ያሉ መሳሪያዎችን ማገናኘት ይችላል</string>
+  <string name="morphe_music_jam_join_with_code">በኮድ ይቀላቀሉ</string>
+  <string name="morphe_music_jam_join">ተቀላቀል</string>
+  <string name="morphe_music_jam_scan_qr">QR ስካን አድርግ</string>
+  <string name="morphe_music_jam_invalid_invite">ስምንት-ፊደላት ኮዱን ያስገቡ ወይም የግብዣ መልእክቱን ይለጥፉ</string>
+  <string name="morphe_music_jam_join_your_jam">ጃምዎን ይቀላቀሉ</string>
+  <string name="morphe_music_jam_code_clip">የጃም ኮድ</string>
+  <string name="morphe_music_jam_show_qr">QR አሳይ</string>
+  <string name="morphe_music_jam_done">ተጠናቅቋል</string>
+  <string name="morphe_music_jam_invite_title">ወደ ጃምዎ ይጋብዙ</string>
+  <string name="morphe_music_jam_invite_message">ይህንን ተረኛ ለመቀላቀል እና ለማስተካከል ስካን ያድርጉ። ጃሙን ማቆም ግብዣውን ይሰርዘዋል</string>
+  <string name="morphe_music_jam_copy_link">ሊንኩን ኮፒ አድርግ</string>
+  <string name="morphe_music_jam_invitation_clip">የጃም ግብዣ</string>
+  <string name="morphe_music_jam_reconnecting_toast">ጃም እንደገና እየተገናኘ ነው፤ በቅርቡ እንደገና ይሞክሩ</string>
+  <string name="morphe_music_jam_added_to_jam">ወደ ጃም ተጨምሯል</string>
+  <string name="morphe_music_jam_unavailable_toast">ጃም አይገኝም፤ ትራኩ አልተጨመረም</string>
+  <string name="morphe_music_jam_your_jam">የእርስዎ ጃም</string>
+  <string name="morphe_music_jam_listening_together">አብሮ ማዳመጥ</string>
+  <string name="morphe_music_jam_joining_jam">ጃምን በመቀላቀል ላይ</string>
+  <string name="morphe_music_jam_listen_together">አብረው ያዳምጡ</string>
+  <string name="morphe_music_jam_updating">ጃም እየተዘመነ ነው…</string>
+  <string name="morphe_music_jam_finding_host">የዋይፋይ አስተናጋጅዎን በመፈለግ ላይ…</string>
+  <string name="morphe_music_jam_waiting_people">ሰዎች ይጠበቃሉ</string>
+  <string name="morphe_music_jam_one_connected">%s ሰው ተገናኝቷል</string>
+  <string name="morphe_music_jam_many_connected">%s ሰዎች ተገናኝተዋል</string>
+  <string name="morphe_music_jam_code_expires">ይህንን ኮድ በአቅራቢያዎ በሚገኝ መሳሪያ ላይ ያስገቡ። Wi-Fi Aware የሚደገፍ ከሆነ በተለያዩ LANዎች ላይ ይሰራል። በ %s ደቂቃዎች ውስጥ ያበቃል</string>
+  <string name="morphe_music_jam_seek_to">ወደ %s ይዝለሉ?</string>
+  <string name="morphe_music_jam_edits_open">ማሻሻያዎች ክፍት ናቸው</string>
+  <string name="morphe_music_jam_edits_locked">ማስተካከያዎች ተቆልፈዋል</string>
+  <string name="morphe_music_jam_connected_aware">በWi-Fi Aware ተገናኝቷል</string>
+  <string name="morphe_music_jam_connected_wifi">በWi-Fi ተገናኝቷል</string>
+  <string name="morphe_music_jam_connected_bluetooth">በብሉቱዝ ተገናኝቷል</string>
+  <string name="morphe_music_jam_unsupported">በጃም ወቅት የማይደገፍ ነው</string>
+  <string name="morphe_music_jam_cancelled">መቀላቀል ተሰርዟል</string>
+  <string name="morphe_music_jam_reconnecting_host">ከአስተናጋጅዎ ጋር እንደገና እየተገናኘ ነው…</string>
+  <string name="morphe_music_jam_share_prompt">የመጠባበቂያ ዝርዝርን ያጋሩ። ሁሉም ሰው ዘፈኖችን እንዲጨምር ያድርጉ</string>
+  <string name="morphe_music_jam_invite_people">ሰዎችን ጋብዙ</string>
+  <string name="morphe_music_jam_guest_edits">እንግዶች ተራውን ማስተካከል ይችላሉ</string>
+  <string name="morphe_music_jam_end_jam">ጃምን ጨርስ</string>
+  <string name="morphe_music_jam_participant_help">አስተናጋጁ ሙዚቃውን ያጫውታል። በ YouTube Music መጠባበቂያ ዝርዝር ውስጥ ዘፈኖችን በቀጥታ ይጨምሩ፣ ያንቀሳቅሱ ወይም ያስወግዱ</string>
+  <string name="morphe_music_jam_joining_help">ሁለቱንም መሳሪያዎች አቅራቢያዎ ያድርጉ። አስተናጋጁን እስክንፈልግ ድረስ ማቋረጥ ይችላሉ</string>
+  <string name="morphe_music_jam_cancel_joining">መቀላቀልን ሰርዝ</string>
+  <string name="morphe_music_jam_leave_jam">ከጃም ውጣ</string>
+  <string name="morphe_music_jam_start_jam">ጃም ጀምር</string>
+  <string name="morphe_music_jam_setup_layer">የጃም ሌየር አዘጋጅ</string>
+  <string name="morphe_music_jam_details">ዝርዝሮች</string>
+  <string name="morphe_music_jam_open">ክፈት</string>
+  <string name="morphe_music_jam_loading_song_options">የዘፈን አማራጮች እየተጫኑ ነው…</string>
+  <string name="morphe_music_jam_song_options_unavailable">የዘፈን አማራጮች አይገኙም፤ እንደገና ይሞክሩ</string>
+  <string name="morphe_music_jam_song_options_failed">የዘፈን አማራጮችን መክፈት አልተቻለም</string>
+  <string name="morphe_music_jam_no_browser">የጃም ሌየርን ለማውረድ የሚገኝ ብሮውዘር የለም</string>
+  <string name="morphe_music_jam_waiting_host_queue">የአስተናጋጁን ዝርዝር በመጠባበቅ ላይ</string>
+  <string name="morphe_music_jam_open_song_first">መጀመሪያ በ YouTube Music ውስጥ ዘፈን ይክፈቱ</string>
+  <string name="morphe_music_jam_play_on_host">በአስተናጋጁ ላይ ይጫወቱ</string>
+  <string name="morphe_music_jam_quit_and_play">ከJam ይውጡ እና በየአካባቢው ይጫወቱ</string>
+  <string name="morphe_music_jam_play_next">በJam ውስጥ ቀጥሎ ይጫወቱ</string>
+  <string name="morphe_music_jam_add_to_queue">ወደ Jam ተራ ይጨምሩ</string>
+  <string name="morphe_music_jam_play_track">ይህንን የJam ትራክ ይጫወቱ</string>
+  <string name="morphe_music_jam_choose_playback">የት እንደሚጫወት ይምረጡ</string>
+  <string name="morphe_music_jam_move_host_here">አስተናጋጁን ወደዚህ ያዛውሩ</string>
+  <string name="morphe_music_jam_seek_not_ready">ዘፈኑ ለመፈለግ ዝግጁ አልሆነም</string>
+  <string name="morphe_music_jam_queue_changed_gesture">ተራው ተቀይሯል፤ የእጅ ምልክቱን እንደገና ይሞክሩ</string>
+  <!-- layout.branding.customBrandingPatch -->
+  <!-- layout.branding.header.changeHeaderPatch -->
+  <string name="morphe_header_logo_entry_1">መደበኛ</string>
+  <string name="morphe_header_logo_entry_3">ብጁ</string>
+  <!-- misc.album.albumMusicVideoPatch -->
+  <string name="morphe_music_play_album_songs_title">የአልበሙን የድምጽ ትራኮች አጫውት</string>
+  <string name="morphe_music_play_album_songs_summary">የሙዚቃ ቪዲዮዎቹን ከመጫወት ይልቅ የአልበሙን ዘፈኖች ይጫወቱ</string>
+  <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
+  <string name="morphe_music_enable_audio_video_switch_title">የድምፅ/ቪዲዮ መቀያየሪያን አብራ</string>
+  <string name="morphe_music_enable_audio_video_switch_summary">የድምፅ ትራክ ስሪት እና ይፋዊ የሙዚቃ ቪዲዮን ለመቀያየር ይሞክሩ</string>
+  <string name="morphe_music_auto_song_version_title">ሁልጊዜ የዘፈኑን ስሪት አጫውት</string>
+  <string name="morphe_music_auto_song_version_summary">በቅድሚያ በተደረጀው ዝርዝር ውስጥ ያሉ ይፋዊ የሙዚቃ ቪዲዮዎችን ተዛማጅ ከሆነው ዘፈን ይተካቸዋል። ይህ \'የሙዚቃ ቪዲዮዎችን አታጫውት\' የሚለው መተግበሪያ ቅንብር እንዲበራ ያደርጋል። ትክክለኛ ተዛማጅ የሌላቸው ትራኮች ሳይለወጡ ይቆያሉ</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_external_downloader_menu_title">ለማውረጃ ማውጫ ውጫዊ ማውረጃን ይጠቀሙ</string>
+  <string name="morphe_external_downloader_menu_summary">የማውጫው የማውረድ አማራጭ በምትኩ የእርስዎን ውጫዊ ማውረጃ ይከፍታል</string>
+  <string name="morphe_download_force_4k_summary">YouTube Music ይህ መሣሪያ ሊያጫውታቸው አይችልም ብሎ ቢወስንም እንኳ የ1440p እና የ4K ዳውንሎዶችን ያስቀምጣል</string>
+  <string name="morphe_music_sync_in_app_downloads_title">የተወረዱ ዘፈኖችን አሳይ</string>
+  <string name="morphe_music_sync_in_app_downloads_summary">የዘፈን ሜኑዎች ለተወረዱ ዘፈኖች \"የተወረደ\" የሚል ያሳያሉ፣ እና \"አውርድ\" የሚለው የተወረደን ዘፈን ለማስወገድ ይጠይቃል</string>
+  <string name="morphe_export_download_folder_title">የወረዱ ፋይሎችን ላክ</string>
+  <string name="morphe_export_download_folder_summary">"በመተግበሪያው ውስጥ የተቀመጡ ዘፈኖችን እና ቪዲዮዎችን በመተግበሪያው የዳውንሎድ ፍላይአውት ሜኑ በመጠቀም ወደ መሳሪያዎ ማከማቻ ይላኩ። የኤክስፖርት ፎልደርን ለመቀየር ይጫኑ
+
+የኤክስፖርት ፎልደር፦ %s"</string>
+  <string name="morphe_export_download_started">የወረደ ፋይል እየተላከ ነው</string>
+  <string name="morphe_export_download_progress">የወረደ ፋይል እየተላከ ነው: %s%%</string>
+  <string name="morphe_export_download_notification_channel">የወረዱ ፋይሎች ላክ</string>
+  <string name="morphe_export_download_saved">የወረደው ፋይል ወደ %s ተላከ</string>
+  <string name="morphe_export_download_failed">የወረደውን ፋይል ላክ ማድረግ አልተቻለም</string>
+  <string name="morphe_export_video_download_load_failed">የማውረጃ ቅርጸቶቹን መጫን አልተቻለም</string>
+  <string name="morphe_export_video_download_in_progress">ቀድሞውኑ በማውረድ ላይ ነው</string>
+  <string name="morphe_export_video_download_started">በማውረድ ላይ ነው</string>
+  <string name="morphe_export_video_download_progress">በማውረድ ላይ፦ %s%%</string>
+  <string name="morphe_export_video_download_canceled">ማውረድ ተቋርጧል</string>
+  <string name="morphe_export_video_download_failed">ማውረድ አልተቻለም</string>
+  <string name="morphe_export_video_download_playlist_unsupported">አልበሞች እና የዘፈን ዝርዝሮች ወደ ሰነዶች ሊላኩ አይችሉም። በምትኩ እያንዳንዱን ዘፈን ያውርዱ</string>
+  <string name="morphe_export_download_all_flyout_title">ሁሉንም ወደ መሣሪያው ላክ</string>
+  <string name="morphe_export_download_all_started">ሁሉንም የወረዱ ፋይሎች እየተላኩ ነው</string>
+  <string name="morphe_export_download_all_title">ሁሉም ውርዶች</string>
+  <string name="morphe_export_download_playlist_started">የተጫኑ ፋይሎችን ወደ ውጭ እየላከ ነው</string>
+  <string name="morphe_export_download_all_running">የተጫኑ ፋይሎች እየተላኩ ነው</string>
+  <string name="morphe_export_download_all_saved">ከ%2$s የተጫኑ ፋይሎች መካከል %1$s ወደ %3$s ተልከዋል</string>
+  <!-- misc.medianotification.mediaNotificationControlsPatchMusic -->
+  <string name="morphe_music_replace_shuffle_with_loop_button_title">የመቀያየር ቁልፍን በድግግሞሽ ቁልፍ ይተኩ</string>
+  <string name="morphe_music_replace_shuffle_with_loop_button_summary">በሚዲያ ማሳወቂያ እና በቁልፍ ስክሪን ላይ ከመቀያየር ቁልፍ ይልቅ የድግግሞሽ ቁልፍን ያሳያል</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_music_screen_04_lyrics_title">ግጥሞች</string>
+  <string name="morphe_advanced_screen_title">የላቁ</string>
+  <string name="morphe_music_app_language_title">የYouTube Music ቋንቋ</string>
+  <string name="morphe_music_app_language_summary_default">የስርዓት ቋንቋ</string>
+  <string name="morphe_music_app_language_summary_unsupported">Android 13 ወይም ከዚያ በላይ ያስፈልጋል</string>
+  <!-- ad.hideAdsPatch -->
+  <string name="morphe_music_hide_get_premium_label_title">\'Music Premium ያግኙ\' የሚለውን ስም ደብቅ</string>
+  <string name="morphe_music_hide_music_premium_promotions_title">የMusic Premium ማስታወቂያዎችን ደብቅ</string>
+  <!-- layout.hide.general.hideLayoutComponentsPatch -->
+  <string name="morphe_music_hide_ask_for_music_shelf_title">\'ሙዚቃ ጠይቅ\' የሚለውን መደርደሪያ ደብቅ</string>
+  <string name="morphe_music_hide_podcast_episode_download_button_summary">በፖድካስት ዝግጅት ውስጥ የማውረድ ቁልፍን ይደብቃል</string>
+  <string name="morphe_music_hide_explore_shelf_title">የፍለጋ መደርደሪያውን ደብቅ</string>
+  <string name="morphe_music_hide_filter_bar_title">የማጣሪያ አሞሌውን ደብቅ</string>
+  <string name="morphe_music_hide_filter_bar_ai_hint">በቤት ፊድ አናት ላይ የሚገኘውን የስሜት እና የእንቅስቃሴ ምርጫዎች ረድፍ ያስወግዳል</string>
+  <string name="morphe_music_hide_grid_shelves_title">የግሪድ መደርደሪያዎችን ደብቅ</string>
+  <string name="morphe_music_hide_grid_shelves_ai_hint">ብዙ አምድ ያላቸውን የካርድ ክፍሎች ከቤት እና ከፍለጋ ፊዶች ያስወግዳል</string>
+  <string name="morphe_music_hide_new_button_title">የአዲስ ቁልፍን ደብቅ</string>
+  <string name="morphe_music_hide_new_button_summary">በላይብረሪው ታብ ውስጥ ያለውን አዲስ ቁልፍ ይደብቃል</string>
+  <string name="morphe_music_hide_list_shelves_title">የዝርዝር መደርደሪያዎችን ደብቅ</string>
+  <string name="morphe_music_hide_list_shelves_ai_hint">ቁመታዊ የዘፈን እና የፕሌይሊስት ረድፎችን ከቤት እና ከሰርች ፊዶች ላይ ያስወግዳል</string>
+  <string name="morphe_music_hide_lyrics_panel_category_title">የግጥሞች ፓነል</string>
+  <string name="morphe_music_hide_new_from_shelf_title">\"አዲስ ከ\" መደርደሪያውን ደብቅ</string>
+  <string name="morphe_music_hide_playlist_shelves_title">የዘፈን ዝርዝር መደርደሪያዎችን ደብቅ</string>
+  <string name="morphe_music_hide_speed_dial_shelf_title">የ\'ፈጣን ጥሪ\' መደርደሪያን ደብቅ</string>
+  <string name="morphe_music_hide_speed_dial_shelf_ai_hint">የሚመረጡ ተወዳጅ ዘፈኖችን እና አርቲስቶችን ዝርዝር ከቤት ገጽ አናት ላይ ያስወግዳል</string>
+  <string name="morphe_music_hide_you_may_also_like_section_title">\'ሊወዱ ይችላሉ\' የሚለውን ክፍል ደብቅ</string>
+  <string name="morphe_music_hide_your_downloads_shelf_title">\'የእርስዎ አወርደቶች\' የመደርደሪያውን ክፍል ደብቅ</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">የድምጽ / ቪዲዮ መቀያየሪያውን ደብቅ</string>
+  <string name="morphe_music_hide_repeat_button_title">የድጋሚ ማጫወቻ ቁልፍን ደብቅ</string>
+  <string name="morphe_music_hide_shuffle_button_title">የመቀላቀያ ቁልፍን ደብቅ</string>
+  <string name="morphe_music_hide_comments_context_title">የዐውዳዊ መልእክቱን ደብቅ</string>
+  <!-- interaction.crossfade.crossfadePatch -->
+  <string name="morphe_music_crossfade_screen_title">ክሮስፌድ</string>
+  <string name="morphe_music_crossfade_screen_summary">ትራኮችን እርስ በርስ በተቃና ሁኔታ ያቀላቅሉ</string>
+  <string name="morphe_music_crossfade_enabled_title">ክሮስፌድን አግብር</string>
+  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
+  <string name="morphe_music_crossfade_enabled_summary_unavailable">Crossfadeን ለመጠቀም፣ \'Spoof video streams\' \'Default client\'ን ወደ \'TV Simply\' ወይም \'visionOS\' ይቀይሩ</string>
+  <string name="morphe_music_crossfade_curve_title">የመጥፋት ቅስት</string>
+  <string name="morphe_music_crossfade_curve_entry_equal_power">እኩል ኃይል</string>
+  <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">ቀጭን አያያዝ</string>
+  <string name="morphe_music_crossfade_curve_entry_ease_out_quad">ቀስ ያለ ሽግግር</string>
+  <string name="morphe_music_crossfade_curve_entry_smoothstep">ለስላሳ S-curve</string>
+  <!-- Empty string because custom preference handles the title itself -->
+  <string name="morphe_music_crossfade_curve_preview_outgoing">ወጪ</string>
+  <string name="morphe_music_crossfade_curve_preview_incoming">መግቢያ</string>
+  <string name="morphe_music_crossfade_duration_title">የክሮስፌድ ቆይታ</string>
+  <string name="morphe_crossfade_duration_250ms">250 ሚሊሰከንድ</string>
+  <string name="morphe_crossfade_duration_500ms">500 ሚሊሰከንድ</string>
+  <string name="morphe_crossfade_duration_750ms">750 ሚሊሰከንድ</string>
+  <string name="morphe_crossfade_duration_11000ms">11 ሰከንዶች</string>
+  <string name="morphe_crossfade_duration_12000ms">12 ሰከንዶች</string>
+  <string name="morphe_music_crossfade_on_skip_title">በእጅ በሚደረግ ዝላይ ላይ ክሮስፌድ አድርግ</string>
+  <string name="morphe_music_crossfade_on_skip_summary">በእጅዎ ወደ ቀጣዩ ትራክ በሚዘልቁበት ጊዜ የክሮስፌድ ተፅእኖን ይተገብራል</string>
+  <string name="morphe_music_crossfade_on_auto_advance_title">በራስ-ሰር እድገት ላይ ክሮስፌድ አድርግ</string>
+  <string name="morphe_music_crossfade_on_auto_advance_summary">አንድ ትራክ በተፈጥሮ ሲያበቃ የክሮስፌድ ተፅእኖን ይተገብራል</string>
+  <string name="morphe_music_crossfade_session_control_title">የሴሽን ቁጥጥር</string>
+  <string name="morphe_music_crossfade_session_control_summary">ክሮስፌድን ለማቆም ወይም ለመቀጠል የሻፍል ቁልፉን ለረጅም ጊዜ ተጭነው ይያዙ</string>
+  <string name="morphe_music_crossfade_paused_toast">ለዚህ ስብስብ ክሮስፌድ ተቋርጧል</string>
+  <string name="morphe_music_crossfade_resumed_toast">ክሮስፌድ ቀጥሏል</string>
+  <string name="morphe_music_crossfade_video_mode_disabled_toast">ክሮስፌድ በሚበራበት ጊዜ የቪዲዮ ሁነታ አይገኝም</string>
+  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
+  <string name="morphe_music_crossfade_visionos_toast">Crossfade ከ \'visionOS\' ጋር አይሰራም። \'Spoof video streams\' \'Default client\' ወደ \'TV Simply\' ይቀይሩ</string>
+  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade ከዚህ spoof ስትሪም ክላየንት ጋር አይሰራም</string>
+  <string name="morphe_music_crossfade_cast_unstable_toast">በካስቲንግ ወቅት Crossfade ጠፍቷል</string>
+  <string name="morphe_music_crossfade_about_how_title">እንዴት እንደሚሰራ</string>
+  <string name="morphe_music_crossfade_about_how_summary">"ክሮስፌድ የእርስዎን የቆይታ ጊዜ እና ኩርባ በመጠቀም የአንዱን ዘፈን መጨረሻ ከሚቀጥለው ዘፈን መጀመሪያ ጋር ያደባብሳል
+
+በራስ-ሰር እድገት እና በእጅ ማለፊያ ላይ ይሰራል፣ እያንዳንዳቸው የራሳቸው ማብሪያ/ማጥፊያ አላቸው። በራስ-ሰር እድገት ላይ ውህዱ ዘፈኑ ከመጠናቀቁ ጥቂት ሰከንዶች በፊት ይጀምራል"</string>
+  <string name="morphe_music_crossfade_about_quirks_title">ውስንነቶች</string>
+  <string name="morphe_music_crossfade_about_quirks_summary">"Crossfade በርቶ ባለበት ወቅት የሙዚቃ ቪዲዮዎች እንደ ኦዲዮ ብቻ ይጫወታሉ። Crossfade-ን ለማቆም እና ቪዲዮውን ለማየት shuffle-ን ተጭነው ይያዙ
+
+መልሶ ማጫወት የጀመረ የሙዚቃ ቪዲዮ እስከ ቀጣዩ ዘፈን ድረስ በቪዲዮ ሁኔታ ይቆያል
+
+ከfade ቆይታ ያነሱ ዘፈኖች በcrossfade አይጫወቱም
+
+የመቆለፊያ ስክሪኑ ወይም ማሳወቂያው በሽግግር ወቅት ለአጭር ጊዜ የቀድሞ ሁኔታን ሊያሳይ ይችላል
+
+የሙዚቃ ቪዲዮ ለማየት Crossfade-ን ማቆም አንዳንድ ቪዲዮዎች ጥቁር እንዲሆኑ ሊያደርግ ይችላል። ዘፈኑን ከመምረጥዎ በፊት Crossfade-ን ማቆም ይህንን ያስቀረዋል"</string>
+  <string name="morphe_music_crossfade_about_unsupported_title">የማይደገፍ</string>
+  <string name="morphe_music_crossfade_about_unsupported_summary">ድምጽን ማስተላለፍ ወይም ማንጸባረቅ (Chromecast፣ ስክሪን ወይም የድምጽ ማንጸባረቅ)</string>
+  <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
+  <string name="morphe_music_remember_repeat_state_title">የድጋሚ ማጫወቻ ሁኔታን አስታውስ</string>
+  <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
+  <string name="morphe_music_remember_shuffle_state_title">የመቀላቀል ሁኔታን አስታውስ</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">ያልተጫወቱ የአልበም ትራኮችን ብቻ አቀላቅል</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">አንድ አልበም በሚጫወትበት ጊዜ ማቀላቀልን ማብራት ከአሁኑ ትራክ በፊት የተጫወቱትን ትራኮች እንደነበሩ ትተህ ቀሪዎቹን ብቻ ያቀላቅላል</string>
+  <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
+  <string name="morphe_music_pause_when_muted_title">ሲጠፋ ያቁም</string>
+  <string name="morphe_music_pause_when_muted_summary">የስርዓቱ ድምጽ ሲጠፋ ተጫውቶ የነበረውን ያቆማል፣ ድምጹ ሲጨምር ደግሞ ይቀጥላል</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">ካስቲንግ</string>
+  <string name="morphe_music_casting_summary">የCast ቁልፉ ያለ ማስታወቂያ ወደ Cast መሳሪያዎች ማስተላለፍ ይችላል፣ እንዲሁም በWi-Fi ኔትወርክዎ ላይ ወደ Sonos እና ሌሎች UPnP ስፒከሮች ስትሪም ማድረግ ይችላል</string>
+  <string name="morphe_music_casting_sheet_title">ከመሳሪያ ጋር ያገናኙ</string>
+  <string name="morphe_music_casting_searching">በWi-Fi ኔትወርክዎ ላይ ስፒከሮች በመፈለግ ላይ…</string>
+  <string name="morphe_music_casting_choose_speaker">በWi-Fi ኔትወርክዎ ላይ ስፒከር ይምረጡ</string>
+  <string name="morphe_music_casting_to">ወደ %s በማስተላለፍ ላይ</string>
+  <string name="morphe_music_casting_connected">ተገናኝቷል</string>
+  <string name="morphe_music_casting_disconnect">ያቋርጡ</string>
+  <string name="morphe_music_casting_speakers_header">በWi-Fi ላይ ያሉ ስፒከሮች</string>
+  <string name="morphe_music_casting_active">ንቁ</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">የChromecast፣ Nest እና Google TV መሳሪያዎች</string>
+  <string name="morphe_music_casting_cast_device">የካስት መሳሪያ፣ ማስታወቂያዎች የሉትም</string>
+  <string name="morphe_music_casting_connection_failed">ከ%s ጋር መገናኘት አልተቻለም</string>
+  <!-- video.speed.playbackSpeedPatch -->
+  <string name="morphe_music_playback_speed_title">የማጫወት ፍጥነት</string>
+  <string name="morphe_music_playback_speed_summary">ለሁሉም ትራኮች የሚያገለግል ፍጥነት። በ100% ላይ የመተግበሪያው ፍጥነት ጥቅም ላይ ይውላል፣ ለምሳሌ የፖድካስት ማጫወቻ ፍጥነት</string>
+  <string name="morphe_music_playback_speed_change_pitch_title">ፒችን በፍጥነት ይቀይሩ</string>
+  <!-- video.effects.videoEffectsPatch -->
+  <string name="morphe_music_video_effect_menu_summary">ቪዲዮ በሚጫወትበት ጊዜ በተጫዋቹ ሜኑ ላይ የቪዲዮ ውጤትን ይጨምራል</string>
+  <string name="morphe_music_video_effect_next_video">ውጤቱ ከሚቀጥለው ቪዲዮ ጀምሮ ይታያል</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">ዘመናዊ የጥራት ዝርዝር</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">የቪዲዮ ጥራቶችን ከተጫዋች ዝርዝር ጋር ተመሳሳይ በሆነ ስታይል በዝርዝር ያሳያል</string>
+  <!-- layout.captions.disableAutoCaptionsPatch -->
+  <string name="morphe_music_disable_auto_captions_title">ራስ-ሰር የግርጌ ማስታወሻዎችን አጥፋ</string>
+  <string name="morphe_music_disable_auto_captions_summary">ቪዲዮ ሲጀምር የግርጌ ማስታወሻዎች በራስ-ሰር አይነቁም፣ ይህም ቪዲዮው በነባሪ የሚያነቃቸውን የግርጌ ማስታወሻዎችን ይጨምራል</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">የግራዲየን ተፅእኖዎች</string>
+  <string name="morphe_music_gradient_effects_screen_summary">የተጫዋቹን፣ የቤት ጽህፈት የትዊባን እና የራስጌዎቹን የግራዲየን ዳራዎች ያጥፋ</string>
+  <string name="morphe_music_disable_player_background_gradient_title">የተጫዋቹን የዳራ ግራዲየን ያጥፋ</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">የተጫዋቹ ዳራ ከአልበም ምስል ቀለሞች ግራዲየን ይልቅ የ probabilities መተግበሪያ የዳራ ቀለም ይሆናል</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">የቤት ጽህፈት የትዊባን ግራዲየን ያጥፋ</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">በቤት ጽህፈት የትዊባ አናት ላይ ያለው ባለቀለም ግራዲየን ይደበቃል</string>
+  <string name="morphe_music_disable_header_gradient_title">የብሮይስት እና የአልበም ራስጌ ግራዲየን ያጥፋ</string>
+  <string name="morphe_music_disable_header_gradient_summary">ከየዘፈን ዝርዝር እና ከአልበም ርዕሶች በስተጀርባ የሚታዩት የደበዘዙ የጥበብ ስራዎች እና የግራዲየን ቀለሞች ተደብቀዋል</string>
+  <!-- interaction.audioducking.disableAudioDuckingPatch -->
+  <string name="morphe_music_disable_audio_ducking_title">የድምፅ ዳኪንግን አጥፋ</string>
+  <string name="morphe_music_disable_audio_ducking_summary">ሌላ መተግበሪያ እንደ ማሳወቂያ ያለ አጭር ድምፅ ሲያጫውት የድምፅ መጠን አይቀንስም</string>
+  <!-- interaction.likefilter.queueLikeFilterPatch -->
+  <string name="morphe_music_queue_like_filter_title">የተረኛ ላይኮች ማጣሪያ</string>
+  <string name="morphe_music_queue_like_filter_summary">ጥቂት ላይኮች ያላቸውን ዘፈኖች ከድብልቆች እና ከራዲዮ ያስወግዳል፤ ወደ ተረኛው የሚጨምሯቸው የዘፈን ዝርዝሮች፣ አልበሞች እና ዘፈኖች አይቀየሩም፤ የላይክ ብዛቶች ከ Return YouTube Dislike የተገኙ ናቸው</string>
+  <string name="morphe_music_queue_like_filter_minimum_likes_title">ዝቅተኛው ላይክ ብዛት</string>
+  <string name="morphe_music_queue_like_filter_minimum_likes_summary">ጥቂት ላይኮች ያላቸው ዘፈኖች ከተረኛው ይወገዳሉ</string>
+  <!-- interaction.dislikeredirection.disableDislikeRedirectionPatch -->
+  <string name="morphe_music_disable_dislike_redirection_title">የአለመውደድ ዝላይን አጥፋ</string>
+  <string name="morphe_music_disable_dislike_redirection_summary">የማይወዱ ቁልፍ ሲጫን ወደ ቀጣዩ ሙዚቃ እንዳይዘለል ይከላከላል</string>
+  <!-- interaction.trackswipe.disableSwipeToChangeTrackPatch -->
+  <string name="morphe_music_disable_player_swipe_to_change_track_title">ትራክን ለመቀየር ስዋይፕ ማድረግን አግድ</string>
+  <string name="morphe_music_disable_player_swipe_to_change_track_summary">በተጫዋቹ ላይ ወደ ግራ ወይም ወደ ቀኝ ስዋይፕ በማድረግ ወደ ቀጣዩ ወይም የቀድሞው ትራክ እንዳይዘለል ይከላከላል</string>
+  <string name="morphe_music_disable_miniplayer_swipe_to_change_track_summary">በትንሹ ተጫዋች ላይ ወደ ግራ ወይም ወደ ቀኝ ስዋይፕ በማድረግ ወደ ቀጣዩ ወይም የቀድሞው ትራክ እንዳይዘለል ይከላከላል</string>
+  <!-- interaction.loop.loopVideoPatch -->
+  <string name="morphe_music_ab_loop_title">A-B ሉፕ</string>
+  <string name="morphe_music_ab_loop_summary">የሉፑን መጀመሪያ ለመወሰን የፍለጋ ባሩን ተጭነው ይያዙ፣ መጨረሻውን ለመወሰን በድጋሚ ይጫኑ፣ እና ሉፑን ለማጥፋት በድጋሚ ይጫኑ</string>
+  <string name="morphe_music_ab_loop_toast_start">የሉፑ መጀመሪያ ወደ %s ተቆርጧል</string>
+  <string name="morphe_music_ab_loop_toast_end">የሉፑ መጨረሻ ወደ %s ተቆርጧል</string>
+  <string name="morphe_music_ab_loop_toast_cleared">ሉፑ ተሰርዟል</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">ራስ-ሰር ቅልቅል የለም</string>
+  <string name="morphe_music_no_automatic_mix_summary">ቅልቅል ከመጀመር ይልቅ አንድን ዘፈን ብቻ ያጫውታል። አውቶፕሌይ በርቶ ከሆነ ብቻ ቅልቅሉ ከእሱ በኋላ ይጫወታል</string>
+  <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
+  <string name="morphe_music_playlist_track_tap_action_title">የዘፈን ዝርዝር ትራክ የመንካት ተግባር</string>
+  <string name="morphe_music_playlist_track_tap_action_entry_default">የዘፈን ዝርዝሩን አጫውት</string>
+  <string name="morphe_music_playlist_track_tap_action_entry_play_single_track">የተመረጠውን ትራክ ብቻ አጫውት</string>
+  <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">የተመረጠውን ትራክ ወደ ተረኛ ዝርዝር አክል</string>
+  <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
+  <string name="morphe_music_playlist_track_tap_added_to_queue">ወደ ተራው ተጨምሯል</string>
+  <!-- layout.playlisttags.playlistTagsPatch -->
+  <string name="morphe_music_playlist_tags_screen_title">የሙዚቃ ዝርዝር ታጎች</string>
+  <string name="morphe_music_playlist_tags_screen_summary">የሙዚቃ ዝርዝሮችን ታግ ያድርጉ እና ላይብረሪውን በታግ ይለዩ</string>
+  <string name="morphe_music_playlist_tags_title">የሙዚቃ ዝርዝር ታጎችን ያብሩ</string>
+  <string name="morphe_music_playlist_tags_summary">በሙዚቃ ዝርዝሮች ሜኑ ውስጥ የታጎች ንጥል እና በላይብረሪ የቅደም ተከተል ቁልፍ አጠገብ የታጎች ማጣሪያ ቁልፍ ይጨምራል</string>
+  <string name="morphe_music_playlist_tags_manage_title">የሙዚቃ ዝርዝር ታጎችን ያስተዳድሩ</string>
+  <string name="morphe_music_playlist_tags_manage_summary">ታጎችን ይፍጠሩ፣ ስማቸውን ይቀይሩ እና ያጥፉ፣ እንዲሁም በላይብረሪዎ ውስጥ የሚታዩ የሙዚቃ ዝርዝሮችን ታግ ያድርጉ</string>
+  <string name="morphe_music_playlist_tags_menu_item_none">ምንም ታጎች የሉም</string>
+  <!-- %s is the name of the tag. -->
+  <string name="morphe_music_playlist_tags_filter_button_only">ታግ: %s</string>
+  <!-- %s is the number of hidden tags. -->
+  <string name="morphe_music_playlist_tags_filter_button_hidden">ታጎች (%s ተደብቀዋል)</string>
+  <!-- %s is the name of the playlist. -->
+  <string name="morphe_music_playlist_tags_assign_title">ለ %s ታጎች</string>
+  <string name="morphe_music_playlist_tags_playlist_count_one">1 የሙዚቃ ዝርዝር</string>
+  <!-- %s is the number of playlists that have the tag. -->
+  <string name="morphe_music_playlist_tags_playlist_count">%s የሙዚቃ ዝርዝሮች</string>
+  <!-- %s is the name of the tag. -->
+  <string name="morphe_music_playlist_tags_tag_exists">%s የሚል ታግ ቀድሞውኑ አለ</string>
+  <string name="morphe_music_playlist_tags_filter_title">በታግ ያጣሩ</string>
+  <string name="morphe_music_playlist_tags_filter_show_only">ብቻ አሳዩ</string>
+  <string name="morphe_music_playlist_tags_filter_all">ሁሉንም የሙዚቃ ዝርዝሮች</string>
+  <string name="morphe_music_playlist_tags_filter_visible">የሚታዩ ታጎች</string>
+  <string name="morphe_music_playlist_tags_none">እስካሁን ምንም ታጎች የሉም። አንዱን የሙዚቃ ዝርዝር ተጭነው በመያዝ ታጎችን በመምረጥ ይፍጠሩ</string>
+  <string name="morphe_music_playlist_tags_section_playlists">የሙዚቃ ዝርዝሮች</string>
+  <string name="morphe_music_playlist_tags_no_playlists">የሙዚቃ ዝርዝሮችዎ እዚህ እንዲታዩ ላይብረሪውን አንድ ጊዜ ይክፈቱ</string>
+  <string name="morphe_music_playlist_tags_new_tag">አዲስ ታግ</string>
+  <string name="morphe_music_playlist_tags_edit_tag_title">ታግ አርም</string>
+  <string name="morphe_music_playlist_tags_hidden">ተደብቋል</string>
+  <!-- layout.hide.actionbuttons.hideActionButtonsPatch -->
+  <string name="morphe_music_action_buttons_screen_summary">ከተጫዋቹ በታች የትኞቹ የድርጊት ቁልፎች እንደሚታዩ ይምረጡ</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube Music displays for the button. -->
+  <string name="morphe_music_hide_live_chat_replay_button_title">\'የቀጥታ የውይይት መልሶ ማጫወቻ\' ቁልፍን ደብቅ</string>
+  <!-- 'Lyrics' should be translated using the same localized wording YouTube Music displays for the button. -->
+  <string name="morphe_music_hide_lyrics_button_title">የግጥሞች ቁልፉን ደብቅ</string>
+  <!-- 'Share' should be translated using the same localized wording YouTube Music displays for the button. -->
+  <string name="morphe_music_hide_share_button_title">የአጋራ ቁልፉን ደብቅ</string>
+  <!-- 'Save' should be translated using the same localized wording YouTube Music displays for the button. -->
+  <string name="morphe_music_hide_save_button_title">የሴቭ ቁልፉን ደብቅ</string>
+  <!-- 'Download' should be translated using the same localized wording YouTube Music displays for the button. -->
+  <string name="morphe_music_hide_download_button_title">የአውርድ ቁልፍን ደብቅ</string>
+  <!-- 'Start radio' should be translated using the same localized wording YouTube Music displays for the button. -->
+  <string name="morphe_music_hide_radio_button_title">\'ራዲዮ ጀምር\' ቁልፍን ደብቅ</string>
+  <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
+  <string name="morphe_music_hide_flyout_menu_components_screen_summary">በተጫዋቹ እና በሰልፉ ፍላይአውት ሜኑዎች ውስጥ የትኞቹ ክፍሎች እንደሚታዩ ይምረጡ</string>
+  <string name="morphe_music_hide_flyout_menu_3_column_component_title">የ3-አምድ ክፍለ አካልን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_3_column_component_ai_hint">በሶስት ነጥብ የዘፈን አማራጮች ዝርዝር ውስጥ ያለውን የሶስት ቁልፎች የላይኛው ረድፍ ያስወግዳል</string>
+  <string name="morphe_music_hide_flyout_menu_taste_match_title">የ\'የጣዕም ተዛማጅነት\' ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">\'በኋላ አዳምጥ\' ዝርዝር ውስጥ አክል ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_add_to_queue_title">\'ወደ ተራው አክል\' ዝርዝርን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_captions_title">የርዕስ ገለጻ ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_delete_playlist_title">\'የመጫወቻ ዝርዝርን አጥፋ\' ዝርዝርን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_dismiss_queue_title">\'ሰልፉን አጥፋ\' ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_dont_recommend_artist_title">\'ይህን አርቲስት አትጠቁመኝ\' ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_download_title">የማውረጃ ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_edit_playlist_title">\'የመጫወቻ ዝርዝር አርም\' ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_album_title">\'ወደ አልበሙ ሂድ\' ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_artist_title">\'ወደ አርቲስቱ ሂድ\' ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_episode_title">\'ወደ ክፍል ሂድ\' የሚለውን ሜኑ ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_podcast_title">\'ወደ ፖድካስት ሂድ\' የሚለውን ሜኑ ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_help_title">የእርዳታ ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_mark_episode_as_played_title">\'ክፍሉን እንደተጫወተ ምልክት አድርግ\' የሚለውን ሜኑ ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_not_interested_title">\'ፍላጎት የለኝም\' የሚለውን ሜኑ ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_pin_to_speed_dial_title">\'በፈጣን ጥሪ ላይ ፒን አድርግ\' የሚለውን ሜኑ ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_play_next_title">\'ቀጥሎ አጫወት\' የሚለውን ሜኑ ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_quality_title">የጥራት ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_remove_from_library_title">\'ከላይብረሪ አስወግድ\' የሚለውን ሜኑ ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_remove_from_playlist_title">\'ከዘፈን ዝርዝር አስወግድ\' የሚለውን ሜኑ ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_report_title">የሪፖርት ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_save_episode_for_later_save_to_library_title">\'ክፍሉን ለበኋላ ያስቀምጡ\' / \'በላይብረሪ ውስጥ ያስቀምጡ\' የሚለውን ሜኑ ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_save_to_playlist_title">\'በመጫወቻ ዝርዝር ውስጥ አስቀምጥ\' ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_share_title">የማጋራት ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_shuffle_play_title">\'በዘፈቀደ አጫውት\' ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_sleep_timer_title">\'የእንቅልፍ ሰዓት\' ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_start_radio_title">\'ሬዲዮ ጀምር\' የሚለውን ሜኑ ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_stats_for_nerds_title">\'ለባለሙያዎች የሚሆን ስታትስቲክስ\' የሚለውን ሜኑ ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_subscribe_title">የደንበኝነት ምዝገባ ሜኑን ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_unpin_from_speed_dial_title">\'ከፈጣን ጥሪ ዝርዝር አውጣ\' የሚለውን ሜኑ ደብቅ</string>
+  <string name="morphe_music_hide_flyout_menu_view_song_credit_title">\'የዘፈኑን ዝርዝር እወቅ\' የሚለውን ሜኑ ደብቅ</string>
+  <!-- layout.startpage.changeStartPagePatch -->
+  <string name="morphe_change_start_page_entry_charts">ቻርቶች</string>
+  <string name="morphe_change_start_page_entry_device_files">የመሣሪያ ፋይሎች</string>
+  <string name="morphe_change_start_page_entry_downloads">ውርዶች</string>
+  <string name="morphe_change_start_page_entry_episodes_for_later">ለበኋላ የተቀመጡ ክፍሎች</string>
+  <string name="morphe_change_start_page_entry_liked_music">የተወደዱ ሙዚቃዎች</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">ስሜቶች እና ዘውጎች</string>
+  <string name="morphe_change_start_page_entry_new_releases">አዳዲስ ስሪቶች</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">አዳዲስ ስሪቶች (አልበሞች)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">አዳዲስ ስሪቶች (ቪዲዮዎች)</string>
+  <string name="morphe_change_start_page_entry_uploads">የተጫኑ ፋይሎች</string>
+  <!-- layout.orientation.forcePortraitOrientationPatch -->
+  <string name="morphe_music_force_portrait_orientation_title">የቁም አቀማመጥን ያስገድድ</string>
+  <string name="morphe_music_force_portrait_orientation_summary">መሣሪያው ሲሽከረከር መተግበሪያው በቁም አቀማመጥ እንዲቆይ ያደርጋል</string>
+  <!-- layout.miniplayer.changeMiniplayerColorPatch -->
+  <string name="morphe_music_change_miniplayer_color_title">ቀለሙን ቀይር</string>
+  <string name="morphe_music_change_miniplayer_color_summary">የትንሹን ማጫወቻ ቀለም ከሙሉ ስክሪን ማጫወቻው ጋር ያስማማል</string>
+  <string name="morphe_music_change_navigation_bar_color_title">የናቪጌሽን ባር ቀለም ቀይር</string>
+  <string name="morphe_music_change_navigation_bar_color_summary">የናቪጌሽን ባር ቀለምን ከሙሉ ስክሪን ማጫወቻው ጋር ያስማማል</string>
+  <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
+  <string name="morphe_music_miniplayer_next_button_title">የቀጣይ ቁልፍን አሳይ</string>
+  <string name="morphe_music_miniplayer_previous_button_title">የቀድሞ ቁልፍን አሳይ</string>
+  <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
+  <string name="morphe_music_enable_forced_miniplayer_title">የተገደደ ሚኒ ፕሌየርን አግብር</string>
+  <string name="morphe_music_enable_forced_miniplayer_summary">አዲስ ትራክ ሲጀምር ማጫወቻው በራሱ ወደ ሙሉ ስክሪን እንዳይሰፋ ይከላከላል</string>
+  <!-- layout.miniplayer.enableSwipeToDismissMiniplayerPatch -->
+  <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">በማንሸራተት ለማጥፋት አግብር</string>
+  <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">በትንሹ የተደረገውን ተጫዋች ወደ ታች በመሳብ ለማስወገድ ያስችላል</string>
+  <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_hide_navigation_bar_home_button_title">የመነሻ ገጽ ቁልፍን ደብቅ</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_hide_navigation_bar_samples_button_title">የናሙናዎች ቁልፍን ደብቅ</string>
+  <string name="morphe_music_hide_navigation_bar_samples_button_ai_hint">አጫጭር የሙዚቃ ክሊፖች ታብን ከታችኛው ባር ላይ ያስወግዳል</string>
+  <!-- 'Explore' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_hide_navigation_bar_explore_button_title">\'ያስሱ\' ቁልፍን ደብቅ</string>
+  <!-- 'Library' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_hide_navigation_bar_library_button_title">የላይብረሪ ቁልፍን ደብቅ</string>
+  <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_hide_navigation_bar_upgrade_button_title">የማሻሻያ ቁልፍን ደብቅ</string>
+  <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_downloads_button_title">የየመውረጃዎች ቁልፍን አሳይ</string>
+  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">ሲበራ፣ አንዴ በመንካት የMorphe ቅንብሮችን ይከፍታል እና ረጅም ተጭኖ በመያዝ የYouTube Music ቅንብሮችን ይከፍታል፤ ለመቀያየር ያጥፉት</string>
+  <string name="morphe_music_navigation_bar_glass_summary">የአሰሳ አሞሌውን እንደ ተንሳፋሪ፣ ክብ እና ግልጽ ካፕሱል ያሳያል</string>
+  <string name="morphe_music_navigation_bar_glass_size_title">የብርጭቆ ናቪጌሽን ባር መጠን እና ስታይል</string>
+  <string name="morphe_music_navigation_bar_glass_size_summary">የብርጭቆ ናቪጌሽን ባርን ቁመት፣ ስፋት፣ የቁልፎች ክፍተት፣ ግልጽነት እና የጠርዙን ብርሃን በቅድመ እይታ ያስተካክሉ። በስክሪኑ ስፋት ውስጥ የማይገቡ ቁልፎች ይደበቃሉ</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">ሙሉ ስፋት ያለው የብርጭቆ አሰሳ አሞሌ</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">የብርጭቆ አሰሳ አሞሌውን በስፋቱ ላይ በተቀመጠው መጠን ያሰፋዋል፣ በ100% ሲሆን እንደ ሚኒ-ፕሌየር ስፋት ይኖረዋል፣ እንዲሁም ጥቂት ቁልፎችን ይይዛል</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">ክብ የብርጭቆ አሰሳ አሞሌ</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">እንደ ዝቅተኛው ተጫዋች ማዕዘኖች ፋንታ ለብርጭቆው የካርታ አሰሳ አሞሌ ክብ ጫፎችን ይሰጣል</string>
+  <string name="morphe_music_navigation_bar_glass_blur_title">የብርጭቆ ብዥታ</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">ከመስታወት የናቪጌሽን ባር በስተጀርባ ያለው ገጽ ምን ያህል እንደሚደበቅ ይወስናል (Android 12 እና ከዚያ በኋላ)። በ 0 ላይ ገጹ በግልጽ ይታያል፣ ከ Android 12 በፊት ግን ገጹ ተሸፍኖ ነው የሚታየው</string>
+  <string name="morphe_music_navigation_bar_glass_light_title">ቀለል ያለ ብርጭቆ</string>
+  <string name="morphe_music_navigation_bar_glass_light_summary">ለቀለል ያለ እና ጥራቱን የጠበቀ ብርጭቆ የብርጭቆ አሰሳ አሞሌውን ከጥቁር ይልቅ በነጭ ቀለም ይለውጣል</string>
+  <string name="morphe_music_navigation_bar_glass_album_tint_title">የአልበም ጥበብ ቀለም ቅብ</string>
+  <string name="morphe_music_navigation_bar_glass_album_tint_summary">የብርጭቆ ናቪጌሽን ባርን በሚጫወተው ዘፈን የአልበም ጥበብ ቀለም ይቀባዋል</string>
+  <string name="morphe_music_navigation_bar_glass_hide_indicator_title">የተመረጠው ቁልፍ አመላካች ደብቅ</string>
+  <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">በብርጭቆ ናቪጌሽን ባር ከተመረጠው ቁልፍ በስተጀርባ ያለውን ክብ highlighting ያጠፋል</string>
+  <string name="morphe_music_miniplayer_screen_summary">የሚኒፕሌየሩን ስታይል፣ ቁልፎች እና የምልክት ትዕዛዞችን ይቀይሩ</string>
+  <string name="morphe_music_miniplayer_glass_title">የመስተዋት ውጤትን አግብር</string>
+  <string name="morphe_music_miniplayer_glass_summary">ተንሳፋፊውን ሚኒፕሌየር እንደ ክብ፣ ግልጽ የብርጭቆ ካርድ አድርጎ ያሳየዋል</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">ከናቪጌሽን ባር ጋር አቀላቅል</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">የግላስ ሚኒፕሌየሩን እና የግላስ ናቪጌሽን ባሩን እንደ አንድ የግላስ ካርድ ያሳያል። የግላስ ናቪጌሽን ባርን ይጠይቃል</string>
+  <string name="morphe_music_miniplayer_glass_style_title">የብርጭቆ ሚኒፕሌየር ስታይል</string>
+  <string name="morphe_music_miniplayer_glass_style_summary">የብርጭቆ ሚኒፕሌየሩን የጥግ ክብነት፣ የጥበብ ስራ ክፍተት፣ የጠርዝ ብርሃን እና ግልጽነት በቅድመ እይታ ያስተካክሉ</string>
+  <string name="morphe_music_miniplayer_glass_artwork_padding_title">የጥበብ ስራ ክፍተት</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">ከመስታወት ሚኒፕሌየር በስተጀርባ ያለው ገጽ ምን ያህል እንደሚደበቅ ይወስናል (Android 12 እና ከዚያ በኋላ)። በ 0 ላይ ገጹ በግልጽ ይታያል፣ ከ Android 12 በፊት ግን ገጹ ተሸፍኖ ነው የሚታየው</string>
+  <string name="morphe_music_miniplayer_glass_light_summary">ለቀለል ያለ እና ጥርት ያለ ብርጭቆ እንዲሆን የብርጭቆ ሚኒፕሌየሩን ከጥቁር ይልቅ ነጭ ቀለም ይቀባዋል</string>
+  <string name="morphe_music_miniplayer_glass_album_tint_summary">የብርጭቆ ሚኒፕሌየሩን በሚጫወተው ዘፈን የአልበም ጥበብ ቀለም ይቀባዋል</string>
+  <string name="morphe_music_miniplayer_glass_spinning_artwork_title">ተሽከርካሪ የጥበብ ስራ</string>
+  <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">የብርጭቆ ሚኒፕሌየር የጥበብ ስራን ክብ ያደርገዋል፣ እና ዘፈን በሚጫወትበት ጊዜ እንደ ሪከርድ ያሽከረክረዋል</string>
+  <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">የሂደት አሞልል ስምበርን ደብቅ</string>
+  <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">በብርጭቆ ሚኒፕሌየር ታችኛው ክፍል ላይ ያለውን የሂደት አሞልል ስምበር ይደብቃል</string>
+  <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
+  <string name="morphe_music_navigation_bar_glass_preview_home">መነሻ</string>
+  <string name="morphe_music_navigation_bar_glass_preview_samples">ናሙናዎች</string>
+  <string name="morphe_music_navigation_bar_glass_preview_explore">ፈልግ</string>
+  <string name="morphe_music_navigation_bar_glass_preview_library">ቤተ-መጽሐፍት</string>
+  <!-- 'Activity' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_hide_activity_button_title">የእንቅስቃሴ ቁልፍን ደብቅ</string>
+  <string name="morphe_music_hide_activity_button_ai_hint">የማሳወቂያውን የደወል ምልክት ከላይኛው ባር ያስወግዳል</string>
+  <!-- 'Ask Music' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_hide_ask_music_button_title">\'ሙዚቃን ጠይቅ\' ቁልፍን ደብቅ</string>
+  <string name="morphe_music_hide_history_button_title">የHistory ቁልፍን ደብቅ</string>
+  <string name="morphe_music_hide_voice_search_button_title">\'የድምፅ ፍለጋ\' ቁልፍን ደብቅ</string>
+  <string name="morphe_music_hide_sound_search_button_title">\'የድምፅ ፍለጋ\' ቁልፍን ደብቅ</string>
+  <string name="morphe_music_hide_sound_search_button_ai_hint">የዘፈን መለያ waveform ምልክቱን ከፍለጋ ባሩ ያስወግዳል</string>
+  <!-- interaction.scrobbling.scrobblingPatch -->
+  <string name="morphe_music_scrobbling_summary_logged_out">ወደ ውስጥ አልገቡም። ለማስተካከል ይጫኑ</string>
+  <string name="morphe_music_scrobbling_log_out">ውጣ</string>
+  <string name="morphe_music_scrobbling_logged_out_toast">ወጥተዋል</string>
+  <!-- 'scrobbling' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_enabled_title">scrobbling አግብር</string>
+  <string name="morphe_music_scrobbling_enabled_ai_hint">የሚጫወቷቸውን ዘፈኖች በራስ-ሰር ወደ Last.fm ወይም ListenBrainz ይመዘግባል</string>
+  <string name="morphe_music_scrobbling_now_playing_title">\'አሁን እየተጫወተ ያለውን\' ሁኔታ ላክል</string>
+  <string name="morphe_music_scrobbling_min_song_duration_title">አነስተኛ የዘፈን ርዝመት</string>
+  <!-- 'scrobbled' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_min_song_duration_summary">ከዚህ አጭር የሆኑ ዘፈኖች scrobble አይደረጉም</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_delay_percent_title">የ scrobble መዘግየት በመቶኛ</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_delay_percent_summary">የዘፈኑን ይህንን ያህል በመቶኛ ካዳመጡ በኋላ scrobble እንዲጀምር ያድርጉ</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_delay_seconds_title">የscrobble መዘግየት ሰከንዶች</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_delay_seconds_summary">ለዚህ ያህል ሰከንዶች ካዳመጡ በኋላ scrobble ያድርጉ</string>
+  <string name="morphe_music_listenbrainz_token_title">የListenBrainz አካውንት</string>
+  <string name="morphe_music_listenbrainz_token_summary_logged_in">ገብተዋል። አካውንትን ለማስተዳደር ይጫኑ</string>
+  <!-- 'scrobbling' must be kept untranslated -->
+  <string name="morphe_music_listenbrainz_token_dialog_instruction">scrobblingን ለማንቃት የListenBrainz የተጠቃሚ ቶክን ያስገቡ</string>
+  <string name="morphe_music_listenbrainz_token_dialog_hint">ቶክን</string>
+  <string name="morphe_music_listenbrainz_token_dialog_verify">አረጋግጥ</string>
+  <string name="morphe_music_listenbrainz_token_status_empty">እባክዎን ቶክን ያስገቡ</string>
+  <string name="morphe_music_listenbrainz_token_status_validating">እያረጋገጠ ነው…</string>
+  <string name="morphe_music_listenbrainz_token_status_valid">ትክክለኛ ቶክን! ተጠቃሚ: %s</string>
+  <string name="morphe_music_listenbrainz_token_status_invalid">የተሳሳተ ቶክን: %s</string>
+  <string name="morphe_music_listenbrainz_token_status_invalid_unknown">ያልታወቀ</string>
+  <string name="morphe_music_listenbrainz_token_status_failed">ማረጋገጥ አልተሳካም: %s</string>
+  <string name="morphe_music_listenbrainz_token_toast_cleared">ቶከኑ ተሰርዟል</string>
+  <string name="morphe_music_listenbrainz_token_toast_saved">ቶከኑ ተቀምጧል</string>
+  <string name="morphe_music_listenbrainz_token_toast_invalid_warning">ማስጠንቀቂያ: የተቀመጠው ቶከን ዋጋ የለውም!</string>
+  <string name="morphe_music_listenbrainz_api_url_title">የሰርቨር URL</string>
+  <string name="morphe_music_listenbrainz_api_url_summary">የListenBrainz API አድራሻ። እንደ Maloja ወይም Koito ያሉ የራስዎ የListenBrainz-ተስማሚ ሰርቨርን ለመጠቀም ይህንን ይቀይሩ። ምሳሌ፦ https://example.com/apis/listenbrainz</string>
+  <string name="morphe_music_lastfm_love_on_like_title">የተወደዱ ትራኮችን ውደድ</string>
+  <string name="morphe_music_lastfm_love_on_like_summary">በ YouTube Music ላይ ትራኮችን ሲወዱ በLast.fm ላይ በራስ-ሰር እንዲወደዱ ያድርጉ (እና ካልወደዱ ወይም ካልተስማሙ ፍቅሩን ያስወግዱ)</string>
+  <string name="morphe_music_lastfm_token_title">የLast.fm አካውንት</string>
+  <string name="morphe_music_lastfm_token_summary_logged_in">እንደ %s ገብተዋል። አካውንቱን ለማስተዳደር ይጫኑ</string>
+  <string name="morphe_music_lastfm_token_dialog_instruction">ለመግባት የLast.fm መለያ መረጃዎን ያስገቡ</string>
+  <string name="morphe_music_lastfm_token_dialog_username_hint">የተጠቃሚ ስም</string>
+  <string name="morphe_music_lastfm_token_dialog_password_hint">የይለፍ ቃል</string>
+  <string name="morphe_music_lastfm_token_dialog_login">ግባ</string>
+  <string name="morphe_music_lastfm_token_status_empty">እባክዎ የተጠቃሚ ስም እና የይለፍ ቃል ያስገቡ</string>
+  <string name="morphe_music_lastfm_token_status_logging_in">እየገባ ነው…</string>
+  <string name="morphe_music_lastfm_token_status_success">በስኬት ገብተዋል!</string>
+  <string name="morphe_music_lastfm_token_status_no_session">ከ Last.fm ሰሽን ማግኘት አልተቻለም</string>
+  <string name="morphe_music_lastfm_token_status_failed">መግባት አልተሳካም: %s</string>
+  <string name="morphe_music_lastfm_token_toast_saved">የ Last.fm መለያ መረጃዎች ተቀምጠዋል!</string>
+  <string name="morphe_settings_music_scrobbling_metadata_title">የሜታዳታ ማጽጃ</string>
+  <string name="morphe_music_scrobbling_metadata_cleanup_title">ሜታዳታን አጽዳ</string>
+  <string name="morphe_music_scrobbling_metadata_cleanup_summary">ከ scrobbling በፊት የተለመዱ አላስፈላጊ ጽሁፎችን (እንደ \"Official Video\", \"Remaster\", \"Live\") ከርዕሶች፣ ከዘፋኞች እና ከአልበሞች በራስ-ሰር ያጽዳ</string>
+  <string name="morphe_music_scrobbling_custom_regex_title">ብጁ የ regex ማጽጃ</string>
+  <string name="morphe_music_scrobbling_custom_regex_summary">ከዘፈን ርዕሶች፣ ከዘፋኞች ወይም ከአልበሞች ተጨማሪ ጽሁፎችን ለማስወገድ ብጁ regular expression ያስገቡ። ምሳሌ፦ (?i)\\s*\\((clean|explicit)\\)</string>
+  <string name="morphe_music_scrobbling_parse_title_title">አርቲስቱን እና ትራኩን ከርዕሱ ላይ ይውሰዱ</string>
+  <string name="morphe_music_scrobbling_parse_title_summary">\" - \" የሚለውን መለያ በመጠቀም የጥበብ ባለሙያውን እና የትራኩን ስም ከቪዲዮው ርዕስ ውስጥ ያውጡ። ይህ የቻናሉ ስም እንደ ጥበብ ባለሙያ ስም ጥቅም ላይ ለሚውል መልሶ ለተጫነ ይዘት ጠቃሚ ነው</string>
+  <string name="morphe_music_scrobbling_guess_album_title">የጎደለውን አልበም ሙላ</string>
+  <string name="morphe_music_scrobbling_guess_album_summary">ሙዚቃው አልበምን የማይያካትት ከሆነ፣ scrobbleዎ ሙሉ እንዲሆን በ Last.fm ላይ ይፈልገው</string>
+  <!-- 'scrobbling' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_about_summary">"Scrobbling የ YouTube Music አጠቃቀምዎን ከ Last.fm ወይም ListenBrainz ፕሮፋይልዎ ጋር በራስ-ሰር ያመሳምራል
+
+በስተጀርባ በሚደረግ ስርጭት ወቅት scrobbling መመሳሰሉን ለማረጋገጥ፣ የ YouTube Music የባትሪ አጠቃቀም \"Unrestricted\" መሆኑን ያረጋግጡ"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">በDiscord የተጠቃሚ ፕሮፋይል ሁኔታዎ ላይ እየሰሙት ያለውን ዘፈን ያሳያል</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence በDiscord ፕሮፋይልዎ ላይ እየተጫወተ ያለውን ትራክ ያሳያል
+
+የDiscord መተግበሪያ በዚህ መሳሪያ ላይ ተጫኖ ከሆነ፣ በገባበት አካውንት ላይ ትራኩን ያሳያል። ካልሆነ ግን በDiscord አካውንትዎ ይግቡ
+
+ትራኩ ካልታየ፣ በDiscord የActivity Privacy ቅንብሮች ውስጥ \"Share your detected activities with others\" የሚለውን ያብሩ
+
+በጀርባ በሚያጫውቱበት ጊዜ እንዲሰራ፣ የYouTube Music የባትሪ አጠቃቀምን ወደ \"Unrestricted\" ይቀይሩ"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">አርቲስት</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">የዘፈኑ ርዕስ</string>
+  <string name="morphe_discord_rpc_button_label_summary">ትራኩን የሚከፍተው የቁልፉ ጽሁፍ</string>
+  <string name="morphe_discord_rpc_details_template_summary">የቦታ ማስያዣዎች፦ {song.name}፣ {artist.name}፣ {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">playback በሚቆምበት ጊዜ ትራኩን ከፕሮፋይልዎ ላይ ያስወግዱ</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">ሜታዳታን አጽዳ</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">እንደ \"Official Video\"፣ \"Remastered\" እና \"- Topic\" ያሉ የማይፈለጉ ጽሁፎችን ያስወግድ</string>
+  <string name="morphe_discord_rpc_show_album_title">የአልበሙን ስም አሳይ</string>
+  <string name="morphe_discord_rpc_show_album_summary">የአልበሙን ስም ከሥነ-ጥበቡ ጋር አሳይ</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">ትራኩን በ YouTube Music ውስጥ የሚከፍት ቁልፍ አሳይ</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">የትራኩን ያለፈውን እና የቀረውን ጊዜ አሳይ</string>
+  <string name="morphe_discord_rpc_state_template_summary">የቦታ ማስያዣዎች፦ {song.name}፣ {artist.name}፣ {album.name}</string>
+  <!-- interaction.soundproof.soundProofPatch -->
+  <!-- 'SoundProof' must be kept untranslated -->
+  <string name="morphe_music_soundproof_screen_summary">ማህበረሰቡ በAI ተሰርተዋል ብለው ሪፖርት ያደረጓቸውን የጥበብ ሰዎች ሙዚቃዎች ዝለል</string>
+  <string name="morphe_music_soundproof_show_button_title">የSoundProof ቁልፍን አሳይ</string>
+  <string name="morphe_music_soundproof_show_button_summary">ለአሁኑ የጥበብ ሰው የማህበረሰቡን ድምጾች ለማየት እና ድምጽ ለመስጠት በተጫዋቹ የላይኛው አሞሌ ላይ ቁልፍን ያሳያል</string>
+  <string name="morphe_music_soundproof_skip_ai_artists_title">የAI የጥበብ ሰዎችን ዝለል</string>
+  <string name="morphe_music_soundproof_skip_ai_artists_summary">ከታች ያለውን ገደብ የሚደርስ አርቲስት ትራኮችን በራስ-ሰር ይዘላል</string>
+  <string name="morphe_music_soundproof_toast_on_skip_summary">አንድ ትራክ በራስ-ሰር ሲዘለል ማሳወቂያ ያሳያል</string>
+  <string name="morphe_music_soundproof_artist_whitelist_title">የአርቲስቶች ነጭ ዝርዝር</string>
+  <string name="morphe_music_soundproof_artist_whitelist_summary">የእነዚህ አርቲስቶች ትራኮች ማህበረሰቡ በ AI የተሰሩ ናቸው ብሎ ቢያመለክትም እንኳ በጭራሽ አይዘለሉም። የአርቲስቶቹን ስሞች በአዲስ መስመር በመለየት ያስገቡ</string>
+  <string name="morphe_music_soundproof_threshold_title">የመለያ ገደብ</string>
+  <string name="morphe_music_soundproof_minimum_ai_percent_title">ዝቅተኛው የAI ድምጾች</string>
+  <string name="morphe_music_soundproof_minimum_ai_percent_summary">ቢያንስ ይህ የድምጾች መጠን AI ሲል አንድ አርቲስት እንደ AI ይቆጠራል</string>
+  <string name="morphe_music_soundproof_minimum_votes_title">ዝቅተኛው የድምጾች ብዛት</string>
+  <string name="morphe_music_soundproof_minimum_votes_summary">ከዚህ ያነሰ ድምጽ ያላቸው አርቲስቶች በጭራሽ አይዘለሉም</string>
+  <!-- %1$s is the artist name, %2$s the share of AI votes. Example: Skipped 10mm (AI, 100%) -->
+  <string name="morphe_music_soundproof_skipped_toast">%1$s ተዘሏል (AI, %2$s%%)</string>
+  <string name="morphe_music_soundproof_button_description">SoundProof ለዚህ አርቲስት የሚሰጣቸው ድምጾች</string>
+  <string name="morphe_music_soundproof_sheet_verified">የተረጋገጠ</string>
+  <!-- Share of the votes on the majority side. Example: 93% AI -->
+  <string name="morphe_music_soundproof_sheet_percent_ai">%s%% AI</string>
+  <!-- Share of the votes on the majority side. Example: 92% human -->
+  <string name="morphe_music_soundproof_sheet_percent_human">%s%% ሰው</string>
+  <string name="morphe_music_soundproof_sheet_one_vote">1 ድምጽ</string>
+  <!-- Total number of votes, always more than one. Example: 44 votes -->
+  <string name="morphe_music_soundproof_sheet_votes">%s ድምጾች</string>
+  <!-- Number of votes saying the artist is human. Example: 3 human -->
+  <string name="morphe_music_soundproof_sheet_human_votes">%s ሰው</string>
+  <!-- Number of votes saying the artist is AI. Example: 41 AI -->
+  <string name="morphe_music_soundproof_sheet_ai_votes">%s AI</string>
+  <string name="morphe_music_soundproof_sheet_no_votes_title">ለዚህ አርቲስት እስካሁን የተሰጠ ድምጽ የለም</string>
+  <string name="morphe_music_soundproof_sheet_unavailable_title">የSoundProof ዳታቤዝ ገና ዝግጁ አይደለም</string>
+  <string name="morphe_music_soundproof_sheet_unavailable_summary">በጀርባ በኩል እየተጫነ ነው። እስኪዘጋጅ ድረስ ምንም አይነት ትራክ አይዘለልም።</string>
+  <!-- 'SoundProof' must be kept untranslated -->
+  <string name="morphe_music_soundproof_sheet_source">ከSoundProof ዳታቤዝ የተገኙ የማህበረሰብ ድምጾች</string>
+  <string name="morphe_music_soundproof_sheet_vote_human">ሰው</string>
+  <string name="morphe_music_soundproof_sheet_vote_ai">AI</string>
+  <string name="morphe_music_soundproof_sheet_never_skip_artist">ይህንን አርቲስት በጭራሽ አትዝለል</string>
+  <string name="morphe_music_soundproof_sheet_voting_locked">ድምጽ አሰጣጥ ተዘግቷል፡ የSoundProof ሞዴሬተር ይህንን አርቲስት አረጋግጧል</string>
+  <string name="morphe_music_soundproof_sheet_live_failed">SoundProof ማግኘት አልተቻለም። ድምጾቹ ከዕለታዊው ዳታቤዝ የተገኙ ናቸው፣ እና ድምጽ መስጠት አይቻልም።</string>
+  <string name="morphe_music_soundproof_vote_failed_toast">የSoundProof ድምጽ አሰጣጥ አልተሳካም</string>
+  <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
+  <string name="morphe_music_soundproof_about_summary">"የአርቲስት መረጃዎች የሚመጡት ከ SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) ሲሆን በቀን አንድ ጊዜ ይወርዳል። ማለፍ (Skipping) የሚጫወቱትን ምንም ዓይነት መረጃ አይልክም። የ SoundProof ሰንጠረዥን መክፈት አዳዲስ ድምጾችን ለማሳየት እና ለመምረጥ አሁን ያለውን የአርቲስት ስም ወደ SoundProof ሰርቨር ይልካል። ሰርቨሩ መራጮችን የሚለየው በ IP አድራሻ ስለሆነ፣ የእርስዎ ምርጫ በሌላ ኔትወርክ ላይ የተለየ ሆኖ ሊታይ ይችላል።
+
+የመረጃ ቋቱ በ ODC Open Database License (ODbL) ፈቃድ የተሰጠው ነው። በ xoundbyte የተዘጋጁት የ Soul Over AI መግቢያዎች በ CC BY 4.0 ፈቃድ የተሰጡ ናቸው። ከ SoundProof ወይም ከ Soul Over AI ጋር ግንኙነት የሌለው ወይም በነሱ የማይደገፍ ነው።"</string>
+  <!-- layout.animatedartwork.animatedArtworkPatch -->
+  <string name="morphe_music_animated_artwork_screen_title">ተንቀሳቃሽ የጥበብ ስራዎች</string>
+  <string name="morphe_music_animated_artwork_screen_summary">የSpotify፣ የApple Music እና የYandex Music ተንቀሳቃሽ የጥበብ ስራዎችን በፕሌየሩ ላይ አሳይ</string>
+  <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
+  <string name="morphe_music_spotify_canvas_summary">ዘፈኑ ካለው የSpotify Canvasን የፕሌየሩው የጀርባ ምስል አድርጎ ያሳያል። የSpotify ቶከን ይጠይቃል</string>
+  <string name="morphe_music_animated_artwork_spotify_token_title">የSpotify ቶክን</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary">የSpotify sp_dc ኩኪ። የSpotify ግጥሞች ተመሳሳይ ቶክን ይጠቀማሉ</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify ይህን ቶክንこれ längre አይቀበለውም። አዲስ sp_dc ኩኪ ለማስገባት ይጫኑ</string>
+  <string name="morphe_music_yandex_music_video_shot_title">የYandex Music የቪዲዮ ቀረጻዎች</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">ዘፈኑ ካለው የYandex Music የቪዲዮ ቀረጻን የፕሌየሩው የጀርባ ምስል አድርጎ ያሳያል። በሁሉም አገሮች አይдоступም</string>
+  <string name="morphe_music_artwork_background_brightness_title">የጀርባ ቪዲዮ ብርሃን</string>
+  <string name="morphe_music_apple_music_artwork_title">የApple Music ተንቀሳቃሽ የጥበብ ስራ</string>
+  <string name="morphe_music_apple_music_artwork_summary">አልበሙ ካለው የApple Music ተንቀሳቃሽ የአልበም የጥበብ ስራን በፕሌየሩ ላይ ያሳያል</string>
+  <string name="morphe_music_animated_artwork_priority_title">የሚመረጥ የጥበብ ስራ</string>
+  <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
+  <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_glass_action_buttons_title">የመስታወት የድርጊት ቁልፎች</string>
+  <string name="morphe_music_glass_action_buttons_summary">የተጫዋቹን የድርጊት ቁልፎች፣ ለምሳሌ ‘ወደሚወዱት ዝርዝር ማከል’ እና ‘ማጋራት’ን በመስታወት ስታይል ያሳያል፤ በዚህም በተንቀሳቃሽ የጥበብ ስራዎች ላይ ተነብቦ እንዲቆዩ ያደርጋቸዋል</string>
+  <string name="morphe_music_fullscreen_animated_player_title">ሙሉ ስክሪን ማጫወቻ</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">ሁሉንም ተንቀሳቃሽ የሥነ-ጥበብ ስራዎች እንደ ማጫወቻው ዳራ ያሳያል፣ እና ከ5 ሰከንዶች በኋላ ወይም የሥነ-ጥበብ ስራው ሲነካ የማጫወቻውን መቆጣጠሪያዎች ይደብቃል</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">በሙሉ ስክሪን ማጫወቻ ውስጥ የሁኔታ አጥባቂውን ደብቅ</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">የማጫወቻ መቆጣጠሪያዎቹ ተደብቀው ሳሉ የሁኔታ አጥባቂውን ይደብቃል</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;ተደጋጋሚውን የCanvas ቪዲዮ እንደ ተጫዋች የጀርባ ምስል ያሳያል። እንደ Spotify ግጥሞች ሁሉ የእርስዎን የSpotify ટોከን ይጠቀማል።&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;የተንቀሳቃሽ አልበም ስዕሉን ከተጫዋቹ ስዕል በላይ ያሳያል።&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;ተደጋጋሚውን የቪዲዮ ምስል እንደ ተጫዋች የጀርባ ምስል ያሳያል። ምንም ዓይነት አካውንት አያስፈልግም፣ ነገር ግን Yandex Music በሁሉም አገሮች አይገኝም።&lt;br&gt;&lt;br&gt;&lt;b&gt;ተመራጭ ስዕል&lt;/b&gt;&lt;br&gt;ከአንድ በላይ ከተበሩ፣ ዘፈኑ ሲኖረው ተመራጩ ስዕል ጥቅም ላይ ይውላል። ተጫዋቹ ቪዲዮን በሚያሳይበት ጊዜ ተንቀሳቃሽ ስዕል አይታይም።&lt;br&gt;&lt;br&gt;&lt;b&gt;ሙሉ ስክሪን ተጫዋች&lt;/b&gt;&lt;br&gt;የሁሉንም ምንጮች ተንቀሳቃሽ ስዕል እንደ ተጫዋች የጀርባ ምስል ያሳያል። የተጫዋቹ መቆጣጠሪያዎች ከ5 ሰከንዶች በኋላ፣ ወይም ስዕሉ ሲነካ ይጠፋሉ፣ እና አንድ ባር ዘፈኑን፣ የቀጥታ ግጥሞቹን እና ሂደቱን ያሳያል። መቆጣጠሪያዎቹን እንደገና ለማሳየት ይንኩ፣ ወይም ግጥሞቹን ለመክፈት ግጥሞቹን ይንኩ።&lt;br&gt;&lt;br&gt;&lt;b&gt;የመስታወት የድርጊት ቁልፎች&lt;/b&gt;&lt;br&gt;እንደ ላክ እና አጋራ ያሉ የተጫዋቹን የድርጊት ቁልፎች እንደ መስታወት ካፕሱሎች ይስላል። ከተንቀሳቃሽ ስዕል ጋር ወይም ያለ ስዕል ይሰራል።&lt;br&gt;&lt;br&gt;&lt;b&gt;ማስጠንቀቂያ&lt;/b&gt;&lt;br&gt;Spotify Canvas ከእርስዎ የSpotify አካውንት ጋር ይፋዊ ያልሆነ የSpotify API ይጠቀማል። በጥንቃቄ ይጠቀሙት።</string>
+  <!-- layout.lyrics.lyricsPatch -->
+  <string name="morphe_music_lyrics_device_unavailable">ለዚህ የጥበብ ፋይል ግጥሞች አይገኙም።</string>
+  <string name="morphe_music_lyrics_enabled_title">የሶስተኛ ወገን ግጥሞችን ተጠቀም</string>
+  <string name="morphe_music_lyrics_enabled_summary">ከሶስተኛ ወገን አገልግሎት ግጥሞችን ያሳያል፣ ምንም ካልተገኘ ግን ወደ ተገነባው ግጥም ይመለሳል</string>
+  <string name="morphe_music_lyrics_keep_screen_on_title">ግጥሞችን በሚመለከቱበት ጊዜ ስክሪኑ ክፍት ሆኖ እንዲቆይ ያድርጉ</string>
+  <string name="morphe_music_lyrics_keep_screen_on_summary">የግጥሞች ፓነል ክፍት በሚሆንበት ጊዜ ስክሪኑ እንዳይጠፋ ያደርጋል</string>
+  <string name="morphe_music_lyrics_section_service_title">የግጥም አገልግሎት</string>
+  <string name="morphe_music_lyrics_section_font_animation_title">የፊደል ቅርጽ እና አኒሜሽን</string>
+  <string name="morphe_music_lyrics_section_text_formatting_title">የጽሑፍ ቅርጻቅርጽ</string>
+  <string name="morphe_music_lyrics_section_visibility_title">ታይነት</string>
+  <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">ካርዶች እና ሙሉ ስክሪን</string>
+  <string name="morphe_music_lyrics_section_sync_title">ቅንጅት</string>
+  <string name="morphe_music_lyrics_section_panel_title">ፓነል</string>
+  <string name="morphe_music_lyrics_source_all_disabled">ሁሉም አቅራቢዎች ተዘግተዋል - የተገነቡ ግጥሞች እና የተያያዙ ግጥሞች</string>
+  <string name="morphe_music_lyrics_source_reset_title">የአቅራቢዎችን ቅደም ተከተል እንደገና ላስተካክል?</string>
+  <string name="morphe_music_lyrics_source_reset_message">አቅራቢዎችን ወደነበሩበት መደበኛ የቅድሚያ ቅደም ተከተል መልስ</string>
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist በተጨማሪ UniDict ያስፈልገዋል፡ በOffline Dictionary አቅራቢው ውስጥ \"Chinese and Cantonese characters (UniDict)\" የሚለውን ምልክት ያድርጉ እና መጀመሪያ ማውረዱን እንዲጨርስ ይጠብቁ። ያለ እሱ፣ ቁምፊዎችን የሚያነብ ዝርዝር ምንም ንባብ አይሰጥም።
+
+Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት ያድርጉ፣ ከዚያ ለማውረድ Save የሚለውን ይጫኑ። ምልክቱን ሲያነሱ ያካተቱት ዝርዝር ይወገዳል።
+
+እያንዳንዱ ዝርዝር የእርስዎ የቃል-ወደ-ንባብ ሰንጠረዥ ነው፣ የሚከተሉት መስመሮች ያሉት .dict.yaml ነው፦
+字 ham
+典 din2
+የመጀመሪያው አምድ ቃሉ ነው፣ ሁለተኛው ደግሞ ንባቡ ነው፤ ተጨማሪ አምዶች እና ታብ የሌላቸው መስመሮች ችላ ይባላሉ።"</string>
+  <string name="morphe_music_lyrics_rime_dict_no_table">ከላይ ላለው ቋንቋ የተመረጠ የRime የቃላት ዝርዝር የለም። አንዱን ለመምረጥ ይህንን ስም ይጫኑ፣ ወይም ዝርዝር ያለው ቋንቋ ይምረጡ</string>
+  <string name="morphe_music_lyrics_rime_dict_add_title">የRime የቃላት ዝርዝር አክል</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">እንደ 字 ham እና 典 din2 ያሉ መስመሮች ያሉት የ .dict.yaml ፋይል፣ ወይም አንድ ፋይል የያዘ zip ፋይል። ዝርዝሩን የሚያገኙት ምልክት አድርገው Save የሚለውን ሲጫኑ ነው፣ ፈቃዱን ደግሞ እርስዎ ራስዎ ማረጋገጥ አለብዎት</string>
+  <string name="morphe_music_lyrics_rime_dict_field_code">የቋንቋ ኮድ</string>
+  <string name="morphe_music_lyrics_rime_dict_field_code_hint">ሁለት ወይም ሶስት ፊደላት፣ ለምሳሌ hak ወይም wuu</string>
+  <string name="morphe_music_lyrics_rime_dict_field_label_hint">በንባብ ስር ይታያል፣ ለምሳሌ Hakka (Meixian)</string>
+  <string name="morphe_music_lyrics_rime_dict_field_url">የቃላት ዝርዝር አድራሻ</string>
+  <string name="morphe_music_lyrics_rime_dict_field_url_hint">የ .dict.yaml ወይም የ zip ፋይሉ የ https:// አድራሻ</string>
+  <string name="morphe_music_lyrics_rime_dict_field_char_source">በቃል ውስጥ የሌሉ ቁምፊዎች</string>
+  <string name="morphe_music_lyrics_rime_char_source_auto">ራስ-ሰር</string>
+  <string name="morphe_music_lyrics_rime_char_source_cantonese">የካንቶኒዝ ቁምፊዎች</string>
+  <string name="morphe_music_lyrics_rime_char_source_pinyin">የማንዳሪን ቁምፊዎች</string>
+  <string name="morphe_music_lyrics_rime_char_source_none">የቁምፊ ንባብ የለም</string>
+  <string name="morphe_music_lyrics_rime_dict_incomplete">ኮዱን፣ ስሙን እና አድራሻውን ይሙሉ</string>
+  <string name="morphe_music_lyrics_rime_dict_bad_code">ኮዱ እንደ hak ሁሉ ሁለት ወይም ሶስት ፊደላት መሆን አለበት</string>
+  <string name="morphe_music_lyrics_rime_dict_bad_url">አድራሻው በ https:// መጀመር አለበት</string>
+  <string name="morphe_music_lyrics_rime_dict_bad_field">ስሙ እና አድራሻው የቨርቲካል ባር ሊያካትቱ አይችሉም</string>
+  <string name="morphe_music_lyrics_rime_dict_duplicate">%s ቀድሞውኑ የቃላት ሰንጠረዥ አለው</string>
+  <string name="morphe_music_lyrics_rime_dict_reserved">%s በውስጥ በተገነባው romanizer ስለሚነበብ የቃላት ዝርዝርን ሊቀበል አይችልም</string>
+  <string name="morphe_music_lyrics_rime_dict_reserved_row">ጥቅም ላይ የሌለ፡ ይህ ቋንቋ የራሱ የንባብ ዘዴ ስላለው፣ ለማስወገድ ምልክቱን ያጥፉት</string>
+  <string name="morphe_music_lyrics_rime_dict_added">%s ተጨምሯል - ለማውረድ ምልክት ያድርጉበት እና Save የሚለውን ይጫኑ</string>
+  <string name="morphe_music_lyrics_rime_dict_ready">የቃላት ዝርዝሮች ተዘጋጅተዋል</string>
+  <string name="morphe_music_lyrics_rime_dict_ready_toast">የቃላት ዝርዝሮች ዝግጁ ናቸው (%s መዝገቦች)</string>
+  <string name="morphe_music_lyrics_rime_dict_building">የቃላት ዝርዝርን በማንበብ ላይ: %s%%</string>
+  <string name="morphe_music_lyrics_rime_dict_failed">የቃላት ዝርዝር ማውረድ አልተሳካም - እንደገና ለመሞከር Save የሚለውን ይጫኑ</string>
+  <string name="morphe_music_lyrics_clear_cache_title">የተቀመጡ ግጥሞችን አጥፋ</string>
+  <string name="morphe_music_lyrics_clear_cache_summary">በዚህ መሳሪያ ላይ የተቀመጡትን %s MB ግጥሞች ያጥፉ</string>
+  <string name="morphe_music_lyrics_clear_cache_done">%s MB ተጠርጓል</string>
+  <string name="morphe_music_lyrics_cache_loading_summary">የካሽ መጠን እየተሰላ ነው…</string>
+  <string name="morphe_music_lyrics_cache_lyrics_category_title">የግጥሞች ካሽ</string>
+  <string name="morphe_music_lyrics_cache_clear_lyrics_title">የግጥሞችን ካሽ አጽዳ</string>
+  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s ሜጋባይት (%2$s ዘፈኖች)</string>
+  <string name="morphe_music_lyrics_cache_translation_category_title">የትርጉም ካሽ</string>
+  <string name="morphe_music_lyrics_cache_clear_translation_title">የትርጉም ካሽ አጽዳ</string>
+  <string name="morphe_music_lyrics_cache_translation_summary">%1$s ሜጋባይት (%2$s ትርጉሞች)</string>
+  <string name="morphe_music_lyrics_cache_transliteration_category_title">የትራንስሊተሬሽን ካሽ</string>
+  <string name="morphe_music_lyrics_cache_clear_transliteration_title">የትራንስሊተሬሽን ካሽ አጽዳ</string>
+  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s ሜጋባይት (%2$s ትራንስሊተሬሽኖች)</string>
+  <string name="morphe_music_lyrics_cache_ai_section_category_title">የAI ክፍል ካሽ</string>
+  <string name="morphe_music_lyrics_cache_clear_ai_section_title">የ AI ክፍል ካሽ አጽዳ</string>
+  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s ሜጋባይት (%2$s የክፍል ስብስቦች)</string>
+  <string name="morphe_music_lyrics_cache_card_ai_category_title">የካርድ AI ካሼ</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">የካርድ AI ካሼን አጽዳ</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s ሜጋባይት (%2$s እቃዎች)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">በዚህ መሳሪያ ላይ የተቀመጡ %1$s ሜጋባይት (%2$s እቃዎች) የክምችት ታሪክ እና ቁልፍ ቃላት ካርዶችን ይሰርዙ?</string>
+  <string name="morphe_music_lyrics_cache_offset_category_title">ጊዜያዊ የኦፍሴት ካሽ</string>
+  <string name="morphe_music_lyrics_cache_clear_offset_title">ጊዜያዊ የኦፍሴት ካሽ አጽዳ</string>
+  <string name="morphe_music_lyrics_cache_offset_summary">%2$s የተቀመጡ የትራክ ኦፍሴቶች</string>
+  <string name="morphe_music_lyrics_cache_total_category_title">ጠቅላላ የካሽ አጠቃቀም</string>
+  <string name="morphe_music_lyrics_cache_clear_all_title">ሁሉንም ካሽ አጽዳ</string>
+  <string name="morphe_music_lyrics_cache_total_summary">%1$s ሜጋባይት (%2$s እቃዎች)</string>
+  <string name="morphe_music_lyrics_cache_confirm_lyrics">በዚህ መሳሪያ ላይ የተቀመጡ %1$s ሜጋባይት (%2$s ዘፈኖች) የክምችት ግጥሞችን ይሰርዙ?</string>
+  <string name="morphe_music_lyrics_cache_confirm_translation">በዚህ መሳሪያ ላይ የተቀመጡ %1$s MB (%2$s ትርጉሞች) የትርጉም ካሽ ፋይሎችን ይሰርዙ?</string>
+  <string name="morphe_music_lyrics_cache_confirm_transliteration">በዚህ መሳሪያ ላይ የተቀመጡ %1$s MB (%2$s ትራንስሊትሬሽኖች) የትራንስሊትሬሽን ካሽ ፋይሎችን ይሰርዙ?</string>
+  <string name="morphe_music_lyrics_cache_confirm_ai_section">በዚህ መሳሪያ ላይ የተቀመጡ %1$s MB (%2$s የክፍል ስብስቦች) የAI የክፍል መለያ ካሽ ፋይሎችን ይሰርዙ?</string>
+  <string name="morphe_music_lyrics_cache_confirm_offset">በዚህ መሳሪያ ላይ የተቀመጡ %2$s የተመዘገቡ የትራክ ኦፍሴቶችን ይሰርዙ?</string>
+  <string name="morphe_music_lyrics_cache_offsets_cleared">ጊዜያዊ ኦፍሴቶች ተጽድተዋል</string>
+  <string name="morphe_music_lyrics_cache_confirm_all">በዚህ መሳሪያ ላይ የተቀመጡ %1$s MB (%2$s ንጥሎች) ሁሉንም የዘፈን ግጥሞች ካሽ ዳታ ይሰርዙ?</string>
+  <string name="morphe_music_token_dialog_get_token">ቶክን ያግኙ</string>
+  <string name="morphe_music_token_dialog_log_in">ይግቡ</string>
+  <string name="morphe_music_cookie_login_continue">ቀጥል</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView ዝግጁ አይደለም። ለመግባት እባክዎ ይጫኑት ወይም ያግብሉት</string>
+  <string name="morphe_music_apple_music_token_title">የApple Music ሚዲያ-ተጠቃሚ-ቶክን</string>
+  <string name="morphe_music_apple_music_token_dialog_instruction">"የmedia-user-token ኩኪን ከ music.apple.com ይቅዱ
+
+ደረጃዎች፦
+1. በ music.apple.com ላይ እንደ አባል ተጠቃሚ ይግቡ
+2. DevTools → Application → Cookies → music.apple.com ን ይክፈቱ
+3. የ \"media-user-token\" ዋጋን ይቅዱ"</string>
+  <string name="morphe_music_apple_music_token_toast_saved">Apple Music: media-user-token ተቀምጧል</string>
+  <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token ተሰርዟል</string>
+  <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: ዋጋ የሌለው media-user-token - እባክዎ ያረጋግጡ እና እንደገና ይሞክሩ</string>
+  <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
+  <string name="morphe_music_spotify_token_dialog_instruction">"ወደ Spotify ለመግባት \"Log in\" የሚለውን ይጫኑ፣ ወይም የ sp_dc ኩኪን ከ Spotify ኮፒ አድርገው እዚህ ይለጥፉ።
+
+ኩኪውን ለመለጠፍ የሚከተሉትን ደረጃዎች ይከተሉ፦
+1. open.spotify.com ላይ ይግቡ
+2. DevTools → Application → Cookies → open.spotify.com ን ይክፈቱ
+3. የ \"sp_dc\" ዋጋን ኮፒ ያድርጉ"</string>
+  <string name="morphe_music_spotify_login_title">ወደ Spotify ይግቡ</string>
+  <string name="morphe_music_spotify_login_confirm">"የ Spotify የመግቢያ ገጽ በዚህ መተግበሪያ ውስጥ ይከፈታል፣ እና አንዴ ከገቡ በኋላ የ sp_dc ኩኪ ይቀመጣል።
+
+የ Spotify አካውንትን በዚህ መንገድ መጠቀም በ Spotify የአጠቃቀም ደንቦች የሚደገፍ አይደለም፣ እና Spotify አካውንቱን ሊያግደው ወይም ሊያሰርዘው ይችላል።
+
+በኢሜል እና በ கடவுት ቃል ወይም በመግቢያ ኮድ ይግቡ። በ Google፣ Facebook ወይም Apple መግባት እዚህ ላይ ላይሰራ ይችላል።"</string>
+  <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc ተቀምጧል</string>
+  <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc ተሰርዟል</string>
+  <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc ከእንግዲህ አይሰራም። አዲስ አንድ በቅንብሮች ውስጥ ያስገቡ</string>
+  <string name="morphe_music_spotify_token_toast_invalid">Spotify: ዋጋ የሌለው sp_dc - እባክዎ ያረጋግጡ እና እንደገና ይሞክሩ</string>
+  <string name="morphe_music_apple_token_optional_hint">የApple Music token ምርጫ ነው። ያለሱ፣ Lyrically እንደ አማራጭ ጥቅም ላይ ይውላል</string>
+  <string name="morphe_music_spicylyrics_key_title">የSpicy Lyrics የደንበኛ ቁልፍ</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Morphe-ን ከSpicy Lyrics መተግበሪያ ካታሎግ ውስጥ ይጨምሩ፣ ከዚያ የተቀበሉትን የደንበኛ ቁልፍ ይለጥፉ።
+
+ሊታተም የሚችለውን ቁልፍ (sl_pk_...) ይጠቀሙ። በጭራሽ ሚስጥራዊ ቁልፍ (sl_sk_...) አያስገቡ - ሚስጥራዊ ቁልፎች በሰርቨር ላይ መቆየት አለባቸው።"</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: የደንበኛ ቁልፍ ተቀምጧል</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: የደንበኛ ቁልፍ ተሰርዟል</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: የተሳሳተ የደንበኛ ቁልፍ - sl_pk_ የሚል መነሻ ያለው publishable key ይጠቀሙ</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">ቁልፉ ምርጫ ነው። ያለሱ፣ RMM Revival እንደ አማራጭ ጥቅም ላይ ይውላል</string>
+  <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
+  <string name="morphe_music_deezer_arl_dialog_instruction">"የ arl ኩኪውን ከ Deezer ላይ ይለጥፉ።
+
+ደረጃዎች፡
+1. በ deezer.com ላይ ይግቡ
+2. DevTools → Application → Cookies → deezer.com ይክፈቱ
+3. የ \"arl\" እሴትን ኮፒ ያድርጉ"</string>
+  <string name="morphe_music_deezer_arl_toast_saved">Deezer: arl ተቀምጧል</string>
+  <string name="morphe_music_deezer_arl_toast_cleared">Deezer: arl ተሰርዟል</string>
+  <string name="morphe_music_deezer_arl_toast_invalid">Deezer: ትክክል ያልሆነ arl - እባክዎን ያረጋግጡ እና እንደገና ይሞክሩ</string>
+  <string name="morphe_music_musixmatch_token_title">የMusixmatch ቶክን</string>
+  <string name="morphe_music_musixmatch_token_dialog_instruction">የራስዎን አካውንት ለመጠቀም ብቻ ቶከን ያክሉ። ይህ ከMusixmatch አንድሮይድ መተግበሪያ መውጣት አለበት፡ ከmusixmatch.com የተቀዱ ቶከኖች ለቀድሞው የዴስክቶፕ ክላየንት የሚሆኑ በመሆናቸው APIው አይቀበላቸውም</string>
+  <string name="morphe_music_musixmatch_token_optional_hint">Musixmatch ያለ ቶከንም ይሰራል፣ ስለዚህ ይህ ቦታ ባዶ ሊቀር ይችላል</string>
+  <string name="morphe_music_musixmatch_token_dialog_hint">የተጠቃሚ ቶከን</string>
+  <string name="morphe_music_musixmatch_token_toast_saved">Musixmatch: የተጠቃሚ ቶከን ተቀምጧል</string>
+  <string name="morphe_music_musixmatch_token_toast_cleared">Musixmatch: የተጠቃሚ ቶከን ተሰርዟል</string>
+  <string name="morphe_music_musixmatch_token_toast_invalid">Musixmatch: ትክክል ያልሆነ የተጠቃሚ ቶከን - እባክዎን ያረጋግጡ እና እንደገና ይሞክሩ</string>
+  <string name="morphe_music_youtube_cookies_title">የYouTube ኩኪዎች</string>
+  <string name="morphe_music_youtube_cookies_dialog_instruction">"ከYouTube የግርጌ ጽሁፎችን እና የጊዜ ጽሁፎችን ለመጠየቅ የYouTube ኩኪዎችዎን እዚህ ይለጥፉ።
+
+ደረጃዎች፦
+1. youtube.comን በብሮውዘር ይክፈቱ እና ይግቡ
+2. DevTools (F12) → Application → Cookies → youtube.com ይክፈቱ
+3. ሙሉውን የኩኪ ስትሪንግ ይቅዱ (በሴሚኮሎን የተለዩ key=value ጥንዶች)
+
+የሚያስፈልጉ ኩኪዎች፦ SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID, LOGIN_INFO"</string>
+  <string name="morphe_music_youtube_cookies_toast_saved">YouTube: ኩኪዎች ተቀምጠዋል</string>
+  <string name="morphe_music_youtube_cookies_toast_cleared">YouTube: ኩኪዎች ተሰርዘዋል</string>
+  <string name="morphe_music_youtube_cookies_toast_invalid">YouTube: ትክክል ያልሆኑ ኩኪዎች - እባክዎን ያረጋግጡ እና እንደገና ይሞክሩ</string>
+  <string name="morphe_music_lyrics_tap_to_seek_title">አንድ መስመርን ተጭነው ይያዙ</string>
+  <string name="morphe_music_lyrics_tap_to_seek_summary">በዘፈኑ ውስጥ ወደዚያ ቅጽበት ለመዝለል መስመሩን ይንኩ። ረዘም አድርጎ በመጫን በጣትዎ ስር ያለውን ቃል፣ ወይም ጫናው በቃል ላይ ካልሆነ ሙሉውን መስመር ይገለብጣል፣ ወይም \"ግጥሞችን ለመምረጥ ረዘም አድርጎ ይጫኑ\" ሲበራ የመስመር ምርጫን ይከፍታል። ሲጠፋ ሁለቱንም እንቅስቃሴዎች ያስወግዳል</string>
+  <string name="morphe_music_lyrics_show_section_title">የክፍል ታጎችን አሳይ</string>
+  <string name="morphe_music_lyrics_show_section_summary">እያንዳንዱን አዲስ የግጥም ክፍል እንደ Verse ወይም Chorus ባሉ ትናንሽ ታጎች ምልክት ያድርጉ</string>
+  <string name="morphe_music_lyrics_show_copy_button_title">የገለበጫ ቁልፍን አሳይ</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">የታዩትን ግጥሞች ለመገልበጥ ይንኩ፣ ጥሬ ምንጩን እና የTTML ፋይሉን ለማስቀመጥ ረዘም አድርጎ ይጫኑ</string>
+  <string name="morphe_music_lyrics_long_press_share_mode_title">ግጥሞችን ለመምረጥ ረዘም አድርጎ ይጫኑ</string>
+  <string name="morphe_music_lyrics_long_press_share_mode_summary">ቃላትን ወይም መስመሮችን ከመገልበጥ ይልቅ ለשיתፈራ ከ1-5 መስመሮችን ለመምረጥ የግጥም መስመሩን ረዘም አድርገው ይጫኑ</string>
+  <string name="morphe_music_lyrics_show_translate_button_title">የትርጉም ቁልፍን አሳይ</string>
+  <string name="morphe_music_lyrics_show_translate_button_summary">ትርጉሙን ለማብራት/ለማጥፋት ይጫኑ፤ ለትርጉም ብቻ ለረጅም ጊዜ ተጭነው ይያዙ። በዚህ ዝርዝር መሰረት የነቁ የትርጉም አቅራቢዎችን ይጠቀማል</string>
+  <string name="morphe_music_lyrics_show_romanize_button_title">ሮማናይዝ ወይም ትራንስሊተሬት የሚለውን ቁልፍ አሳይ</string>
+  <string name="morphe_music_lyrics_show_romanize_button_summary">ሮማናይዜሽንን ወይም ትራንስሊተሬሽንን ለማብራት/ለማጥፋት ይጫኑ፤ ለሮማናይዜሽን ወይም ለትራንስሊተሬሽን ብቻ ለረጅም ጊዜ ተጭነው ይያዙ። በዚህ ዝርዝር መሰረት የነቁ ሮማናይዜሽን አቅራቢዎችን ይጠቀማል</string>
+  <string name="morphe_music_lyrics_show_current_button_title">የአሁኑን ቁልፍ አሳይ</string>
+  <string name="morphe_music_lyrics_show_current_button_summary">ግጥሞቹን በእጅ በሚያሸራትቱበት ጊዜ፣ ወደ እየተዘመረው መስመር የሚመልስ ቁልፍ ያሳያል</string>
+  <string name="morphe_music_lyrics_show_fullscreen_button_title">የሙሉ ስክሪን ቁልፍን አሳይ</string>
+  <string name="morphe_music_lyrics_show_fullscreen_button_summary">ግጥሞቹን በእጅ ሲያሸብል፣ ግጥሞቹን ወደ ሙሉ ስክሪን የሚያሰፋ ቁልፍ ያሳያል</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">በአግድም ሙሉ ስክሪን ላይ ሽፋን</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">በአግድም ስክሪን ስርአት ውስጥ የሶሎዎን ሽፋን ከግጥሞቹ ጎን ያሳያል፤ ግጥሞቹ ሙሉ ስፋቱን እንዲጠቀሙ ለማድረግ ያጥፉት</string>
+  <string name="morphe_music_lyrics_cover_style_toast">የሽፋን ስልት፦</string>
+  <string name="morphe_music_lyrics_fullscreen_enter">ሙሉ ስክሪን ግጥሞች</string>
+  <string name="morphe_music_lyrics_fullscreen_exit">ከሙሉ ስክሪን ውጣ</string>
+  <string name="morphe_music_lyrics_allow_transliteration_title">ትራንስሊተሬሽንን ያብሩ</string>
+  <string name="morphe_music_lyrics_allow_transliteration_summary">ከግጥሞቹ ምንጭ የላቲን ያልሆኑ ንባቦችን ይፍቀዱ፤ ሲጠፋ የላቲን ፊደላትን፣ የድምፅ ምልክት ያላቸውን ፊደላት እና የድምፅ አሃዞችን ብቻ ያስቀራል</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">የተወሰነ የጊዜ ገደብ ያለውን ግጥም እያንዳንዱን ቃል ያነባል (የቃል ማመሳሰል በርቶ ከሆነ)፤ ለኮሪያኛ ምንም ዓይነት ዳውንሎድ አያስፈልግም፤ ሃያ ሶስት ስክሪፕቶች አንድ የ CLDR ዳውንሎድን ይጠቀማሉ፤ የ Han ፊደላት በ Rime Wordlist ይነበባሉ (የቃላት ሰንጠረዡ ቋንቋውን የሚሸፍን ከሆነ)</string>
+  <string name="morphe_music_lyrics_local_romanization_download_started">የንባብ መዝገበ ቃላት እየተወረዱ ነው…</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_ready">ንባቦች ዝግጁ ናቸው (%s መዝገቦች)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_failed">የማውረድ ሙከራ አልተሳካም - እንደገና ለመሞከር ይህንን አጥፍተው ያብሩት</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_ja_parent">ጃፓናዊ</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_zh_parent">ቻይንኛ</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB) — ፈጣን የሞርፎሎጂካል አናላይዘር እና ሩቢ &amp; ruby</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict (~75 MB) — ሙሉ የጃፓናዊ ቃላት መዝገበ ቃላት</string>
+  <string name="morphe_music_lyrics_japanese_dict_engine_title">ቅድሚያ የሚሰጠው እና ተተኪ ቅደም ተከተል &amp; fallback</string>
+  <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">ለKuromoji ቅድሚያ ይሰጣል (SudachiDict ተተኪ)</string>
+  <string name="morphe_music_lyrics_japanese_engine_sudachi_first">የSudachiDict ቅድሚያ (የKuromoji ተተኪ)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">የ CLDR የአቀራረብ ዘይቤ</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">የ BGN/PCGN ቅድሚያ (ቀላል ንባብ፣ ምንም ዓይነት አካዳሚክ ምልክቶች የሌሉ)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">የ CLDR መደበኛ ቅድሚያ (አካዳሚክ ትራንስሊትሬሽን)</string>
+  <string name="morphe_music_lyrics_custom_font_title">የግጥም የፊደል ቅርጽ ማስተካከያ</string>
+  <string name="morphe_music_lyrics_custom_font_summary_default">መደበኛ የሲስተም ፊደል (የ .ttf ወይም .otf ፎንት ፋይል ለመጫን ይጫኑ)</string>
+  <string name="morphe_music_lyrics_custom_font_summary_active">ንቁ ፎንት: %s</string>
+  <string name="morphe_music_lyrics_custom_font_dialog_message">በግጥም እይታ ላይ ለመጠቀም የ .ttf ወይም .otf ፎንት ፋይል (እንደ SF Pro Bold, Inter Bold, ወይም Inter ExtraBold ያሉ) ከYour device storage ይጫኑ።</string>
+  <string name="morphe_music_lyrics_custom_font_choose">ፎንት ጫን</string>
+  <string name="morphe_music_lyrics_custom_font_reset">ወደ መደበኛው ይመልሱ</string>
+  <string name="morphe_music_lyrics_custom_font_applied">የተስተካከለው የግጥም ፊደል ቅርጽ ተተግብሯል: %s</string>
+  <string name="morphe_music_lyrics_custom_font_cleared">ወደ መደበኛው የግጥም ፊደል ቅርጽ ተመልሷል</string>
+  <string name="morphe_music_lyrics_custom_font_invalid">ልክ ያልሆነ ወይም የማይደገፍ የፎንት ፋይል (.ttf ወይም .otf ያስፈልጋል)</string>
+  <string name="morphe_music_lyrics_share_preview_title">ግጥሞችን አጋራ</string>
+  <string name="morphe_music_lyrics_share_button">አጋራ</string>
+  <string name="morphe_music_lyrics_share_select_hint">ከ1-5 መስመሮችን ይንኩ</string>
+  <string name="morphe_music_lyrics_share_max_lines">ቢበዛ 5 መስመሮች</string>
+  <string name="morphe_music_lyrics_share_failed">የግጥም ማጋሪያ ካርዱን መፍጠር አልተቻለም</string>
+  <string name="morphe_music_lyrics_share_bg_blur">ብዥታ</string>
+  <string name="morphe_music_lyrics_share_bg_cover">ሽፋን</string>
+  <string name="morphe_music_lyrics_share_bg_color">ቀለም</string>
+  <string name="morphe_music_lyrics_share_bg_photo">ፎቶ</string>
+  <string name="morphe_music_lyrics_share_branding_logo">ሎጎ</string>
+  <string name="morphe_music_lyrics_share_layer_romaji">ሮማጂ</string>
+  <string name="morphe_music_lyrics_share_layer_translate">ተርጉም</string>
+  <string name="morphe_music_lyrics_share_layer_bg">የጀርባ ምስል</string>
+  <string name="morphe_music_lyrics_share_layer_date">ቀን</string>
+  <string name="morphe_music_lyrics_share_layer_time">ሰዓት</string>
+  <string name="morphe_music_lyrics_share_time_clock">የሰዓት ጊዜ</string>
+  <string name="morphe_music_lyrics_share_time_period">የቀኑ ክፍለ ጊዜ (ከሰዓት በኋላ)</string>
+  <string name="morphe_music_lyrics_share_time_literary">ሥነ-ጽሁፋዊ ጊዜ</string>
+  <string name="morphe_music_lyrics_share_time_literary_00_02">እኩለ ሌሊት</string>
+  <string name="morphe_music_lyrics_share_time_literary_02_04">የማለዳ ሰዓታት</string>
+  <string name="morphe_music_lyrics_share_time_literary_04_06">የመጀመሪያው የንጋት ብርሃን</string>
+  <string name="morphe_music_lyrics_share_time_literary_06_08">ማለዳ</string>
+  <string name="morphe_music_lyrics_share_time_literary_08_11">ጠዋት</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">ቀትር</string>
+  <string name="morphe_music_lyrics_share_time_literary_13_15">ከሰዓት</string>
+  <string name="morphe_music_lyrics_share_time_literary_15_17">ዘግይቶ ከሰዓት</string>
+  <string name="morphe_music_lyrics_share_time_literary_17_18">መሸመሻ</string>
+  <string name="morphe_music_lyrics_share_time_literary_18_19">ምሽት</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">የምሽት መሽመሻ</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">የለሊት ጥልቅ</string>
+  <string name="morphe_music_lyrics_share_layer_weekday">የሳምንቱ ቀናት</string>
+  <string name="morphe_music_lyrics_share_guess">ግምቱ</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">ዘፈኑን ይገምቱ?</string>
+  <string name="morphe_music_lyrics_share_guess_caption">ዘፈኑን ይገምቱ! ጥያቄው እዚህ አለ።</string>
+  <string name="morphe_music_lyrics_share_mode_lyrics">ግጥሞች</string>
+  <string name="morphe_music_lyrics_share_mode_story">ታሪክ</string>
+  <string name="morphe_music_lyrics_share_mode_word_cloud">የቃላት ደመና</string>
+  <string name="morphe_music_lyrics_share_layer_keyword">ቁልፍ ቃላት</string>
+  <string name="morphe_music_lyrics_share_layer_mood">ስሜት</string>
+  <string name="morphe_music_lyrics_share_layer_story_text">ታሪክ</string>
+  <string name="morphe_music_lyrics_share_layer_hook">ሁክ</string>
+  <string name="morphe_music_lyrics_share_layer_source">ምንጭ</string>
+  <string name="morphe_music_lyrics_share_layer_background">ዳራ</string>
+  <string name="morphe_music_lyrics_share_layer_imagery">ምስላዊ መግለጫ</string>
+  <string name="morphe_music_lyrics_share_keyword_loading">ቁልፍ ቃላት እየተፈለጉ ነው…</string>
+  <string name="morphe_music_lyrics_share_keyword_failed">ቁልፍ ቃላትን ማውጣት አልተቻለም</string>
+  <string name="morphe_music_lyrics_share_word_cloud_loading">የቃላት ደመና እየተገነባ ነው…</string>
+  <string name="morphe_music_lyrics_share_word_cloud_empty">ለዎርድ ክላውድ የሚሆኑ ቃላት የሉም</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">የዎርድ ክላውድ ስቶፕዎርዶች</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">በአካባቢያዊው የዎርድ ክላውድ ችላ የተባሉ ቃላት። ለማረም ይጫኑ</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">ችላ የተባሉ ቃላት (በነጥብ፣ በክፍት ቦታ ወይም በመስመር የተለዩ)</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">የዎርድ ክላውድ የproper nouns ስሞች</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">ከአካባቢያዊው የዎርድ ክላውድ ውጭ የቀሩ ስሞች። ለማረም ይጫኑ</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Proper nouns (በነጥብ፣ በክፍት ቦታ ወይም በመስመር የተለዩ)</string>
+  <string name="morphe_music_lyrics_cover_style_params_title">የሽፋን ስታይል መለኪያዎች</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">ሁሉም የሽፋን ቅድመ-ቅንብ ፓራሜትሮች በአንድ JSON ውስጥ። ለማስተካከል ይጫኑ</string>
+  <string name="morphe_music_lyrics_cover_style_params_label">የፓራሜትሮች JSON</string>
+  <string name="morphe_music_lyrics_share_story_loading">ታሪክ እየተገነባ ነው…</string>
+  <string name="morphe_music_lyrics_share_story_failed">ታሪኩን መገንባት አልተቻለም</string>
+  <string name="morphe_music_lyrics_story_source_lyrics">የግጥም ምስሎች</string>
+  <string name="morphe_music_lyrics_share_source_line">ከ %s የተገኘ</string>
+  <string name="morphe_music_lyrics_share_source_ai_line">በ AI የተገነባ</string>
+  <string name="morphe_music_lyrics_share_custom_color">ልዩ ቀለም</string>
+  <string name="morphe_music_lyrics_share_text_color">የግጥም ጽሁፍ ቀለም</string>
+  <string name="morphe_music_lyrics_share_photo_failed">የተመረጠው ምስል መጫን አልቻለም</string>
+  <string name="morphe_music_lyrics_share_card_cta">ካርዱን አጋራ</string>
+  <string name="morphe_music_lyrics_copy_text_cta">ጽሑፉን ቅዳ</string>
+  <string name="morphe_music_lyrics_share_back">ወደ ግጥም ምርጫ ተመለስ</string>
+  <string name="morphe_music_lyrics_share_loading_photo">ፎቶ እየተጫነ ነው...</string>
+  <string name="morphe_music_lyrics_share_preparing">ካርዱ እየተዘጋጀ ነው...</string>
+  <string name="morphe_music_lyrics_share_color_swatch">የቀለም ናሙና %s</string>
+  <string name="morphe_music_lyrics_share_unknown_track">ያልታወቀ ትራክ</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_unidict">የቻይንኛ እና የካንቶኒዝ ቁምፊዎች (UniDict, ~8 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_chinese">የቻይንኛ ቃላት (pinyin-pro, ~17 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_jieba">የቻይንኛ ቃላት መከፋፈል (jieba, ~5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">የግሪክ፣ የ斯拉ቪክ ሲሪሊክ (ሩሲያዊያን፣ ዩክሬናውያን፣ ቡልጋሪያውያን፣ ሰርቢያውያን፣ ቤላሩሲያውያን፣ ማቄዶኒያውያንን ጨምሮ)፣ የጆርጂያ፣ የአርሜኒያ፣ የዕብራይስጥ፣ የአረብኛ፣ የአማርኛ፣ የሶርያ እና የዘጠኝ የህንድ ስክሪፕቶች (Devanagari, Bengali, Gujarati, Gurmukhi, Kannada, Malayalam, Oriya, Tamil, Telugu) ትራንስሊትሬሽን፤ የ BGN/PCGN የአቀራረብ ዘይቤ እንደ ምርጫዎ መጠቀም ይቻላል (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: ለ58 ቋንቋዎች የሚያገለግሉ የሥራ ቃላት፣ በቃላት ደመና ውስጥ ጥቅም ላይ የሚውሉ (~0.2 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">ትክክለኛ ስሞች: በ400+ ቋንቋዎች ውስጥ ያሉ የሰው፣ የቦታ እና የድርጅት ስሞች፣ በቃላት ደመና ውስጥ ጥቅም ላይ የሚውሉ (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">ለአካባቢያዊ ክፍፍል የታይ ቃላት + RTGS (PyThaiNLP words_th, ~1 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_building">በማንበብ ላይ %1$s: %2$s%%</string>
+  <string name="morphe_music_lyrics_show_refresh_button_title">የማደሻ ቁልፍን አሳይ</string>
+  <string name="morphe_music_lyrics_show_refresh_button_summary">ወደ ቀጣዩ የሊሪክስ እጩ ለመቀየር ይጫኑ፤ በዘፈን ርዕስ እና በድምፃዊ ስም ሊሪክስ ለመፈለግ ለረጅም ጊዜ ይጫኑ</string>
+  <string name="morphe_music_lyrics_search_dialog_title">ግጥሞችን ፈልግ</string>
+  <string name="morphe_music_lyrics_search_title_hint">የዘፈን ርዕስ</string>
+  <string name="morphe_music_lyrics_search_artist_hint">አርቲስት</string>
+  <string name="morphe_music_lyrics_search_empty">የዘፈን ርዕስ እና የዘፋኝ ስም ያስገቡ</string>
+  <string name="morphe_music_lyrics_search_google">በ Google ፈልግ</string>
+  <string name="morphe_music_lyrics_search_no_providers">ከነቁት አቅራቢዎች አንዳቸውም ሌሎች ዘፈኖችን መፈለግ አይችሉም</string>
+  <string name="morphe_music_lyrics_import_ttml">የTTML ፋይል ያስመጡ</string>
+  <string name="morphe_music_lyrics_import_ttml_success">ግጥሞች ከፋይሉ ውስጥ ተሳብተዋል</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">ፋይሉ ምንም ዓይነት የTTML ግጥሞች የሉትም</string>
+  <string name="morphe_music_lyrics_saved">ተቀምጧል</string>
+  <string name="morphe_music_lyrics_written_by">በ%s የተጻፈ</string>
+  <string name="morphe_music_lyrics_word_sync_title">የተቀናጁ ቃላትን ወይም የድምፅ ክፍሎችን አድምቀው ያሳዩ</string>
+  <string name="morphe_music_lyrics_word_sync_summary">ቃላት በቃላት የሚገለጹ ግጥሞች በሚኖሩበት ጊዜ ቅድሚያ ይስጡ። ግጥሞቹ የቃላት ጊዜያትን የሚይዙ ከሆነ፣ እያንዳንዱን ቃል ወይም የድምፅ ክፍል ከሙዚቃው ጋር በተናበበ ጊዜ ያደምቃሉ</string>
+  <string name="morphe_music_lyrics_word_animation_mode_title">የቃላት ጎላ ያለ ስታይል</string>
+  <string name="morphe_music_lyrics_word_anim_style_label">የማድመቂያ ስልት</string>
+  <string name="morphe_music_lyrics_word_anim_smooth">ለስላሳ ሽግግር እና ብርሃን</string>
+  <string name="morphe_music_lyrics_word_anim_smooth_desc">በተያዙ ቃላት ላይ መጠነኛ ከፍታ፣ መጠን እና ብርሃን ያለው ለስላሳ የግራዲየን ስዊፕ</string>
+  <string name="morphe_music_lyrics_word_anim_sharp">ፈጣን ሽግግር</string>
+  <string name="morphe_music_lyrics_word_anim_sharp_desc">ያለ ብርሃን እና ግልጽ በሆነ ጠርዝ በእያንዳንዱ ቃል ላይ የሚደረግ ተከታታይ ስዊፕ</string>
+  <string name="morphe_music_lyrics_word_anim_character">የፊደላት ወሰኖች</string>
+  <string name="morphe_music_lyrics_word_anim_character_desc">የጊዜ ማህተሙ ሲጀምር እያንዳንዱን ቃል ወይም ክፍል በአንድ ጊዜ ያበራል</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke">ካራኦኬ</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke_desc">ንቁ የሆነውን ቃል ብቻ ያድምቃል እና ቀድሞ የነበሩ ቃላትን እንደገና ያደበዝዛል</string>
+  <string name="morphe_music_lyrics_spring_scroll_title">የስፕሪንግ ማሸራተትን ይጠቀሙ</string>
+  <string name="morphe_music_lyrics_spring_scroll_summary">ግጥሞቹን በስፕሪንግ ፊዚክስ ያሸራትታል፣ እና እያንዳንዱን መስመር ከላይ ካለው ትንሽ አግልሎ ያንቀሳቅሳል። ዝግተኛ በሆኑ መሳሪያዎች ላይ የባትሪ አጠቃቀምን ለመቀነስ ያጥፉት</string>
+  <string name="morphe_music_lyrics_relax_scroll_title">ዘና ያለ ስክሮሊንግ</string>
+  <string name="morphe_music_lyrics_relax_scroll_summary">የግጥም ስክሮሊንግ አኒሜሽንን ያቀዘቅዘዋል እና ንቁ ያልሆኑ መስመሮች ሙሉ መጠን እንዲኖራቸው ያደርጋል</string>
+  <string name="morphe_music_lyrics_blur_inactive_title">ንቁ ያልሆኑ መስመሮችን አድብዝዝ</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">በአሁኑ ጊዜ እየተዘፈነ ያለውን መስመር ሳይጨምር ሌሎቹን መስመሮች በለሰለሰ ሁኔታ ያድበዝዛል፣ ርቀታቸው በጨመረ ቁጥር ደግሞ የድብዝዙ ሁኔታው ይጨምራል (Android 12 እና ከዚያ በላይ)። ከ Android 12 በፊት ንቁ ያልሆኑ መስመሮች ጥርያቸው እንደነበረ ይቀጥላሉ</string>
+  <string name="morphe_music_lyrics_gap_dots_title">የመሳሪያዎች የሙዚቃ እረፍት ነጥቦችን አሳይ дописавши ይመልከቱ</string>
+  <string name="morphe_music_lyrics_gap_dots_summary">ረጅም የሙዚቃ እረፍት በሚኖርበት ጊዜ በመስመሮቹ መካከል ሶስት ነጥቦችን ያሳያል፣ እረፍቱ ሲያልቅም ነጥቦቹ ይሞላሉ</string>
+  <string name="morphe_music_lyrics_focus_spotlight_title">ርቀው የሚገኙ መስመሮችን የበለጠ አደበዝዝ</string>
+  <string name="morphe_music_lyrics_focus_spotlight_summary">እያንዳንዱ ንቁ ያልሆነ መስመር ከሚዘመረው መስመር በራቀ ቁጥር የበለጠ ይደበዝዛል። ሲጠፋ ግን ሁሉም ንቁ ያልሆኑ መስመሮች በእኩል ይደበዝዛሉ</string>
+  <string name="morphe_music_lyrics_line_scale_title">ንቁ ያልሆኑ መስመሮችን አሳንሱ</string>
+  <string name="morphe_music_lyrics_line_scale_summary">በወቅቱ የማይዘመሩ መስመሮችን ሁሉ በትንሹ አሳንሶ ይስላል፣ እንዲሁም ብርሃናቸውን ያደበዝዛል</string>
+  <string name="morphe_music_lyrics_split_background_title">የጀርባ ድምጾችን ለይቶ ያሳዩ</string>
+  <string name="morphe_music_lyrics_split_background_summary">የጀርባ ድምጾችን እና ስምምነትን ከዋናው መስመር ይለያል። በቅንፍ ውስጥ የተጻፉ የጀርባ ድምጾችን፣ ለምሳሌ \"(Oh) I want you\" የሚለውን፣ ከተዘመረው መስመር አውጥቶ ወደ ራሱ ደብዘዝ ያለ መስመር ያዘዋውራል</string>
+  <string name="morphe_music_lyrics_hide_played_title">የተጫወቱ ግጥሞችን ደብቁ</string>
+  <string name="morphe_music_lyrics_hide_played_summary">በአሁኑ ጊዜ እየተጫወተ ካለው መስመር በላይ ያሉትን የግጥም መስመሮች ደብቁ</string>
+  <string name="morphe_music_lyrics_hide_unplayed_title">ያልተጫወቱ ግጥሞችን ደብቁ</string>
+  <string name="morphe_music_lyrics_hide_unplayed_summary">በአሁኑ ጊዜ እየተጫወተ ካለው መስመር በታች ያሉትን የግጥም መስመሮች ደብቁ</string>
+  <string name="morphe_music_lyrics_dynamic_background_animated_title">ተለዋዋጭ የጀርባ ምስልን አነቃቃ</string>
+  <string name="morphe_music_lyrics_dynamic_background_animated_summary">በሚጫወትበት ጊዜ የጀርባ ምስሉን አንቀሳቅስ፣ እና YouTube Music የማይክሮፎን ፈቃድ ካለው ከሙዚቃው ጋር አብሮ እንዲርገበገብ አድርግ። ባትሪ ቆጣቢ እንዲሆን ለቋሚ የጀርባ ምስል አጥፋው</string>
+  <string name="morphe_music_lyrics_panel_bg_title">የግጥም ዳራ</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">መደበኛ የጀርባ ምስል፣ ተለዋዋጭ የጀርባ ምስል፣ የአልበም ሽፋን፣ አንድ አይነት ቀለም፣ ፎቶ ወይም የሚንቀሳቀስ የጥበብ ስራ ያ configuring ያድርጉ</string>
+  <string name="morphe_music_lyrics_panel_bg_style_label">የዳራ ስታይል</string>
+  <string name="morphe_music_lyrics_panel_bg_default">መደበኛ (የመተግበሪያ ዳራ)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic">ዳይናሚክ</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">የሚንቀሳቀስ የጥበብ ስራ</string>
+  <string name="morphe_music_lyrics_panel_bg_default_hint">ያለ ዳይናሚክ ዳራ ወይም የተበጁ ኦቨርሌዎች የYouTube Musicን ተራ መደበኛ ዳራ ይጠቀማል</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">ተንቀሳቃሽ የጥበብ ስራ (Animated artwork) በር ተደርጎ እና ዘፈኑ ካለው፣ የዘፈኑን ተንቀሳቃሽ የጥበብ ስራ ያጫውታል። ካልሆነ ግን ተለዋዋጭ የጀርባ ምስልን ይጠቀማል።</string>
+  <string name="morphe_music_lyrics_panel_bg_cover_hint">ከግጥሞቹ በስተጀርባ ጥቁር የማንበቢያ ኦቨርሌ ያለው ንቁውን የትራክ አልበም ምስል ይጠቀማል</string>
+  <string name="morphe_music_lyrics_panel_bg_color_label">የዳራ ቀለም</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_label">የተበጀ ፎቶ</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_saved">የተቀመጠው የተበጀ ፎቶ ዝግጁ ነው</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_empty">ምንም ፎቶ አልተመረጠም (ወደ መደበኛ ይመለሳል)</string>
+  <string name="morphe_music_lyrics_panel_bg_choose_photo">ፎቶ ይምረጡ</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_applied">የግል የግጥም የጀርባ ፎቶ ተቀምጧል</string>
+  <string name="morphe_music_lyrics_appearance_separate_title">ፓነል እና ሙሉ ስክሪን ለይ</string>
+  <string name="morphe_music_lyrics_bg_separate_summary">ለግጥም ፓነል እና ለሙሉ ስክሪን የተለያዩ የጀርባ ስታይሎችን ይጠቀሙ</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">ለግጥም ፓነል እና ለሙሉ ስክሪን የተለያዩ የጽሑፍ መጠኖችን እና ቀለሞችን ይጠቀሙ</string>
+  <string name="morphe_music_lyrics_surface_panel">ፓነል</string>
+  <string name="morphe_music_lyrics_surface_fullscreen">ሙሉ ስክሪን</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">ፓነል: %1$s · ሙሉ ስክሪን: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">ሁለቱም</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">ዳይናሚክ (ተንቀሳቃሽ)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">ዳይናሚክ (ቋሚ)</string>
+  <string name="morphe_music_lyrics_panel_bg_off">ጠፍ (የመተግበሪያው ነባሪ)</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both">ሙሉ ስክሪን እና ፓነል</string>
+  <string name="morphe_music_lyrics_text_color_swatch_label">የጽሁፍ ቀለም</string>
+  <string name="morphe_music_lyrics_text_color_auto">የአልበም ቀለም</string>
+  <string name="morphe_music_lyrics_text_color_preset_1">አምበር</string>
+  <string name="morphe_music_lyrics_text_color_preset_2">ኮራል</string>
+  <string name="morphe_music_lyrics_text_color_preset_3">ሚንት</string>
+  <string name="morphe_music_lyrics_text_color_preset_4">ሰማያዊ</string>
+  <string name="morphe_music_lyrics_text_color_preset_5">ላቬንደር</string>
+  <string name="morphe_music_lyrics_text_color_preset_6">ሞቅ ያለ ነጭ</string>
+  <string name="morphe_music_lyrics_text_color_preset_7">ጥቁር</string>
+  <string name="morphe_music_lyrics_duet_palette">የዱエット ቀለሞችን ያርሙ</string>
+  <string name="morphe_music_lyrics_duet_colors_title">የዱኤት የድምፅ ቀለሞች</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">ቅድመ-ተክሊያ ቀለሞችን ለመቀየር ወኪልን ይንኩ። የራስዎን ቀለም ለመወሰን አጥብቀው ይጫኑ</string>
+  <string name="morphe_music_lyrics_preview_line_active">የአሁኑ የዘፈን ግጥም መስመር</string>
+  <string name="morphe_music_lyrics_preview_line_translation">የተተረጎመ ወይም ሁለተኛ መስመር</string>
+  <string name="morphe_music_lyrics_preview_line_next">ቀጣዩ የዘፈን ግጥም መስመር</string>
+  <string name="morphe_music_lyrics_preview_line_background">የጀርባ ድምጽ</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">የጀርባ የተተረጎመ ወይም ሁለተኛ መስመር</string>
+  <string name="morphe_music_lyrics_mediasession_title">የ MediaSession ግጥሞችን በቁልፍ ስክሪን ላይ ያሳዩ</string>
+  <string name="morphe_music_lyrics_mediasession_summary">የአሁኑን መስመር በቁልፍ ስክሪን፣ በAndroid Auto እና በብሉቱዝ ላይ ያሳያል</string>
+  <string name="morphe_music_lyrics_miniplayer_title">የሚኒ ፕሌየር ግጥሞችን አሳይ</string>
+  <string name="morphe_music_lyrics_miniplayer_summary">የአሁኑን ስንኝ በትንሽ ተጫዋች ውስጥ ያሳያል፣ ትራኩ ወደ ንዑስ ርዕስ ተዛውሯል</string>
+  <string name="morphe_music_lyrics_player_live_title">ቀጥታ ግጥሞችን ከትራኩ ርዕስ በታች አሳይ</string>
+  <string name="morphe_music_lyrics_player_live_summary">ከዘፈኑ ርዕስ እና ከዘፋኙ በታች የተቀናጀ ባለአንድ መስመር የካራኦኪ ቅድመእይታን ያሳያል። ንቁ ትርጉምን ብቻ፣ ሮማናይዜሽንን ብቻ ወይም ባለሁለት ሁኔታን ይከተላል</string>
+  <string name="morphe_music_lyrics_player_live_fetching">ግጥሞች እየተፈለጉ ነው</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">ዘፈኑ እየጀመረ ነው</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">ሙዚቃ እየጀመረ ነው</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">መግቢያ</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">በቅርቡ ይጀምራል</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">በመሳሪያዎች ብቻ</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">የመሳሪያዎች እረፍት</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">የሙዚቃ እረፍት</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">መካከለኛ ክፍል</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">ግጥሞች አብቅተዋል</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">የግጥሞች ማብቂያ</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">የመሳሪያዎች መዝጊያ</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">መዝጊያ</string>
+  <string name="morphe_music_lyrics_mini_track_format_title">የዘፈን ርዕስ/አርቲስት ቅርፅ</string>
+  <string name="morphe_music_lyrics_mini_track_format_summary">በትንሹ ተጫዋች እና በሚዲያ ክፍለ-ጊዜ (MediaSession) ውስጥ ከግጥሞቹ ጋር የሚታየው የሙዚቃ ትራክ ቅርፅ። {t} ርዕስ ነው፣ {a} አርቲስት ነው እና {v} ስሪት (ለምሳሌ Acoustic) ነው፣ የግጥሙ ምንጭ ሲያቀርብ። በሁለት ነጥብ ሁለት ነጥቦች (colons) መካከል ያለው ጽሑፍ የሚታየው በውስጡ ያሉት ሁሉም ተለዋዋጮች ዋጋ ሲኖራቸው ብቻ ነው፤ ለተራ ነጥብ ሁለት ነጥብ \\: ይጠቀሙ። እያንዳንዱ መስመር በየተራ ይታያል፣ ግጥሙ በተቀየረ ቁጥር ወደ ቀጣዩ ይሸጋገራል</string>
+  <string name="morphe_music_lyrics_mini_encapsulation_title">የግጥም መስመር ቅርፅ</string>
+  <string name="morphe_music_lyrics_mini_encapsulation_summary">በትንሹ ተጫዋች እና በሚዲያ ክፍለ-ጊዜ ውስጥ የግጥም መስመር ቅርፅ። {lrc} መስመሩ ነው እና {n} ደግሞ ስንት ጊዜ በተከታታይ እንደሚዘፈን ነው። በነጥብ ሁለት ነጥቦች መካከል ያለው ጽሑፍ የሚታየው መስመሩ ሲደጋገም ብቻ ነው። ለነጥብ ሁለት ነጥብ \\: ይጠቀሙ</string>
+  <string name="morphe_music_lyrics_mini_encapsulation_invalid">ቅርፁ {lrc} ማካተት አለበት</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">የአርቲስት መስመር ቴምፕሌት እና የአኒሜሽን ጊዜ</string>
+  <string name="morphe_music_lyrics_mini_artist_min_label">ዝቅተኛ የስክሪን ጊዜ (ms)</string>
+  <string name="morphe_music_lyrics_mini_artist_max_label">ከፍተኛ የስክሪን ጊዜ (ms)</string>
+  <string name="morphe_music_lyrics_mini_artist_timing_explanation">ለብዙ መስመር አኒሜሽኖች ብቻ። እያንዳንዱን ፍሬም ቢያንስ ለዝቅተኛው ጊዜ ያቆዩት። በከፍተኛው ደረጃ፣ ግጥሙ ተመሳሳይ ሆኖ ቢቆይም የአርቲስት መስመሩን ይቀይሩት።</string>
+  <string name="morphe_music_lyrics_mini_artist_timing_invalid">ዝቅተኛው 0 ወይም ከዚያ በላይ መሆን አለበት። ከፍተኛው ከ 0 በላይ እና ቢያንስ ከዝቅተኛው ጋር እኩል መሆን አለበት።</string>
+  <string name="morphe_music_lyrics_mini_line_limits_title">የመስመር ርዝመት ገደቦች</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">የግጥም እና የአርቲስት መስመር ገደቦች፣ እና ሙሉ-ስፋት የፊደል ክብደት</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"የግጥም መስመር ገደብ
+ረጅም ግጥሞችን ወደ ተመጣጠኑ ግማሾች ይከፋፍሉ። 0 ክፍፍልን ያጠፋል።"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_artist">"የአርቲስት መስመር ገደብ
+የተሞላውን የትራክ ቅርጸት ወደ ተሽከርካሪ ፍሬሞች ይከፍሉ። 0 ክፍፍልን ያጠፋል።"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_weight">"ሙሉ ስፋት ያላቸው የፊደላት ክብደት
+ለሁለቱም ገደቦች ተፈጻሚ ይሆናል። በ 1.75 ላይ አራት ሙሉ ስፋት ያላቸው ፊደላት እንደ 7 ይቆጠራሉ።"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_invalid">ከ 0 እስከ 10000 ያሉ ሙሉ ቁጥሮችን እና ከ 0 የሚበልጥ የፊደል ክብደትን ያስገቡ</string>
+  <string name="morphe_music_lyrics_mini_instrumental_title">የሙዚቃ መሳሪያዎች እረፍት</string>
+  <string name="morphe_music_lyrics_mini_instrumental_summary">በሙዚቃ መሳሪያዎች እረፍት ወቅት በሚኒ ፕሌየር እና በMediaSession ውስጥ ይታያል። እያንዳንዱ መስመር አንድ የአኒሜሽን ፍሬም ነው። {t} ርዕሱ፣ {a} አርቲስቱ እና {lrc} የመጨረሻው የዘፈን ግጥም መስመር ነው</string>
+  <string name="morphe_music_lyrics_mini_next_offset_ms_title">የሚኒ ፕሌየር እና የMediaSession የጊዜ ልዩነት</string>
+  <string name="morphe_music_lyrics_mini_next_offset_ms_summary">በትንሹ ተጫዋች እና በMediaSession ውስጥ ቀጣዩ መስመር የሚታይበትን ጊዜ ያዛባል። መስመሮች ዘግይተው የሚታዩ ከሆነ፣ ለምሳሌ በቁልፍ ስክሪኑ ላይ፣ አሉታዊ ዋጋ ይጠቀሙ</string>
+  <string name="morphe_settings_music_lyrics_metadata_title">ማጣሪያዎች</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">LiteRT-LM ተመሳሳይነት ማጣሪያን ይጠቀሙ</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">እንዲሁም በስልኩ ላይ የተጫነውን embedding ሞዴል በመጠቀም፣ ካስቀመጡት ማጣሪያዎች ጋር የሚመሳሰሉ መስመሮችን እና የርዕስ ጌጣጌጦችን ያስወግዳል። ትክክለኛ ስሞች እና stop-words ብቻ ጽሑፉን ይጠብቃሉ። የ AI ፍለጋ ሞዴል ያስፈልጋል፤ እስኪወርድ ድረስ ሊበራ አይችልም።</string>
+  <string name="morphe_music_lyrics_custom_regex_title">የሜታዳታ regex</string>
+  <string name="morphe_music_lyrics_custom_regex_summary">ግጥሞችን ከመፈለጋችን በፊት እና ሁለት ርዕሶች ተመሳሳይ መሆናቸውን ስናነጻጽር በርዕሶች፣ በባለሙያዎች እና በአልበሞች ላይ የሚተገበር መደበኛ መግለጫ። ሁለቱንም ለማሰናከል ባዶ ይተዉት። ነባሩ እንደ \"Official Video\", \"Remaster\", \"【插曲】\", እና \"- Topic\" ያሉ የተለመዱ አላስፈላጊ ጽሁፎችን ያስወግዳል</string>
+  <string name="morphe_music_lyrics_text_filter_title">የግጥም ማጣሪያ regex</string>
+  <string name="morphe_music_lyrics_text_filter_summary">በዋናው የግጥም ጽሁፍ ላይ ብቻ የሚተገበር መደበኛ መግለጫ (ለትርጉሞች ወይም ለሮማናይዜሽን አይደለም)። ለማሰረዝ ባዶ ይተውት</string>
+  <string name="morphe_music_lyrics_credit_line_regex_title">የመረጃ መስመር ምልክቶች</string>
+  <string name="morphe_music_lyrics_credit_line_regex_summary">የዘፈን ግጥሞች በስህተት ወደ ታች ከተሰበሰቡ፣ ይህንን ያስተካክሉ ወይም ያጽዱ። በኮማ የተለዩ ምልክቶች፡ ምልክት እና ሁለት ነጥብ (:) ያለባቸው መስመሮች ከታች እንደ ክሬዲት መረጃ ይታያሉ። ለማጥፋት ባዶ ይተዉት</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">የጽሁፍ መደበኛ ማድረግ</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">የግጥሞችን የካፒታል ሌተር አጠቃቀም መደበኛ ያደርጋል፦ የእያንዳንዱ መስመር የመጀመሪያ ፊደል፣ \"I\" ተውላጠ ስም እና የተለመዱ የላቲን፣ የሲሪሊክ እና የግሪክ ምህጻረ ቃላትን ካፒታል ያደርጋል፤ እንዲሁም i.e./e.g./т.д./π.χ. በትንንሽ ፊደላት እንዲቀጥሉ በማድረግ ሆን ተብለው የተቀላቀሉ የፊደል አይነቶች ያሉባቸውን ቃላት ሳይነካ ይተዋቸዋል</string>
+  <string name="morphe_music_lyrics_strip_trailing_punctuation_title">የመጨረሻዎቹን ሥርዓተ ነጥቦች አስወግድ</string>
+  <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">በዘፈን ግጥም መስመሮች መጨረሻ ላይ ያሉትን ሙሉ ነጥቦች፣ ኮማዎች፣ ኮሎኖች እና ሴሚኮሎኖች ያስወግዳል። የጥያቄ ምልክቶች፣ የቃለ አጋኖ ምልክቶች፣ የሶስት ነጥብ ምልክቶች፣ ጥቅሶች እና ቅንፎች ይቀራሉ</string>
+  <string name="morphe_music_lyrics_han_form_title">የቻይንኛ ቅጽ መለወጫ</string>
+  <string name="morphe_music_lyrics_han_form_summary">ሲበራ፣ ግጥሞችን በቀላል እና በባህላዊ አጻጻፍ መካከል ለመለወጥ የእርስዎን የትርጉም ኢላማ ቋንቋ ይከተላል</string>
+  <string name="morphe_music_lyrics_text_size_title">የጽሑፍ መጠን እና ቀለም</string>
+  <string name="morphe_music_lyrics_text_size_summary">የግጥም ጽሑፍ መጠን እና ቀለም</string>
+  <string name="morphe_music_lyrics_text_size_section_label">የጽሑፍ መጠን</string>
+  <string name="morphe_music_lyrics_offset_ms_title">አጠቃላይ የጊዜ ልዩነት</string>
+  <string name="morphe_music_lyrics_offset_ms_summary">የተቀናጁ ግጥሞች የሙዚቃውን ማጫወት ይከተላሉ። ካልተጣጣሙ፣ የጊዜ ልዩነቱን ያስተካክሉ። የተቀናጁ ግጥሞችን ወደ ፊት ወይም ወደ ኋላ ያንሸራሽሩ። ግጥሞቹ ከዘፈኑ ቀድመው የሚመጡ ከሆነ አዎንታዊ ዋጋ ይጠቀሙ</string>
+  <string name="morphe_music_lyrics_offset_slider_hint">"ጊዜያዊ መሸጋገሪያን ለማስተካከል አግድም ይሳቡ
+የSponsorBlock ክፍልን ለመቅዳት ከታች ሁለት ጊዜ ይጫኑ"</string>
+  <string name="morphe_music_lyrics_sb_matching_title">ለግጥሞች ልዩነት የSponsorBlock ክፍሎችን ይጠቀሙ</string>
+  <string name="morphe_music_lyrics_sb_matching_summary">SponsorBlock በሚዘለላቸው ክፍሎች ሳይጨምር አዛምድ እና ግጥሞቹን ወደ ተለቀቀው ኦዲዮ አንቀሳቅስ። \'ጠፋ\' SponsorBlock-ን ሙሉ በሙሉ ችላ ይላል</string>
+  <string name="morphe_music_lyrics_sb_no_video">ይህ ትራክ ለማስገባት ምንም የቪዲዮ መለያ የለውም</string>
+  <!-- Shown under the lyrics. The placeholder is a service name such as LRCLIB. -->
+  <string name="morphe_music_lyrics_source_label">ምንጭ፦ %s</string>
+  <string name="morphe_music_lyrics_contribute_credit">ይህን LRC ለማስቀመጥ የቅጂውን ቁልፍ ረዘም አድርገው ይጫኑት፤ የጊዜ ስሌቱን አስተካክለው ለማህበረሰቡ አቅራቢዎች ማጋራት ከቻሉ እናመሰግናለን</string>
+  <string name="morphe_music_lyrics_translated_by_google">በ Google ተተረጎመ</string>
+  <string name="morphe_music_lyrics_romanized_by_google">በ Google ወደ ሮማይዝ ተቀየረ</string>
+  <string name="morphe_music_lyrics_translated_by_ai">በ %s ተተርጉሟል</string>
+  <string name="morphe_music_lyrics_romanized_by">በ%s ሮማናይዝ የተደረገ</string>
+  <string name="morphe_music_lyrics_with_ruby_provider">%1$s (ከ%2$s ጋር)</string>
+  <!-- Tappable label under the lyrics that turns the translation on. -->
+  <string name="morphe_music_lyrics_translate_hide">ተተረጎመ</string>
+  <string name="morphe_music_lyrics_romanize_language_title">የሮማናይዜሽን ወይም የትራንስሊትሬሽን ቋንቋ</string>
+  <string name="morphe_music_lyrics_translation_target_language">"የትርጉም ኢላማ ቋንቋ፦
+%s"</string>
+  <string name="morphe_music_lyrics_romanization_target_language">"የሮማናይዜሽን ወይም የትራንስሊተሬሽን ኢላማ ቋንቋ፦
+%s"</string>
+  <string name="morphe_music_lyrics_translate_failed">ግጥሞቹን መተርጎም አልተቻለም</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">ግጥሞቹን መተርጎም አልተቻለም፦ %s</string>
+  <string name="morphe_music_lyrics_romanize_hide">ሮማይዝ ተደርጓል</string>
+  <string name="morphe_romanize_language_DEFAULT">ራስ-ሰር</string>
+  <string name="morphe_music_lyrics_romanizing">ወደ ሮማይዝ እየተቀየረ ነው…</string>
+  <string name="morphe_music_lyrics_romanize_failed">ግጥሞቹን ወደ ላቲን ፊደላት መቀየር አልተቻለም</string>
+  <string name="morphe_music_lyrics_romanize_language_none">የለም</string>
+  <string name="morphe_music_lyrics_ruby_language_title">የሩቢ ኢላማ</string>
+  <string name="morphe_music_lyrics_ruby_language_ai_hint">ከፊደላት በላይ የፉሪጋና ወይም የአጠራር መመሪያ እንዲኖር የትኛው ቋንቋ መሆን እንዳለበት ይምረጡ</string>
+  <string name="morphe_music_lyrics_romanize_only">ሮማናይዝ አድርገው ብቻ</string>
+  <string name="morphe_music_lyrics_dual_only">ሁለገብ ሁነታ</string>
+  <string name="morphe_music_lyrics_copied">ወደ ክሊፕቦርድ ተቀድቷል</string>
+  <string name="morphe_music_lyrics_current">አሁን ያለ</string>
+  <string name="morphe_music_lyrics_refreshing">እየታደሰ ነው</string>
+  <string name="morphe_music_lyrics_refreshed">ታድሷል</string>
+  <string name="morphe_music_lyrics_transcribe_key_title">QuickLRC API ቁልፍ</string>
+  <string name="morphe_music_lyrics_transcribe_key_summary">QuickLRC ለወቅታዊው ትራክ ግጥሞችን ይጽፋል ወይም የጊዜ ቅንጅት ያደርጋል</string>
+  <string name="morphe_music_lyrics_transcribe_key_set_summary">የQuickLRC ቁልፍ ተቀምጧል። በግጥም ፍለጋው ዲያሎግ ውስጥ ያለውን የቅንጅት ቁልፍ፣ ወይም ትራኩ ግጥም በሌለውበት ጊዜ የሚመጣውን የፓነል ማሳሰቢያ ይጠቀሙ</string>
+  <string name="morphe_music_lyrics_transcribe_key_saved">QuickLRC API ቁልፍ ተቀምጧል</string>
+  <string name="morphe_music_lyrics_transcribe_key_rejected">QuickLRC ያንን ቁልፍ አልተቀበለውም</string>
+  <string name="morphe_music_lyrics_transcribe_key_cleared">የQuickLRC API ቁልፍ ተሰርዟል</string>
+  <string name="morphe_music_lyrics_transcribe_key_dialog_instruction">QuickLRC ግጥም ለሌላቸው ትራኮች በክሬዲት ክፍያ ግጥሞችን ያቀናጃል ወይም ከትራኩ ይጽፋል። ቁልፍ ከተቀመጠ፣ ግጥም የሌላቸው ትራኮች የጽሁፍ ግልባጭ ያቀርባሉ እንዲሁም የፍለጋ ዲያሎጉ የቅንጅት ቁልፍ ያገኛል</string>
+  <string name="morphe_music_lyrics_transcribe_align">የQuickLRC ማስተካከያ ይጠይቁ</string>
+  <string name="morphe_music_lyrics_transcribe_aligning">እየተስተካከለ ነው</string>
+  <string name="morphe_music_lyrics_transcribe_apply_align">ማስተካከያውን ተግብር</string>
+  <string name="morphe_music_lyrics_transcribe_prompt">የ QuickLRC ትራንስክሪፕሽን ይጠይቁ</string>
+  <string name="morphe_music_lyrics_transcribe_working">በመጻፍ ላይ</string>
+  <string name="morphe_music_lyrics_transcribe_cancelled">ትራንስክሪፕሽን ተሰርዟል</string>
+  <string name="morphe_music_lyrics_transcribe_local_unsupported">ከ YouTube የተጫወቱ ትራኮች ብቻ ነው ትራንስክሪፕሽን ሊደረላቸው የሚችለው</string>
+  <string name="morphe_music_lyrics_transcribe_no_text">የሚቀናጅ ግጥም የለም - በምትኩ እየተጻፈ ነው</string>
+  <string name="morphe_music_lyrics_transcribe_failed">QuickLRC ይህንን ትራክ ማቀናበር አልቻለም</string>
+  <string name="morphe_music_lyrics_transcribe_out_of_credits">ለዚህ ትራክ የ QuickLRC ክሬዲቶች አልቀዋል</string>
+  <string name="morphe_music_lyrics_about_summary">"የዘፈን ግጥሞች በርዕስ እና በዘፋኝ ይዛመዳሉ፣ ያልተለመዱ ሜታዳታዎች ምንም ነገር ላይያገኙ ወይም የተሳሳተ ስሪት ሊያሳዩ ይችላሉ። ስሪቶችን ለመቀየር refresh ይጠቀሙ። በ * ምልክት የተደረገላቸው አቅራቢዎች ቶከን (token) ያስፈልጋቸዋል። ሁሉም የነቁ አቅራቢዎች ሁልጊዜ በእርስዎ ቅደም ተከተል ላይጠየቁ ይችላሉ፣ ነገር ግን ምላሽ የሚሰጡት በፍጥነታቸው ላይ ተመስርቶ ነው።
+
+ግጥሞች ከ Morphe ጋር ግንኙነት በሌላቸው፣ ስፖንሰር ካልተደረጉ ወይም በ Morphe ካልጸደቁ የሶስተኛ ወገን አገልግሎቶች የሚመጡ ናቸው። እያንዳንዱ አገልግሎት እንዳለ ጥቅም ላይ ይውላል፡ ግጥሞቹ፣ ተገኝነት እና ፈቃዶቻቸው በእነዚያ አገልግሎቶች እና ፈቃድ ሰጪዎቻቸው ዘንድ ይቀራሉ፣ እና እነሱን መጠቀም የአገልግሎት ውላቸውን ሊያስገድድ ይችላል። ወደሚሠራ አገልግሎት የሚላከው እርስዎ የጠየቁት ፍለጋ ብቻ ነው - ርዕሱ፣ ዘፋኙ እና አገልግሎቱ በሚፈልግበት ጊዜ የቪዲዮ መታወቂያው (ID)። አማራጭ የ AI endpoint እና QuickLRC ትራንስክሪፕሽን የሚሰሩት እርስዎ ካስተካከሏቸው በኋላ ብቻ ነው፣ እና የግጥሙን ጽሑፍ ወይም የትራኩን የቪዲዮ URL ይቀበላሉ።"</string>
+  <string name="morphe_music_lyrics_source_advice_summary">የሚጠቀሙባቸውን አቅራቢዎች ብቻ ያብሩ፣ ወይም ነባሩን ይጠቀሙ - ተከታታይ ጥያቄዎች ትናንሽ የማህበረሰብ ግጥም ድረ-ገጾችን ሊያጨናንቁ ይችላሉ</string>
+  <string name="morphe_music_lyrics_hide_info_title">የክሬዲት መስመሩን ደብቅ</string>
+  <string name="morphe_music_lyrics_hide_info_summary">ከግጥሞቹ በታች የሚታየውን የክሬዲት መስመር ደብቅ</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics ግጥሞችን ወደ ፋይሎች ኤክስፖርት ማድረግ አይፈቅድም</string>
+  <string name="morphe_music_lyrics_swap_trans_roma_title">ትርጉም እና ሮማናይዜሽንን ቀያይር</string>
+  <string name="morphe_music_lyrics_swap_trans_roma_summary">ትርጉሙን ከግጥሞቹ በላይ ያደርጋል፤ ንባቡ እና ሮማናይዜሽኑ ከታች ይቀራሉ</string>
+  <string name="morphe_music_lyrics_alignment_mode_title">የግጥሞች አሰላለፍ</string>
+  <string name="morphe_music_lyrics_alignment_default">መደበኛ (TTMLን ይከተላል)</string>
+  <string name="morphe_music_lyrics_alignment_same_side">ሁልጊዜ በአንድ በኩል</string>
+  <string name="morphe_music_lyrics_alignment_center">ሁልጊዜ መካከለኛ</string>
+  <string name="morphe_music_lyrics_providers_keep_one">ቢያንስ አንድ አቅራቢ ክፍት መሆን አለበት</string>
+  <string name="morphe_music_lyrics_translation_provider_title">ትርጉም</string>
+  <string name="morphe_music_lyrics_romanization_provider_title">ሮማናይዜሽን ወይም ትራንስሊተሬሽን</string>
+  <string name="morphe_music_lyrics_romanization_provider_local">የመስመር ውጭ መዝገበ ቃላት</string>
+  <string name="morphe_music_lyrics_romanization_provider_rime">የRime የቃላት ዝርዝር</string>
+  <string name="morphe_music_lyrics_romanization_provider_icu">ICU ትራንስሊተሬተር</string>
+  <string name="morphe_music_lyrics_use_ai_section_title">ክፍሎችን በ AI ያግኙ</string>
+  <string name="morphe_music_lyrics_use_ai_section_summary">ይህ ጥቅም ላይ የሚውለው አቅራቢው እንደ Chorus ወይም Verse ያሉ የክፍል መለያዎችን ካላካተተ እና የእርስዎ በ OpenAI ተኳሃኝ የሆነ ሞዴል ካገኘው ብቻ ነው። ረድፉን ማስተካከል ትእዛዙን ይከፍታል</string>
+  <string name="morphe_music_lyrics_share_use_ai_title">ለማካፈያ ካርዶች AI</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">የተመረጡትን ግጥሞች ወደ ታሪክ ያጠቃልል እና ለታሪክ ካርዶች ቁልፍ አካላትን ያውጣ። ረድፉን ማስተካከል የሚጋራውን OpenAI-ተኳሃኝ endpoint እና ሁለቱን ትእዛዞቹን ያዋቅራል</string>
+  <string name="morphe_music_lyrics_ai_config_story_prompt_label">የታሪክ ትእዛዝ</string>
+  <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">የቁልፍ ቃል ትእዛዝ</string>
+  <string name="morphe_music_lyrics_ai_config_base_url_hint">የ API endpoint URL (ለምሳሌ https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)</string>
+  <string name="morphe_music_lyrics_ai_prompt_dialog_hint">ቦታ ማስያዣዎች፦ {task}፣ {language}፣ {title}፣ {artist}፣ {count}፣ {lines}። የማይታወቁት እንደተጻፉ ይቀራሉ</string>
+  <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">ቅንብሮች ተቀምጠዋል፣ ነገር ግን የ AI endpoint ገና ጥቅም ላይ ሊውል አይችልም</string>
+  <string name="morphe_music_lyrics_ai_config_toast_saved">ቅንብሮች ተቀምጠዋል</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">በ %s ቦታ ተቀምጧል</string>
+  <string name="morphe_music_lyrics_ai_config_toast_reset">ቅንብሮች ወደ መነሻው ተመልሰዋል</string>
+  <string name="morphe_music_lyrics_ai_config_status_invalid_url">መሰረታዊ URL በ http:// ወይም https:// መጀመር አለበት</string>
+  <string name="morphe_music_lyrics_ai_config_status_invalid">ቅንብሮች ያልተሟሉ ወይም በአቅራቢው ውድቅ የተደረጉ ናቸው</string>
+  <string name="morphe_music_lyrics_ai_config_status_validating">ግንኙነት እየተረጋገጠ ነው…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano በዚህ መሳሪያ ላይ አልተጫነም ወይም አይገኝም</string>
+  <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: ተገናኝቷል! (%2$s)</string>
+  <string name="morphe_music_lyrics_ai_config_status_failed_reason">ግንኙነቱ አልተሳካም፡ %s</string>
+  <string name="morphe_music_lyrics_ai_config_test_connection">ግንኙነቱን ይሞክሩ</string>
+  <string name="morphe_music_lyrics_ai_config_fetching_models">ሞዴሎች እየተፈለጉ ነው…</string>
+  <string name="morphe_music_lyrics_ai_config_fetch_models">ሞዴሎችን አምጣ</string>
+  <string name="morphe_music_lyrics_ai_config_fetch_models_success">ሞዴል ይምረጡ</string>
+  <string name="morphe_music_lyrics_ai_config_fetch_models_failed">ሞዴሎችን ማምጣት አልተቻለም። እባክዎ የAPI ቁልፉን ወይም ግንኙነቱን ያረጋግጡ።</string>
+  <string name="morphe_music_lyrics_ai_config_prompt_label">ትእዛዝ</string>
+  <string name="morphe_music_lyrics_ai_config_ruby_prompt_label">የሩቢ ፕሮምፕት (ካና)</string>
+  <string name="morphe_music_lyrics_ai_config_model_label">ሞዴል</string>
+  <string name="morphe_music_lyrics_ai_config_base_url_label">መሰረታዊ URL</string>
+  <string name="morphe_music_lyrics_ai_config_base_url_presets">የአገልግሎት ቅድመ ሁኔታዎች</string>
+  <string name="morphe_music_lyrics_ai_config_base_url_presets_title">አገልግሎት ይምረጡ</string>
+  <string name="morphe_music_lyrics_ai_config_api_token_label">የAPI ቁልፍ (አማራጭ)</string>
+  <string name="morphe_music_lyrics_ai_config_extra_body_label">ተጨማሪ የጥያቄ አካል (አማራጭ JSON)</string>
+  <string name="morphe_music_lyrics_ai_config_extra_headers_label">ተጨማሪ የጥያቄ ራስጌዎች (አማራጭ JSON)</string>
+  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">ስሞችን እና እሴቶችን በጥቅስ ምልክት ያስቀምጡ፣ ለምሳሌ {\"api-key\": \"abc\"}። / : ወይም ቁጥር የያዘ ያልተጠቀሰ እሴት ውድቅ ይደረጋል። ባዶ እሴት ራስጌውን ያስወግዳል።</string>
+  <string name="morphe_music_lyrics_ai_config_extra_body_hint">ስሞችን እና እሴቶችን በጥቅስ ምልክት ያስቀምጡ፣ ለምሳሌ {\"temperature\": 0.3}። / ወይም : የያዘ ያልተጠቀሰ እሴት ውድቅ ይደረጋል። ሞዴል እና መልእክቶች እዚህ ላይ ሊቀመጡ አይችሉም።</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">ፕሮቶኮል</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">ፕሮቶኮል ይምረጡ</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort">የምክንያታዊነት ጥረት</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">ነባሪ</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">በጣም ከፍተኛ</string>
+  <string name="morphe_music_lyrics_ai_config_deepl_key_label">የማረጋገጫ ቁልፍ (ነፃ ወይም ፕሮ)</string>
+  <string name="morphe_music_lyrics_ai_section_failed">AI ለዚህ ትራክ ክፍሎችን ማግኘት አልቻለም</string>
+  <string name="morphe_music_lyrics_ai_section_detecting">በማለየት ላይ</string>
+  <string name="morphe_music_lyrics_ai_section_apply">ክፍሎችን ተግብር</string>
+  <string name="morphe_music_lyrics_ai_section_cancelled">ፍለጋው ተሰርዟል</string>
+  <string name="morphe_music_lyrics_ai_section_no_text">ክፍሎችን ለመለየት ምንም ግጥም የለም</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - ደመቅ ያሉ ስዕላዊ ምልክቶችን አጥፋ</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - የቀጥሎቹ፣ የዘፈን ግጥሞች እና ተዛማጅ ታቦችን መልስ</string>
+  <!-- Shared YouTube Music strings -->
+  <string name="morphe_music_manage">አስተዳድር</string>
+  <string name="morphe_music_opacity_title">ግልጽነት</string>
+  <string name="morphe_music_rim_brightness_title">የዳር ብርሃን</string>
+  <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
+  <string name="morphe_music_tags">መለያዎች</string>
+  <string name="morphe_crossfade_duration_1500ms">1.5 ሰከንዶች</string>
+  <string name="morphe_crossfade_duration_150ms">150 ሚሊ ሰከንድ</string>
+  <string name="morphe_crossfade_duration_400ms">400 ሚሊ ሰከንድ</string>
+  <string name="morphe_crossfade_duration_600ms">600 ሚሊ ሰከንድ</string>
+  <string name="morphe_crossfade_duration_800ms">800 ሚሊ ሰከንድ</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">በካስት ወቅት Crossfade ማድረግ</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">ካስት በሚደረግበት ጊዜ Crossfade አይ destekምም። አሁንም ካስት ማድረግ ይችላሉ፣ ነገር ግን ካስት እስኪያቆሙ ድረስ ዘፈኖች ያለ crossfade ይቀያየራሉ።</string>
+  <string name="morphe_music_crossfade_on_seek_title">በፍለጋ ወቅት Crossfade ያድርጉ</string>
+  <string name="morphe_music_crossfade_on_seek_summary">በምትፈልጉበት ጊዜ በድንገት ከመዝለል ይልቅ ወደ አዲሱ ቦታ በስላسة ይተላለፋል</string>
+  <string name="morphe_music_crossfade_pause_fade_title">በማቆም ጊዜ ድምጽን ቀስ አድርጎ ማጥፋት</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">ሌላ መተግበሪያ ኦዲዮ ማጫወት ሲጀምር ጨምሮ፣ ከመቆሙ በፊት የድምፅ መጠንን ቀስ አድርጎ ይቀንሳል</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">የማቆም እና የመቀጠል የድምጽ ለውጥ ቆይታ</string>
+  <string name="morphe_music_crossfade_resume_fade_title">ሲቀጥል ድምጽን ቀስ አድርጎ ማሳደግ</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">ከቆመ በኋላ መልሶ በሚጫወትበት ጊዜ የድምፅ መጠንን ቀስ አድርጎ ከፍ ያደርጋል</string>
+  <string name="morphe_music_crossfade_seek_duration_title">የፍለጋ crossfade የቆይታ ጊዜ</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade ሁለት ዘፈኖችን በአንድ ጊዜ ያጫውታል፣ ነገር ግን አሁን ያለው ስትሪሚንግ ይህንን ማድረግ አይችልም። ለዚህም 'Spoof video streams' በ 'TV Simply' ክላይየን እንዲበራ ያስፈልጋል።
+
+crossfade ማብራት እነዚህን ቅንብሮች ለእርስዎ ይቀይራል። ከቅንብሩ ሲወጡ መተግበሪያው እንደገና ይጀምራል።"</string>
+  <string name="morphe_music_crossfade_setup_dialog_confirm">አብራ</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">\'Spoof video streams\' በርቶ ባለበት ወቅት የውጭ PoToken አቅራቢ (PotHelper) ጥቅም ላይ አይውልም።</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">Crossfade ያዘጋጁ</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade \'የቪዲዮ ስትሪሞችን ማስመስል\' ፓች ያስፈልገዋል። ፓቹን አጠቃልሎ መተግበሪያውን እንደገና ፓች ያድርጉት።</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_title">የተቀናጁ ቃላትን በለሰለሰ ሁኔታ አንቀሳቅስ</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_summary">እያንዳንዱ ቃል ሲዘመር በለስላሳ sweep፣ በብርሃን እና በትንሽ ከፍታ ያጎላል። ባትሪ ለመቆጠብ ወይም ዝቅተኛ አቅም ላላቸው መሳሪያዎች ለፈጣን ሙላት አጥፋው</string>
+  <!-- misc.musiclinks.openMusicLinksPatch -->
+  <!-- Name of the share target in the system share sheet. -->
+  <string name="morphe_music_open_music_links_share_label">በYouTube Music ላይ ይጫወቱ</string>
+  <string name="morphe_music_open_music_links_searching">YouTube Music ላይ በመፈለግ ላይ ነው</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">ከplaylist ውስጥ ካሉት %2$s ዘፈኖች መካከል የመጀመሪያዎቹ %1$s ብቻ ነው ሊጫወቱ የሚችሉት</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">ከ %2$s ዘፈኖች ውስጥ %1$s ተጭነዋል</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">የዘፈን ዝርዝር ተጭኗል፦ ከ %2$s ዘፈኖች ውስጥ %1$s ተገኝተዋል</string>
+  <string name="morphe_music_open_music_links_not_found">በYouTube Music ላይ አልተገኘም</string>
+  <string name="morphe_music_open_music_links_no_link">የSpotify፣ የApple Music ወይም የDeezer ሊንክ አልተገኘም</string>
+  <string name="morphe_music_background_audio_video_search_title">በጀርባ መፈለግ</string>
+  <string name="morphe_music_background_audio_video_search_summary">እያንዳንዱ ትራክ በሚጫወትበት ጊዜ ሌላውን ስሪት ይፈልጋል፣ በዚህም መቀያየር ፈጣን ይሆናል እንዲሁም በመቀያየሪያው ላይ ያለ ነጥብ የሙዚቃ ቪዲዮ መገኘቱን ያሳያል። ተጨማሪ ዳታ እና ባትሪ ይጠቀማል</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">በWi-Fi ብቻ ፈልግ</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">በጀርባ መፈለግ በሞባይል ዳታ ላይ ቆም ብሏል። መቀያየሪያውን በመንካት አሁንም መፈለግ ይቻላል</string>
+  <string name="morphe_music_audio_video_switch_versions">ስሪትን ይምረጡ</string>
+  <string name="morphe_music_audio_video_switch_search_again">እንደገና ፈልግ</string>
+  <string name="morphe_music_audio_video_switch_current_picture">የአሁኑን ቪዲዮ አሳይ</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">በአሁኑ ተራ ውስጥ ስሪቶችን መቀየር አልተቻለም</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">ብልጥ የድምፅ መጠን ቁጥጥር</string>
+  <string name="morphe_music_smart_loudness_ai_hint">ከተጫዋች ሜኑ ውስጥ ዝቅተኛ እና ከፍተኛ ድምጽ ያላቸውን ዘፈኖች የድምጽ መጠን ያመጣጥናል</string>
+  <string name="morphe_music_smart_loudness_summary">የድምጽ መጠን ግቡን ለመቀየር በጫዋቹ ሜኑ ላይ Smart loudness controlን ይጨምራል። ወደ ስፒከር በሚKስት ወይም የድምጽ መጠን ማመጣጠን ሲጠፋ ምንም ተፅእኖ የለውም</string>
+  <!-- LKFS is a unit of loudness. %s is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">የድምፅ መጠን ኢላማ</string>
+  <string name="morphe_music_smart_loudness_max_gain">ከፍተኛ ማሳደጊያ</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%s dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">ከ +3 dB በላይ መጨመር ድምፁን ሊያዛባው ይችላል። አሁን ያለው ከፍተኛው ጭማሪ +%s dB ነው</string>
+  <string name="morphe_music_smart_loudness_auto_limit">የድምፅ መዛባትን በራስ-ሰር ይቀንሱ</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">ማሳደጊያውን ወደ +2 dB ይገድባል። ያለዚህ ከዚህ በላይ ማሳደግ ማረጋገጫ ይፈልጋል</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">ዝቅተኛ ድምፅ ያላቸውን ትራኮች እስከ +%s dB ድረስ መጨመር? ከፍተኛ ድምፆች ይጨመቃሉ እና Crossfade ተደራራቢ ትራኮችን ይገድባል፣ ነገር ግን ኦዲዮው አሁንም ሊቆርጥ እና ሊዛባ ይችላል።</string>
+  <string name="morphe_music_smart_loudness_song_boost">የዘፈን ድምፅ ማሳደጊያ</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">የሲግናል አምፕሊቲዩድ እስከ ሁለት እጥፍ እንዲጨምር ያደርጋል (+6 dB)። ከፍተኛ የገይን መጠን መጠቀም በተለይም በከፍተኛ ድምፅ ያላቸው ትራኮች ላይ ክሊፒንግ ሊያስከትል ይችላል።</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">ሁሉንም ዘፈኖች በ %s%% ይጨምሩ? ከፍተኛ የገይን መጠን መጠቀም ክሊፒንግ እና የድምፅ መዛባትን ሊያስከትል ይችላል። ከፍተኛ የድምፅ መጠን የመስማት ችሎታዎን፣ ስፒከሮችን እና ሄድፎኖችን ሊጎዳ ይችላል።</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">ብልጥ ውርዶች</string>
+  <string name="morphe_music_smart_downloads_screen_summary">ብዙ ጊዜ የሚጫወቷቸውን ዘፈኖች በራስ-ሰር ያውርዱ</string>
+  <string name="morphe_music_smart_downloads_title">ብልጥ ውርዶችን ያብሩ</string>
+  <string name="morphe_music_smart_downloads_summary">ዘፈኖች ጥቂት ጊዜ ከተጫወቱ በኋላ ይወርዳሉ፣ እና መጫወት ሲያቆሙ ይወገዳሉ። እርስዎ በራስዎ ያወረዷቸው ዘፈኖች በፍጹም አይወገዱም</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">ከመውረዱ በፊት የሚጫወቱት ብዛት</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 ጊዜያት</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 ጊዜያት</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 ጊዜያት</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">ከፍተኛው የዘፈኖች ብዛት</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">ስማርት ዳውንሎድስ አውርዶ የሚያስቀምጣቸው ከፍተኛው የዘፈኖች ብዛት</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">ከፍተኛው የማከማቻ መጠን</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">የስማርት ዳውንሎድስ ዘፈኖች የሚጠቀሙት ከፍተኛው የማከማቻ መጠን</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">የማከማቻ ሁኔታ</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">ማከማቻን ቆጥብ</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">የተመጣጠነ</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">ተጨማሪ ዘፈኖችን አስቀምጥ</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">ማጽዳት</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">ራስ-ሰርብ</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">ያልተጫወቱ ዘፈኖችን በእጅ ያስወግዱ</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">ዘፈኖችን በፍጹም አያስወግዱ</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">ያልተጫወቱ ዘፈኖችን ያስወግዱ</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">ለ7 ቀናት ሳይጫወቱ ከቆዩ በኋላ</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">ለ14 ቀናት ሳይጫወቱ ከቆዩ በኋላ</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">ለ30 ቀናት ሳይጫወቱ ከቆዩ በኋላ</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">በፍጹም</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">በየጊዜው እንደገና ይጀምሩ</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">ጠፍቷል</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">በየ30 ቀኑ</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">በየ 60 ቀኑ</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Wi-Fi ብቻ</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">ዘፈኖች የሚወርዱት ያልተገደበ በሆነ የWi-Fi ኔትወርክ ላይ ብቻ ነው</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">የተወደዱ ዘፈኖችን አውርድ</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">ዘፈኖችን ሲወዱ ወዲያውኑ ይወርዳሉ</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">ባትሪው ዝቅ ሲል አቁም</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">ባትሪው ከ 15% በታች ሆኖ ቻርጅ እየተደረገ በማይሆንበት ጊዜ ዘፈኖች አይወርዱም</string>
+  <string name="morphe_music_smart_downloads_status_title">ሁኔታ</string>
+  <string name="morphe_music_smart_downloads_status_summary">የስማርት ዳውንሎድስ ዘፈኖችን እና እንቅስቃሴዎችን አሳይ</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">ጽዳት</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">ዘፈኖችን አስወግድ ወይም ጠብቅ፣ ወይም ያልተሰኩ ወይም ያልተጠበቁ ሁሉንም ዘፈኖች አስወግድ</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s ዘፈኖች - %3$s/%4$s MB - %5$s ተሰክተዋል</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music ማውረዱን መጀመር አልቻለም</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">ዘፈኖችን አሁንም ማስወገድ አይቻልም። ዘፈን ያጫውቱ ወይም የወረዱትን ፋይሎች ይክፈቱ፣ ከዚያ እንደገና ይሞክሩ</string>
+  <string name="morphe_music_smart_downloads_activity_score">ውጤት %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">የወረደ</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">በእርስዎ የተሰረዘ</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">በእርስዎ የተገለለ</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">ከመጀመሪያው ተጀመረ</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">ያልተሰኩ ወይም ጥበቃ ያልተደረገላቸውን ዘፈኖች ሁሉ አስወግዷል</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">የመጠባበቂያ ቅጂ ተመልሷል</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s ዘፈኖች ተመልሰዋል፣ %2$s በቅደም ተከተል ተቀምጠዋል</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">ከYouTube Music ዳውንሎድ ተሰርዟል</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">ለ %s ቀናት አልተጫወተም</string>
+  <string name="morphe_music_smart_downloads_reason_limits">ከፍተኛው የዘፈኖች ብዛት ወይም የማከማቻ መጠን አልፏል</string>
+  <string name="morphe_music_smart_downloads_reason_manual">በእርስዎ ተሰርዟል</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">የተወደደው ዘፈን እየወረደ ነው</string>
+  <string name="morphe_music_smart_downloads_menu_pin">ወደ ስማርት ዳውንሎድ ፒን አድርግ</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">ከስማርት ዳውንሎድ ፒን አውጣ</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">በስማርት ውርዶች ላይ ተሰክቷል</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">በስማርት ውርዶች ላይ ተሰናቅሏል</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">ስማርት ውርዶች</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s በቅደም ተከተል ውስጥ ነው</string>
+  <string name="morphe_music_smart_downloads_search_hint">ርዕስን ወይም አርቲስትን ይፈልጉ</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">ደራጅ፦ %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">ውጤት</string>
+  <string name="morphe_music_smart_downloads_sort_plays">የተጫወቱት ብዛት</string>
+  <string name="morphe_music_smart_downloads_sort_recent">የቅርብ ጊዜ</string>
+  <string name="morphe_music_smart_downloads_sort_size">መጠን</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">ዘፈኖች</string>
+  <string name="morphe_music_smart_downloads_tab_overview">አጠቃላይ እይታ</string>
+  <string name="morphe_music_smart_downloads_tab_activity">እንቅስቃሴ</string>
+  <string name="morphe_music_smart_downloads_tab_insights">ግንዛቤዎች</string>
+  <string name="morphe_music_smart_downloads_btn_backup">ባክአፕ አድርግ</string>
+  <string name="morphe_music_smart_downloads_btn_restore">ወደነበረበት መልስ</string>
+  <string name="morphe_music_smart_downloads_btn_close">ዝጋ</string>
+  <string name="morphe_music_smart_downloads_backup_saved">ባክአፑ በ %s ተቀምጧል</string>
+  <string name="morphe_music_smart_downloads_backup_failed">ባክአፑን ማስቀመጥ አልተቻለም</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s ዘፈኖች ተመልሰዋል፣ %2$s በ очередь ውስጥ ናቸው</string>
+  <string name="morphe_music_smart_downloads_restore_none">ምንም ባክአፕ አልተገኘም</string>
+  <string name="morphe_music_smart_downloads_action_pin">ፒን አድርግ</string>
+  <string name="morphe_music_smart_downloads_action_unpin">ፒን አውጣ</string>
+  <string name="morphe_music_smart_downloads_action_protect">ጠብቅ</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">ጥበቃ አውጣ</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">አሁኑኑ አውርድ</string>
+  <string name="morphe_music_smart_downloads_action_exclude">አውጣ እና አስወግድ</string>
+  <string name="morphe_music_smart_downloads_action_delete">አስወግድ</string>
+  <string name="morphe_music_smart_downloads_toast_protected">የተጠበቀ</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">ጥበቃ የሌለው</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">ቀጣዩን በማውረድ ላይ</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">ተቀናሽ</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">ተወግዷል</string>
+  <string name="morphe_music_smart_downloads_state_cached">የወረደ</string>
+  <string name="morphe_music_smart_downloads_state_downloading">በማውረድ ላይ</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s ጊዜያት ተጫውቷል</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">የተሰካ</string>
+  <string name="morphe_music_smart_downloads_tag_protected">የተጠበቀ</string>
+  <string name="morphe_music_smart_downloads_tag_liked">የተወደደ</string>
+  <string name="morphe_music_smart_downloads_overview_text">"ዘፈኖች
+- የተጫኑ: %1$s / %2$s
+- እየተጫኑ ያሉ: %3$s
+- የተሰኩ: %4$s
+- የተጠበቁ: %5$s
+- የተወደዱ: %6$s
+- ተራ የያዙ: %7$s
+- ያልተሳኩ: %8$s
+
+ማከማቻ
+- ጥቅም ላይ የዋለ (ግምት): %9$s MB
+- ከፍተኛው: %10$s MB (%11$s)
+- ቀሪ: %12$s MB
+- በስልኩ ላይ ክፍት የሆነ: %13$s MB
+- ማጽዳት: %14$s
+- የሚጽዳዱ ዘፈኖች: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">እስካሁን ምንም እንቅስቃሴ የለም</string>
+  <string name="morphe_music_smart_downloads_insights_top">በብዛት የተጫወቱ</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">በቂ ደረጃ ላይ ደርሷል</string>
+  <string name="morphe_music_smart_downloads_insights_none">ምንም</string>
+  <string name="morphe_music_smart_downloads_insights_queue">ተራ</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">ተርታው ባዶ ነው</string>
+  <string name="morphe_music_smart_downloads_clear_title">ጽዳት</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">የሚጠፉትን ዘፈኖች አሳይ</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">ዘፈኖችን አስወግድ</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">ዘፈኖችን ጠብቅ</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">ያልተሰኩ ወይም ያልተጠበቁ ሁሉንም ዘፈኖች አስወግድ</string>
+  <string name="morphe_music_smart_downloads_preview_title">ጽዳት</string>
+  <string name="morphe_music_smart_downloads_preview_empty">የሚጠፉ ዘፈኖች የሉም</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">የሚጠፉ ዘፈኖች (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">ጽዳት</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s ዘፈኖች ተወግደዋል</string>
+  <string name="morphe_music_smart_downloads_no_tracks">ስማርት ዳውንሎድ እስካሁን ምንም ዘፈኖች የሉትም</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">ዘፈኖችን አስወግድ</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">አስወግድ</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s ዘፈኖች ተወግደዋል</string>
+  <string name="morphe_music_smart_downloads_protect_title">ዘፈኖችን ጠብቅ</string>
+  <string name="morphe_music_smart_downloads_done">ተጠናቅቋል</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">ሁሉንም ዘፈኖች ላስወግድ?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">የተሰኩ እና የተጠበቁ ዘፈኖች ይቆያሉ።</string>
+  <string name="morphe_music_smart_downloads_clear_btn">አስወግድ</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">ዘፈኖች ተወግደዋል</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">ለምሳሌ የደረጃ ዕድገት ቁልፉን መደበቅ፣ ግጥሞችን ማሳየት፣ ስፖንሰር የተደረጉ ክፍሎችን ማለፍ</string>
+  <string name="morphe_settings_assistant_offtopic_note">የ YouTube Music መተግበሪያን ለማበጀት እና ለማሻሻል የሚያስችሉ ቅንብሮችን ብቻ ነው የማገኘው። \"የደረጃ ዕድገት ቁልፉን መደበቅ\" ወይም \"ግጥሞችን ማሳየት\" የሚሉትን ይሞክሩ።</string>
+  <string name="morphe_music_builtin_restricted_mode_title">የተገደበ ሁነታ</string>
+  <string name="morphe_music_builtin_restricted_mode_path">ቅንብሮች &gt; አጠቃላይ &gt; የተገደበ ሁነታ</string>
+  <string name="morphe_music_builtin_restricted_mode_does">ለአዋቂዎች ብቻ ሊሆኑ የሚችሉ ዘፈኖችን እና ቪዲዮዎችን ይደብቃል።</string>
+  <string name="morphe_music_builtin_captions_title">የግርጌ ጽሁፎች</string>
+  <string name="morphe_music_builtin_captions_path">ቅንብሮች &gt; አጠቃላይ &gt; የግርጌ ጽሁፎች</string>
+  <string name="morphe_music_builtin_captions_does">የግርጌ ጽሁፍ ምርጫዎችን ያዘጋጃል።</string>
+  <string name="morphe_music_builtin_equalizer_title">እኩላይዘር</string>
+  <string name="morphe_music_builtin_equalizer_path">ቅንብሮች &gt; መልሶ ማጫወት &gt; እኩላይዘር</string>
+  <string name="morphe_music_builtin_equalizer_does">እንደ ቤዝ እና ትረብል ያሉ የድምፅ ቅላጼዎችን ያስተካክላል።</string>
+  <string name="morphe_music_builtin_autoplay_title">ራስ-ሰር ማጫወት</string>
+  <string name="morphe_music_builtin_autoplay_path">ቅንብሮች &gt; መልሶ ማጫወት &gt; ራስ-ሰር ማጫወት</string>
+  <string name="morphe_music_builtin_autoplay_does">የመጠባበቂያ ዝርዝርዎ ሲያልቅ ተመሳሳይ ዘፈኖችን ይጨምራል።</string>
+  <string name="morphe_music_builtin_external_devices_title">ውጫዊ መሳሪያዎች ተጫውቶ እንዲጀምሩ ፍቀድ</string>
+  <string name="morphe_music_builtin_external_devices_path">ቅንብሮች &gt; ተጫዋች &gt; ውጫዊ መሳሪያዎች ተጫውቶ እንዲጀምሩ ፍቀድ</string>
+  <string name="morphe_music_builtin_external_devices_does">የመኪና ብሉቱዝ ወይም ሄድሴቶች ሙዚቃ እንዲጀምሩ ያስችላል።</string>
+  <string name="morphe_music_builtin_double_tap_seek_title">ለመፈለግ ሁለት ጊዜ ይንኩ</string>
+  <string name="morphe_music_builtin_double_tap_seek_path">ቅንብሮች &gt; ተጫዋች &gt; ለመፈለግ ሁለት ጊዜ ይንኩ</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">ሁለት ጊዜ ሲንኩ ስንት ሰከንዶች እንደሚዘል ይወስናል።</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_title">በሞባይል ኔትወርክ ላይ የድምፅ ጥራት</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_path">ቅንብሮች &gt; ዳታ ቁጠባ &gt; በሞባይል ኔትወርክ ላይ የድምፅ ጥራት</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">በሞባይል ዳታ ላይ የስትሪሚንግ ጥራትን ይወስናል።</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_title">በWi-Fi ላይ ያለው የድምፅ ጥራት</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_path">ቅንብሮች &gt; ዳታ ማዳን &gt; በWi-Fi ላይ ያለው የድምፅ ጥራት</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">በWi-Fi ላይ ያለውን የስትሪሚንግ ጥራት ያዘጋጃል።</string>
+  <string name="morphe_music_builtin_limit_mobile_data_title">የሞባይል ዳታ አጠቃቀምን ገድብ</string>
+  <string name="morphe_music_builtin_limit_mobile_data_path">ቅንብሮች &gt; ዳታ ማዳን &gt; የሞባይል ዳታ አጠቃቀምን ገድብ</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">HD ቪዲዮዎችን በWi-Fi ላይ ብቻ ስትሪም ያደርጋል።</string>
+  <string name="morphe_music_builtin_no_music_videos_title">የሙዚቃ ቪዲዮዎችን አታጫውት</string>
+  <string name="morphe_music_builtin_no_music_videos_path">ቅንብሮች &gt; ዳታ ማዳን &gt; የሙዚቃ ቪዲዮዎችን አታጫውት</string>
+  <string name="morphe_music_builtin_no_music_videos_does">ከሙዚቃ ቪዲዮዎች ይልቅ የድምፅ ብቻ ስሪቶችን ያጫውታል።</string>
+  <string name="morphe_music_builtin_no_podcast_videos_title">የፖድካስት ቪዲዮዎችን አታጫውት</string>
+  <string name="morphe_music_builtin_no_podcast_videos_path">ቅንብሮች &gt; ዳታ ማዳን &gt; የፖድካስት ቪዲዮዎችን አታጫውት</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">የፖድካስት ክፍሎችን በድምጽ ብቻ ያጫውታል።</string>
+  <string name="morphe_music_builtin_device_files_title">የመሣሪያ ፋይሎችን አሳይ</string>
+  <string name="morphe_music_builtin_device_files_path">ቅንብሮች &gt; ዳውንሎዶች እና ማከማቻ &gt; የመሣሪያ ፋይሎችን አሳይ</string>
+  <string name="morphe_music_builtin_device_files_does">በስልክዎ ላይ የተቀመጡ የድምጽ ፋይሎችን ያሳያል።</string>
+  <string name="morphe_music_builtin_download_wifi_title">በWi-Fi ብቻ አውርድ</string>
+  <string name="morphe_music_builtin_download_wifi_path">ቅንብሮች &gt; ዳውንሎዶች እና ማከማቻ &gt; በWi-Fi ብቻ አውርድ</string>
+  <string name="morphe_music_builtin_download_wifi_does">በWi-Fi ብቻ ያወርዳል።</string>
+  <string name="morphe_music_builtin_download_quality_title">የውርድ ጥራት</string>
+  <string name="morphe_music_builtin_download_quality_path">ቅንብሮች &gt; ውርዶች እና ስቶሬጅ &gt; የድምፅ ጥራት / የቪዲዮ ጥራት</string>
+  <string name="morphe_music_builtin_download_quality_does">የውርዶችን ጥራት ይወስናል።</string>
+  <string name="morphe_music_builtin_smart_downloads_title">ስማርት ውርዶች</string>
+  <string name="morphe_music_builtin_smart_downloads_path">ቅንብሮች &gt; ውርዶች እና ስቶሬጅ &gt; ስማርት ውርዶች</string>
+  <string name="morphe_music_builtin_smart_downloads_does">በቅርቡ የተጫወቱትን ዘፈኖች በራስ-ሰር ያወርዳል።</string>
+  <string name="morphe_music_builtin_notifications_title">ማሳወቂያዎች</string>
+  <string name="morphe_music_builtin_notifications_path">ቅንብሮች &gt; ማሳወቂያዎች</string>
+  <string name="morphe_music_builtin_notifications_does">YouTube Music የትኞቹን ማሳወቂያዎች እንዲልክልዎት እንደሚፈልጉ ይመርጣል።</string>
+  <string name="morphe_music_builtin_history_title">የተመለከቱት እና የፍለጋ ታሪክ</string>
+  <string name="morphe_music_builtin_history_path">ቅንብሮች &gt; ግላዊነት እና መረጃ &gt; የተመለከቱትን ታሪክ አቁም / የፍለጋ ታሪክ አቁም</string>
+  <string name="morphe_music_builtin_history_does">የተመለከቱትን ወይም የፍለጋ ታሪክዎን ያቆማል።</string>
+</resources>

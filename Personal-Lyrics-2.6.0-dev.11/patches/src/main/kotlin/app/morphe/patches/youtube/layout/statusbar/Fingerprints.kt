@@ -1,0 +1,160 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/3337
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
+package app.morphe.patches.youtube.layout.statusbar
+
+import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resourceLiteral
+import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
+
+/**
+ * Draws the top bars behind the status bar. 21.29 and older read it with a single
+ * accessor method, newer targets read it inline in every class that uses it.
+ */
+internal object EdgeToEdgeTopBarFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45400535L)
+    )
+)
+
+/**
+ * Colors the status bar like the top bar while it scrolls. Needs the edge to edge top bar.
+ * Not present in older targets.
+ */
+internal object StatusBarScrollColorFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45830993L)
+    )
+)
+
+/**
+ * Shows the view drawn behind the status bar and sets its color.
+ */
+internal object StatusBarBackgroundShowFingerprint : Fingerprint(
+    classFingerprint = Fingerprint(
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        returnType = "V",
+        parameters = listOf(),
+        filters = listOf(
+            methodCall(smali = "Landroid/view/View;->bringToFront()V"),
+            methodCall(smali = "Landroid/view/View;->getParent()Landroid/view/ViewParent;"),
+            methodCall(smali = "Landroid/view/View;->bringToFront()V")
+        )
+    ),
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("I"),
+    filters = listOf(
+        methodCall(smali = "Landroid/view/View;->setVisibility(I)V"),
+        methodCall(smali = "Landroid/view/View;->setBackgroundColor(I)V")
+    )
+)
+
+/**
+ * Maps the window insets to the insets the player is laid out with.
+ * Reads the stable insets from the window insets.
+ */
+internal object PlayerStableInsetsFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = "Landroid/graphics/Rect;",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(name = "isInMultiWindowMode"),
+        methodCall(smali = "Landroid/graphics/Rect;-><init>(IIII)V")
+    )
+)
+
+/**
+ * Pads the Shorts player with the top inset of the window, without the edge to edge top bar.
+ * The padding is set in two places, before and after the static header is looked up.
+ */
+internal object ShortsPlayerTopInsetPaddingFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        methodCall(name = "setPadding"),
+        resourceLiteral(ResourceType.ID, "reel_static_header_group"),
+        methodCall(name = "setPadding")
+    )
+)
+
+/**
+ * Applies the system UI visibility to the window. With the edge to edge top bar, the views laid out
+ * with the window insets are then told to lay out again, by sending true to a subject they observe.
+ * Without it, only the window insets are updated.
+ */
+internal object SystemUiVisibilityChangedFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(smali = "Landroid/view/View;->setSystemUiVisibility(I)V"),
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(1)),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Ljava/lang/Object;"),
+            returnType = "V",
+            location = MatchAfterWithin(2)
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf(),
+            returnType = "V",
+            location = MatchAfterWithin(1)
+        ),
+        opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Sends a copy of the system window insets to the views that lay out below the status bar,
+ * together with the view the insets are read from.
+ */
+internal object SystemWindowInsetsChangedFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(smali = "Landroid/graphics/Rect;-><init>(Landroid/graphics/Rect;)V"),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/view/View;",
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Insets handed to the views of the edge to edge layout: system window insets,
+ * display cutout, mandatory system gesture insets and stable insets.
+ */
+internal object WindowInsetsConstructorFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
+    returnType = "V",
+    parameters = listOf("Landroid/graphics/Rect;", "L", "Landroid/graphics/Rect;", "Landroid/graphics/Rect;", "Z"),
+    filters = listOf(
+        string("Null mandatorySystemGestureInsets")
+    )
+)

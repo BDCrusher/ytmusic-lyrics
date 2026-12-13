@@ -1,0 +1,84 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
+package app.morphe.patches.shared.misc.audio.drc
+
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.PatchDefinition
+import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
+import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+
+private const val EXTENSION_CLASS = "Lapp/morphe/extension/shared/patches/DisableDRCAudioPatch;"
+
+internal fun disableDRCAudioPatch(
+    block: PatchDefinition.() -> Unit,
+    preferenceScreen: BasePreferenceScreen.PreferenceContainer,
+    useLegacyNormalizationFlag: PatchDefinition.() -> Boolean,
+    useNormalizationFlag: PatchDefinition.() -> Boolean
+) = patch(
+    name = "Disable DRC audio",
+    description = "Adds options to disable DRC (Dynamic Range Compression) audio and loudness normalization."
+) {
+
+    block()
+
+    execute {
+        preferenceScreen.addPreferences(
+            SwitchPreference("morphe_disable_drc_audio_stream", summary = true),
+            SwitchPreference("morphe_disable_loudness_normalization", summary = true)
+        )
+
+        // Audio formats can have a DRC version, which the player plays if DRC audio is enabled.
+        // Media requests also include the preference. Both get it from the same method,
+        // which all the places that create the request preferences call.
+        PlaybackAgnosticUserPreferencesFingerprint.matchAll().first()
+            .instructionMatches.first().getMethodCalled().apply {
+                addInstructions(
+                    0,
+                    """
+                        invoke-static { }, $EXTENSION_CLASS->disableDrcAudio()Z
+                        move-result t0
+                        if-eqz t0, :drc_audio_enabled
+                        const/4 t0, 0x0
+                        return t0
+                        :drc_audio_enabled
+                        nop
+                    """
+                )
+            }
+
+        // Nullifying the first parameter/check will disable the normalization.
+        fun normalizationSmali(register: String) =
+            """
+                invoke-static { }, $EXTENSION_CLASS->disableLoudnessNormalization()Z
+                move-result t0
+                if-eqz t0, :loudness_normalization_enabled
+                const/16 $register, 0x0
+                :loudness_normalization_enabled
+                nop
+            """
+
+        if (useNormalizationFlag()) {
+            VolumeNormalizationConfigFingerprint.method.addInstructions(
+                0,
+                normalizationSmali("p1")
+            )
+        } else if (useLegacyNormalizationFlag()) {
+            VolumeNormalizationConfigLegacyFingerprint.apply {
+                method.apply {
+                    val index = instructionMatches[3].index
+                    val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                    addInstructions(index, normalizationSmali("v$register"))
+                }
+            }
+        }
+    }
+}

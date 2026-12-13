@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared with YouTube and YT Music -->
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+        <string name="summary_key">First \'item\' text\nSecond \"item\" text</string>
+
+    Good:
+        <string name="summary_key">"First 'item' text
+Second \"item\" text"</string>
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- layout.theme.splashAnimationPatch -->
+  <string name="morphe_splash_screen_style_title">Ishga tushirish animatsiyasi</string>
+  <string name="morphe_splash_screen_style_ai_hint">Ilova ishga tushayotganda ko\'rsatiladigan animatsiyali logotip</string>
+  <string name="morphe_splash_screen_style_entry_1">O\'chirilgan</string>
+  <string name="morphe_splash_screen_style_entry_2">Rang</string>
+  <string name="morphe_splash_screen_style_entry_3">Morphe rangli</string>
+  <string name="morphe_splash_screen_style_entry_4">Monoxrom</string>
+  <string name="morphe_splash_screen_style_entry_5">Morphe monoxrom</string>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">Sozlashni tugatish uchun qayta ishga tushirish</string>
+  <!-- layout.branding.baseCustomBrandingPatch -->
+  <string name="morphe_custom_branding_name_title">Ilova nomi</string>
+  <string name="morphe_custom_branding_name_ai_hint">Launcherda ilova belgisining ostida ko\'rsatiladigan nom</string>
+  <!-- layout.theme.baseThemePatch -->
+  <string name="morphe_theme_color_dark_title">Qorong\'i mavzu foni</string>
+  <string name="morphe_theme_color_dark_entry_2">Sof qora</string>
+  <string name="morphe_theme_color_dark_entry_3">Material You (Sof qora)</string>
+  <string name="morphe_theme_color_dark_entry_9">Klassik YouTube</string>
+  <string name="morphe_theme_color_dark_entry_10">To\'q pushti</string>
+  <string name="morphe_theme_color_dark_entry_11">To\'q ko\'k</string>
+  <string name="morphe_theme_color_dark_entry_12">To\'q yashil</string>
+  <string name="morphe_theme_color_dark_entry_13">To\'q sariq</string>
+  <string name="morphe_theme_color_dark_entry_14">To\'q to\'q sariq</string>
+  <string name="morphe_theme_color_dark_entry_15">To\'q qizil</string>
+  <string name="morphe_theme_color_dark_custom_title">Maxsus qorong\'u fon</string>
+  <string name="morphe_theme_color_dark_custom_summary">Qorong\'u mavzu fon rangini sozlang</string>
+  <string name="morphe_theme_color_entry_1">App standarti</string>
+  <string name="morphe_theme_color_entry_4">Material You (Neytral)</string>
+  <string name="morphe_theme_color_entry_5">Material You (Asosiy)</string>
+  <string name="morphe_theme_color_entry_6">Material You (Yordamchi)</string>
+  <string name="morphe_theme_color_entry_7">Material You (Uchinchi darajali)</string>
+  <string name="morphe_theme_color_custom_entry">Maxsus</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">Yuklab olishlar</string>
+  <string name="morphe_download_mode_title">Yuklab olish rejimi</string>
+  <string name="morphe_download_mode_entry_default">Standart</string>
+  <string name="morphe_download_mode_entry_in_app">Ilova ichida yuklab olish</string>
+  <string name="morphe_download_mode_entry_external">Tashqi yuklovchi</string>
+  <string name="morphe_download_mode_entry_export">Hujjatlarga eksport qilish</string>
+  <string name="morphe_export_video_download_quality">Sifat</string>
+  <string name="morphe_export_video_download_format">Format</string>
+  <string name="morphe_export_video_download_audio_language">Audio tili</string>
+  <string name="morphe_export_video_download_audio_only">Faqat audio</string>
+  <string name="morphe_export_video_download_button">Yuklab olish</string>
+  <string name="morphe_external_downloader_name_title">Yuklab olish paketi nomi</string>
+  <string name="morphe_external_downloader_name_summary">O\'rnatilgan tashqi yuklab olish ilovangizning paket nomi</string>
+  <string name="morphe_external_downloader_other_item_hint">Paket nomini kiriting</string>
+  <string name="morphe_external_downloader_other_item">Boshqa</string>
+  <string name="morphe_external_downloader_not_found_title">Ilova o\'rnatilmagan</string>
+  <string name="morphe_external_downloader_not_installed_warning">%s o\'rnatilmagan. Iltimos, uni o\'rnating</string>
+  <string name="morphe_external_downloader_package_not_found_warning">"Paket nomi bilan o'rnatilgan ilovani topolmadi: %s
+
+Paket nomi to'g'ri ekanligini va ilova o'rnatilganligini tekshiring"</string>
+  <string name="morphe_external_downloader_empty_warning">Paket nomi bo\'sh bo\'lishi mumkin emas</string>
+  <string name="morphe_export_download_folder_dialog_title">Eksport papkasi</string>
+  <string name="morphe_export_download_folder_change">Papkani o\'zgartirish</string>
+  <string name="morphe_export_download_folder_changed">Eksport papkasi o\'zgartirildi</string>
+  <string name="morphe_export_download_folder_reset">Eksport papkasi tiklandi</string>
+  <string name="morphe_export_download_folder_missing">%s eksport papkasini topib bo\'lmadi</string>
+  <string name="morphe_export_download_flyout_title">Qurilmaga eksport qilish</string>
+  <string name="morphe_export_download_canceled">Eksport bekor qilindi</string>
+  <string name="morphe_offline_video_quality_1440p">Quad HD (1440p)</string>
+  <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
+  <string name="morphe_custom_branding_name_entry_5">Maxsus</string>
+  <string name="morphe_custom_branding_icon_entry_1">Asl</string>
+  <string name="morphe_custom_branding_icon_entry_2">Morphe qora</string>
+  <string name="morphe_custom_branding_icon_entry_3">Morphe quyuq</string>
+  <string name="morphe_custom_branding_icon_entry_4">Morphe yengil</string>
+  <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
+  <string name="morphe_custom_branding_icon_entry_5">Morphe play yorug‘</string>
+  <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
+  <string name="morphe_custom_branding_icon_entry_6">Morphe play qora</string>
+  <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
+  <string name="morphe_custom_branding_icon_entry_7">Maxsus</string>
+  <string name="morphe_custom_branding_icon_user_dialog_message">"Bu ilovalar ishga tushiruvchisida ko'rsatilgan belgini o'zgartiradi.
+
+Ushbu sozlama quyidagi joylarda belgini o'zgartirmaydi:
+• Qurilma tizim sozlamalari ilovalar ro'yxati
+• Ba'zi push-bildirishnomalar
+• \"Buning yordamida ochish\" ilova tanlagichi
+• Android Auto belgisi
+
+Belgini hamma joyda o'zgartirish uchun, patchni qayta bajaring va \"Ilova belgisi\" patch variantini o'zgartiring"</string>
+  <string name="morphe_custom_branding_notification_icon_title">Bildirishnoma belgisi</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Holat satri va bildirishnomalardagi kichik belgi</string>
+  <string name="morphe_custom_branding_notification_icon_entry_1">Ilova belgisi</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe bildirishnomasi</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_message">Tomosha tarixingiz saqlanmayapti.&lt;br&gt;&lt;br&gt;Bu katta ehtimol bilan DNS reklama blokirovkasi yoki tarmoq proksisi tufayli yuzaga kelgan.&lt;br&gt;&lt;br&gt;Buni tuzatish uchun &lt;b&gt;s.youtube.com&lt;/b&gt; manzilini oq ro\'yxatga qo\'shing yoki barcha DNS blokirovkachi va proksilarni o\'chiring</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">Video oqimlarini soxtalashtirish</string>
+  <string name="morphe_spoof_video_streams_screen_summary">Ijro muammolarini oldini olish uchun mijoz soxtalashtirishini sozlang</string>
+  <string name="morphe_spoof_video_streams_summary">"Mos video oqimini so'rash orqali ko'p foydalanuvchilar uchun ijro muammolarini tuzatadi
+
+Agar siz YouTube Premium foydalanuvchisi bo'lsangiz, ushbu sozlash talab qilinmasligi mumkin"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Ijro etilmaydigan, yuklanishda qolgan yoki xatolik/\"kontent mavjud emas\" xabarini ko\'rsatadigan videolarni tuzatadi</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">Klient oqimlari topilmadi</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Standart mijoz ishlamayapti</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s ketma-ket bir necha marta ishlamadi, ammo %2$s ishladi.
+
+%2$s ni standart mijoz qilishni xohlaysizmi?"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">Almashtirish</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">Ushbu sozlamani o\'chirish ijro bilan bog\'liq muammolarga olib kelishi mumkin</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView o\"chirilgan yoki o\"rnatilmagan.
+
+Videoni ijro etish uchun Android System WebView kerak. Uni yoqing va eng so\"nggi versiyagacha yangilang.
+
+Android System WebView’ni ochish uchun OK tugmasini bosing."</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView versiyasi eskirgan (%s versiya).
+
+Android System WebView eng so\"nggi versiyaga yangilanguniga qadar videoni ijro etishda xatoliklar yuz berishi mumkin.
+
+Android System WebView’ni ochish uchun OK tugmasini bosing."</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView o\"rnatilmagan. Videoni ijro etishni tuzatish uchun uni o\"rnating</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Agar mijozlar topilmasa: Android VR ga kirish imkoniyatini sinab ko‘ring</string>
+  <string name="morphe_spoof_video_streams_client_type_title">Standart mijoz</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS dan foydalanish</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">Deobfuskatsiya uchun yt-dlp-ejs (WebView) o\'rniga QuackJS dan foydalanish</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript dvigatelining skriptletlari</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"WebView (V8) JavaScript dvigatelida, pleyer JavaScript-i yuklanishidan oldin ishlaydigan JavaScript kodi
+
+Dvigatel faqat buni talab qiladigan mijozlarning video oqimlarini deobfuskatsiya qiladi"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript dvigateli skriptletlari ishlamadi: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Veb-sayt sahifasi skriptletlari</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Web va Mobil Web mijozlari striming sessiyasini olish uchun ochgan veb-sayt sahifasida, sahifa yuklanishni boshlaganda ishga tushadigan JavaScript kodi
+
+Xatolik ushbu mijozlarning video striminglarini to'xtatishi mumkin"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Har bir sahifada, sahifa yuklanishni boshlaganda, sahifa pleyeridan oldin bir marta ishga tushadi
+// Xatolik bildirishnoma ko'rinishida ko'rsatiladi. O'zgarishdan so'ng ilovani qayta ishga tushiring
+
+// Sahifa pleyeri uni o'qishidan oldin qiymatni belgilang
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Sahifa funksiyasini, masalan, uning tarmoq so'rovlarini o'rab oling
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Sahifa o'qiydigan ma'lumotlarni o'zgartiring
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Sahifa yuklangandan so'ng kodni ishga tushiring. console.error debug logida ko'rsatiladi
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Veb-sayt sahifasi skriptletlari ishlamadi: %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\"ga kirish</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' alohida tizimga kirishni talab qiladi. Davom etish uchun bu yerni bosing</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Hozirda \'Android VR\' tizimiga kirilgan</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Ushbu funksiyadan foydalanish uchun \'Standart mijoz\'ni \'Android VR\'ga o\'zgartiring</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE tomonidan boshqariladi
+
+Eski tizimga kirish oqimidan foydalanish uchun 'Google ilovalariga kirish' funksiyasini o'chiring"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\' tizimiga kiring</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'ga kirish ba'zi foydalanuvchilar uchun ijro muammolarini bartaraf etishi mumkin
+
+Kirish uchun quyidagidan davom eting"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Chiqib ketish</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Ko‘rsatmalar</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Faollashtirish kodi: %s
+
+1. Quyidagi 'Veb-saytni ochish' tugmasini bosib, 'Connect a device' veb-saytini oching
+2. Yuqorida ko'rsatilgan faollashtirish kodini nusxalab joylashtiring (yoki qo'lda kiriting)
+3. So'ralsa, Google hisobingizga kiring. Bir nechta hisobingiz bo'lsa, ushbu YouTube hisobini tanlang
+4. 'YouTube VR ga ruxsat berish' tugmasini bosing
+5. 'Qurilma ulandi' xabari paydo bo'lgandan so'ng ushbu ilovaga qayting"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">Faollashtirish kodini yaratishda xatolik</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">Tasdiqlash tokenini yaratishda xatolik</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Muammosiz kirish amalga oshirildi</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Kimlik tasdiqlanishi saqlab qolindi
+
+• Morphe sozlamalaringiz Android VR kimlik tasdiqlanishini import yoki eksport qilmaydi
+• Agar ushbu ilovadan 6 oy davomida foydalanilmasa, Google ushbu kimlik tasdiqlanishini olib tashlaydi
+• Google parolingizni o'zgartirsangiz yoki ushbu qurilmani Google sozlamalaridan olib tashlasangiz, qayta kirishingiz kerak"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Veb-tizimga kirish</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Ixtiyoriy: videolarni o\"z hisobingiz orqali ko\"rish uchun YouTube veb-saytiga kiring. Davom etish uchun bu yerni bosing</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Hozirda YouTube veb-saytiga kirilgan</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Ushbu funksiyadan foydalanish uchun \'Standart mijoz\'ni Veb-mijozga o\'zgartiring</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">YouTube veb-saytiga tizimga kiring</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Veb-mijozlar videolarni YouTube veb-saytida tizimga kirmagan holda yoki tizimga kirgan holda ijro etadi
+
+• Tizimga kirgan holda, hisob talab qiladigan videolarni, masalan, yosh cheklovi mavjud videolarni ijro etish mumkin
+• Google tizimga kirish sahifasi ushbu ilovada ochiladi
+• Tizimga kirish faqat siz ijro etadigan videolarni olish uchun ishlatiladi
+• Tizimga kirish ma'lumotlari faqat ushbu qurilmada saqlanadi
+• Tanlangan standart mijoz uchun har bir veb-mijozning o'z tizimga kirish ma'lumotlari mavjud
+
+Tizimga kirish uchun quyida davom etish tugmasini bosing"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Kirish saqlandi
+
+• Morphe sozlamalari YouTube veb-saytiga kirish ma'lumotlarini import qilmaydi/eksport qilmaydi
+• Agar Google kirish seansini yakunlasa, qaytadan kirguningizcha videolar tizimga kirmagan holda ijro etiladi
+• Tizimdan chiqish ushbu qurilmani YouTube veb-saytidan ham chiqaradi"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Veb-kirish muddati tugadi, qaytadan kirishga harakat qilib ko\'ring</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">YouTube veb-saytidan chiqildi</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\"Android System WebView\" mavjud emas. Tizimga kirish uchun uni o\"rnating yoki yoqing</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2 vaqtinchalik mavjud emas (API vaqti tugadi)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">\"Android VR\" tizimiga kirish muddati tugadi, VR’ga qaytadan kirishga harakat qiling</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2 vaqtincha mavjud emas (status %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2 vaqtinchalik mavjud emas</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">VR ga kirishning iloji yo‘q, veb-sayt kimlik tasdiqlanishiga ruxsat berilmagan</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">VR ga kirishning iloji yo‘q: %s</string>
+  <string name="morphe_oauth2_toast_reset">\"Android VR\" tizimidan chiqildi</string>
+  <string name="morphe_oauth2_toast_invalid">Yaroqsiz VR kirish tokeni, VR ga yana kirishni sinab ko‘ring</string>
+  <!-- misc.medianotification.mediaNotificationControlsPatch -->
+  <string name="morphe_notification_media_screen_title">Bildirishnoma media boshqaruvlari</string>
+  <string name="morphe_notification_media_screen_summary">Blokirovka ekranida va bildirishnomalar panelida ko\'rsatiladigan ijro boshqaruvlarini sozlang</string>
+  <string name="morphe_hide_notification_media_prev_next_summary">Media bildirishnoma, blokirovka ekrani va quloqchin boshqaruvlarida Oldingi va Keyingi tugmalarini yashiradi</string>
+  <string name="morphe_disable_notification_media_seekbar_title">Seekbarni o\'chirish</string>
+  <string name="morphe_disable_notification_media_seekbar_summary">Blokirovka ekrani va bildirishnomalar panelida seekbarni surishni cheklaydi</string>
+  <string name="morphe_seek_notification_media_prev_next_title">Oldingi &amp; Keyingi tugmalari bilan qidirish</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Bildirishnoma va bloklangan ekran tugmalarini trekni o\'zgartirish o\'rniga oldinga va orqaga o\'tkazishga sozlaydi</string>
+  <string name="morphe_seek_notification_media_prev_next_summary">Media bildirishnomasi, bloklangan ekran va quloqchinlar uchun boshqaruvni videolarni o\'zgartirish o\'rniga qidirishga o\'zgartiradi</string>
+  <string name="morphe_seek_notification_media_rewind_length_title">Orqaga qaytarish uzunligi</string>
+  <string name="morphe_seek_notification_media_rewind_length_summary">\"Oldingi\" tugmasi bilan orqaga qaytarish soniyalari</string>
+  <string name="morphe_seek_notification_media_fast_forward_length_title">Oldinga tezlashtirish davomiyligi</string>
+  <string name="morphe_seek_notification_media_fast_forward_length_summary">\"Keyingi\" tugmasi bilan oldinga tezlashtirish soniyalari</string>
+  <string name="morphe_seek_notification_media_length_invalid">Qidiruv davomiyligi 1 va %s soniya oralig\'ida bo\'lishi kerak. Standart qiymat ishlatilmoqda</string>
+  <!-- misc.quic.disableQUICProtocolPatch -->
+  <string name="morphe_disable_quic_protocol_title">QUIC protokolini o‘chirish</string>
+  <!-- video.quality.prioritizeVideoQualityPatch -->
+  <string name="morphe_prioritize_video_quality_title">Video sifatiga ustunlik berish</string>
+  <string name="morphe_prioritize_video_quality_summary">Kodek samaradorligidan ko\'ra mavjud bo\'lgan eng yuqori video sifatiga ustunlik beradi</string>
+  <string name="morphe_prioritize_video_quality_dialog">Agar ushbu sozlama o\'chirilgan bo\'lsa, eski videolarda video sifati variantlari ko\'rinmasligi mumkin</string>
+  <!-- misc.audio.drc.disableDRCAudioPatch  -->
+  <string name="morphe_disable_drc_audio_stream_title">DRC audio-ni o\'chirish</string>
+  <string name="morphe_disable_drc_audio_stream_summary">Siqilgan dinamik diapazonli versiya o\'rniga asl audio ijro etiladi</string>
+  <string name="morphe_disable_loudness_normalization_title">Balandlik normalizatsiyasini o\'chirish</string>
+  <string name="morphe_disable_loudness_normalization_summary">Baland audio standart darajagacha pasaytirilmasdan, asl balandlikda ijro etiladi</string>
+  <!-- misc.audio.tracks.forceOriginalAudioPatch -->
+  <string name="morphe_force_original_audio_title">Asl audio tilini majburlash</string>
+  <string name="morphe_force_original_audio_summary">Doimo videoning asl tovush yo‘lagini dublyaj qilingan versiyasi o‘rniga ijro etadi</string>
+  <!-- misc.audio.silence.skipSilencePatch -->
+  <string name="morphe_skip_silence_title">Jimlikni tashlab o\'tish</string>
+  <string name="morphe_skip_silence_ai_hint">Ovoz yo\'q jim qismlarni tashlab o\'tish</string>
+  <string name="morphe_skip_silence_summary">Video audiosidagi jim tanaffuslarni avtomatik ravishda tashlab o\'tadi</string>
+  <string name="morphe_skip_silence_minimum_pause_title">Minimal tanaffus uzunligi</string>
+  <string name="morphe_skip_silence_minimum_pause_summary">Faqat kamida shu uzunlikdagi tanaffuslar qisqartiriladi. Keyingi video boshlanganda kuchga kiradi</string>
+  <!-- misc.videoeffects.videoEffectsPatch -->
+  <string name="morphe_video_effect_title">Video effekt</string>
+  <string name="morphe_video_effect_entry_none">O\'chiq</string>
+  <string name="morphe_video_effects_custom_title">Video effektlarni tahrirlash</string>
+  <string name="morphe_video_effects_custom_summary">Video effektlarni o\'zgartiring, qayta nomlang, o\'chiring yoki qo\'shing. Effektlar shader kodi hisoblanadi, shuning uchun AI chatbot yangilarini yozishi mumkin</string>
+  <string name="morphe_video_effects_custom_empty">Video effektlar yo\'q. Effekt yaratish uchun Effekt qo\'shish tugmasini bosing.</string>
+  <string name="morphe_video_effects_custom_add">Effekt qo\'shish</string>
+  <string name="morphe_video_effects_custom_restore">Standart sozlamalarni tiklash</string>
+  <string name="morphe_video_effects_custom_add_title">Yangi effekt</string>
+  <string name="morphe_video_effects_custom_edit_title">Effektni tahrirlash</string>
+  <string name="morphe_video_effects_custom_name_empty">Effekt uchun nom kiriting</string>
+  <string name="morphe_video_effects_custom_name_exists">Bunday nomli effekt allaqachon mavjud</string>
+  <string name="morphe_video_effects_custom_error_title">Effektda xatolik mavjud</string>
+  <string name="morphe_video_effects_custom_error_message">"Kod tuzatilguncha videolar effektsiz ko'rsatiladi. Ushbu xatolikni kodni yozgan AIga taqdim eting:
+
+%s"</string>
+  <string name="morphe_video_effects_custom_cut_off_message">"Kod funksiya yoki izoh ichida tugagan, shuning uchun u nushalanganda yoki joylashtirilganda qirqilib ketgan bo\"lishi mumkin. Joylashtirilgan matn %s belgidan keyin qirqilishi mumkin.
+
+AI
+dan qisqaroq kod so\"rang yoki kodni qismlarga bo\"lib joylashtiring."</string>
+  <string name="morphe_video_effects_custom_copy_error">Nusxalashda xatolik</string>
+  <string name="morphe_video_effects_custom_save_anyway">Baribir saqlash</string>
+  <string name="morphe_video_effects_custom_delete_title">Effektni o\'chirish?</string>
+  <string name="morphe_video_effects_custom_delete_message">%s o\'chiriladi.</string>
+  <!-- misc.proxy.networkProxyPatch -->
+  <string name="morphe_proxy_screen_title">Tarmoq proksisi</string>
+  <string name="morphe_proxy_screen_summary">Proksi orqali qo‘llab-quvvatlanadigan tarmoq so‘rovlarini yo‘naltirish</string>
+  <string name="morphe_proxy_enabled_title">Proksini yoqish</string>
+  <string name="morphe_proxy_enabled_summary">Qo\'llab-quvvatlanadigan tarmoq so\'rovlarini sozlangan HTTP yoki HTTPS proksi orqali yo\'naltiradi</string>
+  <string name="morphe_proxy_host_title">Proksi mezboni</string>
+  <string name="morphe_proxy_host_summary">Proksi serverining domeni yoki IP-manzili</string>
+  <string name="morphe_proxy_port_title">Proksi porti</string>
+  <string name="morphe_proxy_port_summary">Proksi serverining porti</string>
+  <string name="morphe_proxy_https_title">HTTPS proksidan foydalanish</string>
+  <string name="morphe_proxy_https_summary">HTTP emas, HTTPS orqali proksi serveriga ulanish</string>
+  <string name="morphe_proxy_auth_enabled_title">Proksi autentifikatsiyasi</string>
+  <string name="morphe_proxy_auth_enabled_summary">Proksi so‘rovlari bilan Basic autentifikatsiyasini yuborish</string>
+  <string name="morphe_proxy_auth_username_title">Proksi foydalanuvchi nomi</string>
+  <string name="morphe_proxy_auth_username_summary">Basic proksi autentifikatsiyasi uchun foydalanuvchi nomi</string>
+  <string name="morphe_proxy_auth_password_title">Proksi parol</string>
+  <string name="morphe_proxy_auth_password_summary">Basic proksi autentifikatsiyasi uchun parol</string>
+  <string name="morphe_proxy_allow_direct_fallback_title">To\'g\'ridan-to\'g\'ri ulanishga ruxsat berish</string>
+  <string name="morphe_proxy_allow_direct_fallback_summary">Proksi ishlamay qolsa to‘g‘ridan-to‘g‘ri ulanish</string>
+  <!-- ad.hideFullscreenAdsPatch -->
+  <string name="morphe_hide_fullscreen_ads_title">To‘liq ekranli reklamalarni yashirish</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+          'Android Studio' and 'Android VR Downgraded' must be kept untranslated. -->
+  <string name="morphe_force_original_audio_not_available">Bu xususiyatdan foydalanish uchun, \'Video oqimlarini soxtalashtirish\'ni \'Android Studio\' va \'Android VR Downgraded\' dan boshqa istalgan mijozga o\'zgartiring.</string>
+  <!-- misc.privacy.sanitizeSharingLinksPatch -->
+  <string name="morphe_replace_music_with_youtube_title">Ulash linklarini youtube.com ga o\'zgartirish</string>
+  <string name="morphe_replace_music_with_youtube_summary">Ulash linklarida music.youtube.com ni youtube.com ga o\'zgartiradi</string>
+  <string name="morphe_replace_links_with_shortener_title">Ulash manzillarini youtu.be ga o‘zgartirish</string>
+  <string name="morphe_replace_links_with_shortener_summary">Videolar uchun qisqartirilgan \"youtu.be\" URL formatidan foydalanishni majburiy qiladi</string>
+  <!-- video.quality.rememberVideoQualityPatch -->
+  <string name="morphe_remember_video_quality_last_selected_title">Video sifatini eslab qolish</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Ilova tomonidan o\'zgartirilmasdan, siz tanlagan sifatni saqlab qolish</string>
+  <string name="morphe_remember_video_quality_last_selected_summary">Qo\'lda tanlagan sifatingizni kelajakdagi barcha videolarga qo\'llang</string>
+  <string name="morphe_remember_video_quality_last_selected_toast_title">Sifat o\'zgarishi haqidagi bildirishnomalar</string>
+  <string name="morphe_remember_video_quality_last_selected_toast_summary">Yangi standart sifat saqlanganda bildirishnomani ko\'rsatadi</string>
+  <string name="morphe_remember_video_quality_toast_mobile">Standart mobil sifat: %s ga o\'zgartirildi</string>
+  <string name="morphe_remember_video_quality_toast_wifi">Standart Wi-Fi sifati: %s ga o\'zgartirildi</string>
+  <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_litho_title">Lito logging</string>
+  <string name="morphe_debug_litho_entry_disabled">O\"chirilgan</string>
+  <string name="morphe_debug_litho_entry_path">Yo\'l</string>
+  <string name="morphe_debug_litho_entry_path_and_buffer">Yo\'l va bufer</string>
+  <string name="morphe_debug_litho_user_dialog_message">"Ilova maket komponentlarini, jumladan, ba\"zi UI komponentlarining ekrandagi matnlarini qayd etadi.
+
+Bu maxsus filtrlarni yaratishda komponentlarni aniqlashga yordam beradi.
+
+Biroq, bu shuningdek, IP-manzilingiz kabi ba\"zi foydalanuvchi ma\"lumotlarini ham qayd etadi"</string>
+  <!-- Custom filter -->
+  <string name="morphe_custom_filter_screen_title">Maxsus filtr</string>
+  <string name="morphe_custom_filter_screen_summary">Yashirish uchun maxsus filtrni sozlang</string>
+  <string name="morphe_custom_filter_title">Maxsus filtrni yoqish</string>
+  <!-- 'Component path builder strings' is the technical name for identifying the Litho UI layout items to hide. This is an advanced feature and most users will never use this. -->
+  <string name="morphe_custom_filter_strings_summary">Yangi qatorlar bilan ajratilgan komponent yo\'l quruvchi satrlar ro\'yxati</string>
+  <string name="morphe_custom_filter_toast_invalid_syntax">Noto\'g\'ri maxsus filtr: %s</string>
+  <!-- layout.hide.settingsmenu.hideSettingsMenuFilterPatch -->
+  <string name="morphe_settings_menu_filter_screen_title">Sozlamalar menyusi filtri</string>
+  <string name="morphe_settings_menu_filter_screen_summary">Standart ilova sozlamalari ekranida ko\'rinadigan nomiga ko\'ra ob\'yektlarni yashirish</string>
+  <string name="morphe_settings_menu_filter_picker_empty">Ro\'yxatni to\'ldirish uchun standart ilova sozlamalari ekranini bir marta oching</string>
+  <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
+  <string name="morphe_remove_viewer_discretion_dialog_title">Tomoshabinlar uchun ogohlantirish dialogini olib tashlash</string>
+  <string name="morphe_remove_viewer_discretion_dialog_summary">Bu yosh chegarasini chetlab o\'tmaydi. U shunchaki avtomatik ravishda rozilik bildiradi</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">PoToken provayderi</string>
+  <string name="morphe_potoken_provider_screen_summary">PoToken provayderini sozlang, ijro muammolarini oldini olish uchun</string>
+  <string name="morphe_external_potoken_provider_title">Tashqi PoToken provayderi</string>
+  <string name="morphe_external_potoken_provider_summary">"Tashqi PoToken minter yordamida ijro etish muammolarini tuzatadi (Eksperimental)
+
+Agar siz YouTube Premium foydalanuvchisi bo'lsangiz, bu sozlama talab qilinmasligi mumkin"</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"Tashqi PoToken minter yordamida ijro etishdagi muammolarni tuzatadi (Eksperimental)
+
+Bu xususiyatdan foydalanish uchun 'Video oqimlarini soxtalashtirish' ni o'chiring."</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Agar u ishlamasa, MicroG-ni majburiy yopib ko\'ring</string>
+  <string name="morphe_external_potoken_provider_settings_summary">PotHelper sozlamalarini oching</string>
+  <string name="morphe_external_potoken_provider_about_summary">"Bu funksiya hozirda ishlab chiqilmoqda va ishlamasligi mumkin
+
+PotHelper-ni yuklab olish uchun shu yerga bosing"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper endi ishlamaydi</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"PotHelperning ushbu versiyasiga o'rnatilgan token endi ishlamaydi
+
+Ijroni tuzatish uchun \"Video oqimlarini soxtalashtirish\" funksiyasini yoqing"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Yoqish</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">Ilova versiyasini buzish</string>
+  <string name="morphe_spoof_app_version_ai_hint">Ilovaning eski ko\'rinishi va tuzilishini qaytarish</string>
+  <string name="morphe_spoof_app_version_summary">Serverni eski ilova versiyasidan foydalanayotganingizni o\'ylashga majburlaydi, bu esa eski UI xususiyatlarini qaytarish uchun</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"Ilova versiyasi eski versiyaga taqlid qilinadi.
+
+Bu ilovaning ko'rinishi va funksiyalarini o'zgartiradi, ammo noma'lum nojo'ya ta'sirlar yuzaga kelishi mumkin.
+
+Keyinchalik o'chirilsa, UI xatolarining oldini olish uchun ilova ma'lumotlarini tozalash tavsiya etiladi"</string>
+  <string name="morphe_spoof_app_version_target_title">Ilova versiyasini buzish manzili</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">Ilova yangilanish tezligi</string>
+  <string name="morphe_app_refresh_rate_default">Standart</string>
+  <string name="morphe_app_refresh_rate_fps">%s FPS</string>
+  <string name="morphe_app_refresh_rate_type_title">Yangilanish tezligini o\'zgartirish</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">Har doim</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">Portret rejimidagi ijro</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">To\'liq ekran rejimidagi ijro</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">Portret va to\'liq ekran rejimidagi ijro</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">Shrift</string>
+  <string name="morphe_custom_font_type_entry_default">Standart</string>
+  <string name="morphe_custom_font_type_entry_system">Qurilma tizim shrifti</string>
+  <string name="morphe_custom_font_file_title">Maxsus shrift fayli</string>
+  <string name="morphe_custom_font_file_summary">TTF yoki OTF shrift faylini tanlang</string>
+  <string name="morphe_custom_font_file_invalid">Tanlangan fayl TTF yoki OTF shrifti emas</string>
+  <string name="morphe_custom_font_failed_to_load">Maxsus shrift yuklanmadi va o\'chirildi</string>
+  <!-- layout.glassmenus.glassMenusPatch -->
+  <string name="morphe_glass_menus_screen_title">Shishasimon menyular</string>
+  <string name="morphe_glass_menus_screen_summary">Xiralashgan kontent ustidagi xira shisha ko\'rinishidagi menyular</string>
+  <string name="morphe_glass_menus_title">Shishasimon menyularni yoqish</string>
+  <string name="morphe_glass_menus_summary">Menyular va pastki varaqalarni xira shisha ko\'rinishida ko\'rsatadi, bunda ularning orqasidagi kontent xiralashgan bo\'ladi</string>
+  <string name="morphe_glass_menus_opacity_summary">Menyu xiralashgan kontentni qanchalik yopishi (0 - shaffof, 100 - shaffof emas)</string>
+  <string name="morphe_glass_menus_blur_title">Xiralashtirish</string>
+  <string name="morphe_glass_menus_blur_summary">Menyu orqasidagi kontent qanchalik xiralashishi</string>
+  <string name="morphe_glass_menus_dim_title">Xiralashtirish</string>
+  <string name="morphe_glass_menus_dim_summary">Pastki varaq atrofidagi ekran qanchalik qorayishi</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <!-- Brief notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
+  <string name="morphe_ryd_failure_connection_timeout">Yoqtirmasliklar vaqtinchalik mavjud emas (API vaqti tugadi)</string>
+  <string name="morphe_ryd_failure_connection_status_code">Yoqtirmasliklar mavjud emas (status %s)</string>
+  <string name="morphe_ryd_failure_client_rate_limit_requested">Yoqtirmasliklar mavjud emas (klient API chegarasi)</string>
+  <string name="morphe_ryd_failure_generic">Yoqtirmasliklar mavjud emas (%s)</string>
+  <!-- Video likes have been set to hidden by the video uploader. -->
+  <string name="morphe_ryd_video_likes_hidden_by_video_owner">Egasi tomonidan yashirilgan</string>
+  <string name="morphe_ryd_accessibility_dislike_count">Ushbu videoni siz va yana %s kishi yoqtirmadi</string>
+  <string name="morphe_ryd_accessibility_dislike_percentage">Ushbu videoga yoqtirmaslik, ovozlarning %s qismi yoqtirmaganlar</string>
+  <string name="morphe_ryd_enabled_title">Return YouTube Dislike ni yoqish</string>
+  <string name="morphe_ryd_dislike_percentage_title">Yoqtirmasliklarni foiz sifatida ko\'rsatish</string>
+  <string name="morphe_ryd_dislike_percentage_summary">Yoqtirmasliklarni son o\'rniga layklar foizi sifatida ko\'rsatadi</string>
+  <string name="morphe_ryd_estimated_like_title">Taxminiy layklarni ko\'rsatish</string>
+  <string name="morphe_ryd_estimated_like_summary">Yaratuvchi layklarni o\'chirib qo\'ygan videolarda taxminiy layklar sonini ko\'rsatadi</string>
+  <string name="morphe_ryd_toast_on_connection_error_summary">Return YouTube Dislike serveri mavjud bo\'lmaganda bildirishnoma ko\'rsatadi</string>
+  <string name="morphe_ryd_attribution_summary">"Return YouTube Dislike YouTube 2021-yilda yashirgan yoqtirmasliklar sonini qaytaradi. Sonlar o'chirilishdan oldin arxivlangan ma'lumotlardan olingan va yangiroq videolar uchun foydalanuvchilarning ovozlari asosida hisoblangan, shuning uchun ular taxminiy bo'lib, har bir necha kunda yangilanadi
+
+Siz tomosha qilayotgan videoning ID-si Return YouTube Dislike API-ga yuboriladi, shuningdek, hisob-kitoblarni yaxshilash uchun sizning yoqtirgan va yoqtirmagan ma'lumotlaringiz anonim tarzda yuboriladi"</string>
+  <!-- Statistic strings are shown in the settings only when Morphe debug mode is enabled. Typical users will never see these. -->
+  <string name="morphe_ryd_statistics_category_title">Return YouTube Dislike API statistikasi (ushbu qurilma)</string>
+  <string name="morphe_ryd_statistics_getFetchCallResponseTimeAverage_title">API javob vaqti, o\'rtacha</string>
+  <string name="morphe_ryd_statistics_getFetchCallResponseTimeMin_title">API javob vaqti, minimal</string>
+  <string name="morphe_ryd_statistics_getFetchCallResponseTimeMax_title">API javob vaqti, maksimal</string>
+  <string name="morphe_ryd_statistics_getFetchCallResponseTimeLast_title">API javob vaqti, so\'nggi media</string>
+  <string name="morphe_ryd_statistics_getFetchCallResponseTimeLast_rate_limit_summary">Yoqtirmasliklar vaqtinchalik mavjud emas - klient API tezligi chegarasi kuchga kirgan</string>
+  <string name="morphe_ryd_statistics_getFetchCallCount_title">API ovoz olish, chaqiruvlar soni</string>
+  <string name="morphe_ryd_statistics_getFetchCallCount_zero_summary">Tarmoq chaqiruvlari amalga oshirilmagan</string>
+  <string name="morphe_ryd_statistics_getFetchCallCount_non_zero_summary">%s ta tarmoq chaqiruvlari amalga oshirildi</string>
+  <string name="morphe_ryd_statistics_getFetchCallNumberOfFailures_title">API ovoz olish, xatoliklarning soni</string>
+  <string name="morphe_ryd_statistics_getFetchCallNumberOfFailures_zero_summary">Tarmoq chaqiruvlarida xatoliklar bo\'lmagan</string>
+  <string name="morphe_ryd_statistics_getFetchCallNumberOfFailures_non_zero_summary">%s ta tarmoq chaqiruvlarining vaqti tugadi</string>
+  <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_title">API klient tezligi chegaralari</string>
+  <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_zero_summary">Klient tezligi chegaralariga duch kelinmagan</string>
+  <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_non_zero_summary">Klient tezligi chegarasi %s marta uchradi</string>
+  <string name="morphe_ryd_statistics_millisecond_text">%s millisekund</string>
+  <string name="morphe_navigation_bar_screen_summary">Pastki navigatsiya panelida qaysi tugmalar ko\'rinishini tanlang</string>
+  <string name="morphe_toolbar_screen_title">Asboblar paneli</string>
+  <string name="morphe_toolbar_screen_summary">Asboblar panelida qaysi komponentlar ko\'rinishini tanlang</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Kontent</string>
+  <string name="morphe_settings_group_playback_title">Ijro</string>
+  <string name="morphe_settings_group_integrations_title">Integratsiyalar</string>
+  <string name="morphe_settings_group_app_title">Ilova</string>
+  <string name="morphe_comments_screen_title">Izohlar</string>
+  <string name="morphe_feed_screen_title">Lenta</string>
+  <string name="morphe_player_screen_title">Player</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Umumiy</string>
+  <string name="morphe_navigation_screen_title">Navigatsiya</string>
+  <string name="morphe_privacy_screen_title">Maxfiylik &amp; havolalar</string>
+  <string name="morphe_morphe_settings_screen_title">Sozlamalar &amp; zaxira nusxalash</string>
+  <string name="morphe_video_quality_category_title">Sifat</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Tasvir</string>
+  <!-- Shared strings -->
+  <string name="morphe_duration_1s">1 sekund</string>
+  <string name="morphe_duration_2s">2 soniya</string>
+  <string name="morphe_duration_3s">3 soniya</string>
+  <string name="morphe_duration_4s">4 soniya</string>
+  <string name="morphe_duration_5s">5 soniya</string>
+  <string name="morphe_duration_6s">6 soniya</string>
+  <string name="morphe_duration_7s">7 soniya</string>
+  <string name="morphe_duration_8s">8 soniya</string>
+  <string name="morphe_duration_9s">9 soniya</string>
+  <string name="morphe_duration_10s">10 soniya</string>
+  <string name="morphe_change_start_page_entry_default">Standart</string>
+  <string name="morphe_change_start_page_entry_explore">Kashf qilish</string>
+  <string name="morphe_change_start_page_entry_history">Tarix</string>
+  <string name="morphe_change_start_page_entry_library">Kutubxona</string>
+  <string name="morphe_change_start_page_entry_playlists">Pleylistlar</string>
+  <string name="morphe_change_start_page_entry_search">Qidiruv</string>
+  <string name="morphe_change_start_page_entry_subscriptions">Obunalar</string>
+  <string name="morphe_change_start_page_title">Boshlang\'ich sahifa</string>
+  <string name="morphe_change_start_page_ai_hint">Ilova qaysi vkladka yoki sahifada ochilishi, masalan, Obunalar, Explore yoki Kutubxona</string>
+  <string name="morphe_action_buttons_screen_title">Amallar tugmalari</string>
+  <string name="morphe_flyout_menu_screen_title">Yon menyu</string>
+  <string name="morphe_miniplayer_screen_title">Mini-pleer</string>
+  <string name="morphe_appearance_title">Tashqi ko\'rinish</string>
+  <string name="morphe_cancel">Bekor qilish</string>
+  <string name="morphe_comments_screen_summary">Izohlar bo\'limida qaysi komponentlar ko\'rinishini tanlang</string>
+  <string name="morphe_copy_code">Kodni nusxalash</string>
+  <string name="morphe_corner_radius_title">Burchak radiusi</string>
+  <string name="morphe_do_not_show_again">Yana ko\'rsatmaslik</string>
+  <string name="morphe_download_force_4k_title">4K yuklab olish imkoniyatini majburiy qilish</string>
+  <string name="morphe_glass_opacity_title">Shishaning shaffofligi</string>
+  <string name="morphe_header_logo_title">Sarlavha logotipi</string>
+  <string name="morphe_header_logo_ai_hint">Asosiy ekranning yuqori chap burchagidagi logo</string>
+  <string name="morphe_hide_action_bar_title">Amallar panelini yashirish</string>
+  <string name="morphe_hide_cast_button_title">Translyatsiya tugmasini yashirish</string>
+  <string name="morphe_hide_comments_button_title">Izohlar tugmasini yashirish</string>
+  <string name="morphe_hide_comments_community_guidelines_title">Hamjamiyat qoidalarini yashirish</string>
+  <string name="morphe_hide_comments_emoji_button_title">Emoji tugmasini yashirish</string>
+  <string name="morphe_hide_comments_gif_button_title">GIF tugmasini yashirish</string>
+  <string name="morphe_hide_comments_gifs_and_images_summary">Izohlar va javoblarga biriktirilgan GIFlar va rasmlarni yashiradi</string>
+  <string name="morphe_hide_comments_gifs_and_images_title">GIFlar va rasmlarni yashirish</string>
+  <string name="morphe_hide_comments_info_button_title">Ma³lumot tugmasini yashirish</string>
+  <string name="morphe_hide_comments_timestamp_button_title">Vaqt belgisi tugmasini yashirish</string>
+  <string name="morphe_hide_horizontal_shelves_title">Gorizontal javonlarni yashirish</string>
+  <string name="morphe_hide_like_dislike_button_title">Yoqtirish va yoqtirmaslik tugmasini yashirish</string>
+  <string name="morphe_hide_like_dislike_buttons_title">Yoqdi va Yoqmadi tugmalarini yashirish</string>
+  <string name="morphe_hide_navigation_bar_title">Navigatsiya panelini yashirish</string>
+  <string name="morphe_hide_navigation_button_labels_title">Navigatsiya tugmalari yorliqlarini yashirish</string>
+  <string name="morphe_hide_previous_next_buttons_title">Oldingi &amp; Keyingi tugmalarini yashirish</string>
+  <string name="morphe_hide_search_button_title">Qidiruv tugmasini yashirish</string>
+  <string name="morphe_hide_translate_button_title">Tarjima tugmasini yashirish</string>
+  <string name="morphe_hide_video_ads_title">Reklamalarni yashirish</string>
+  <string name="morphe_loading">Yuklanmoqda…</string>
+  <string name="morphe_name">Nom</string>
+  <string name="morphe_navigation_bar_glass_size_button_spacing">Tugmalar oraliq masofasi</string>
+  <string name="morphe_navigation_bar_glass_size_buttons_shown">Tugmalar ko\'rsatilgan: %1$s / %2$s</string>
+  <string name="morphe_navigation_bar_glass_size_height">Balandlik</string>
+  <string name="morphe_navigation_bar_glass_size_width">Maksimal kenglik</string>
+  <string name="morphe_navigation_bar_glass_title">Shishasimon navigatsiya panelini yoqish</string>
+  <string name="morphe_positive_number_invalid">Qiymat musbat son bo\'lishi kerak</string>
+  <string name="morphe_private_user_id_invalid">Maxfiy foydalanuvchi IDsi kamida 30 ta belgidan iborat bo\'lishi kerak</string>
+  <string name="morphe_private_user_id_title">Sizning maxfiy foydalanuvchi IDingiz</string>
+  <string name="morphe_rename">Nomini o‘zgartirish</string>
+  <string name="morphe_show_settings_button_title">Sozlamalar tugmasini ko\'rsatish</string>
+  <string name="morphe_show_settings_button_type_title">Sozlamalar tugmasi harakati</string>
+  <string name="morphe_show_video_effect_menu_title">Video effektlar menyusini ko\'rsatish</string>
+  <string name="morphe_submit">Yuborish</string>
+  <string name="morphe_time_adjustment_step_title">Vaqtni sozlash qadami</string>
+  <string name="morphe_toast_on_connection_error_title">Ulanish xatosi haqida bildirishnomalarni ko\'rsatish</string>
+  <string name="morphe_toast_on_skip_title">Tashlab o\'tish bildirishnomasini ko\'rsatish</string>
+  <string name="morphe_translated_only">Faqat tarjima qilinganlar</string>
+  <string name="morphe_translating">Tarjima qilinmoqda…</string>
+  <string name="morphe_translation_language_title">Tarjima tili</string>
+  <string name="morphe_username_change_unknown_error">Foydalanuvchi nomini o\'zgartirib bo\'lmadi: Holat: %1$s %2$s</string>
+  <string name="morphe_username_changed">Foydalanuvchi nomi muvaffaqiyatli o\'zgartirildi</string>
+  <string name="morphe_username_html">Sizning foydalanuvchi nomingiz: &lt;b&gt;%s&lt;/b&gt;</string>
+  <string name="morphe_videos">Videolar</string>
+  <string name="morphe_vote_downvote">Ovozni pasaytirish</string>
+  <string name="morphe_vote_upvote">Ovozni ko\'tarish</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Discord Rich Presence-ni yoqish</string>
+  <string name="morphe_discord_rpc_account_title">Discord hisobi</string>
+  <string name="morphe_discord_rpc_account_login_failed">Discord-ga kirishning imkoni bo\"lmadi: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Discord-ga kirishning imkoni bo\"lmadi, veb-brauzer o\"rnatilmagan</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Kerak emas, ushbu qurilmadagi Discord ilovasi faoliyatingizni ko\"rsatadi. Baribir kirish uchun bosing</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">%s sifatida kirdingiz</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Tizimga kirmagansiz. Kirish uchun bosing</string>
+  <string name="morphe_discord_rpc_account_log_out">Profildan chiqish</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Profildan chiqilgan</string>
+  <string name="morphe_discord_rpc_activity_name_title">Faoliyat nomi</string>
+  <string name="morphe_discord_rpc_button_label_title">Tugma yozuvi</string>
+  <string name="morphe_discord_rpc_details_template_title">Birinchi qator</string>
+  <string name="morphe_discord_rpc_display_category_title">Ko\'rinish</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Tanaffus paytida yashirish</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Tugmani ko\'rsatish</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Vaqt belgilarini ko\'rsatish</string>
+  <string name="morphe_discord_rpc_state_template_title">Ikkinchi qator</string>
+  <string name="morphe_discord_rpc_templates_category_title">Matn</string>
+</resources>

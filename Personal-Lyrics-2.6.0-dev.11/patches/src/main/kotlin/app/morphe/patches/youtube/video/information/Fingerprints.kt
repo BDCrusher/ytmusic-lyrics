@@ -1,0 +1,350 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * Original hard forked code:
+ * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
+package app.morphe.patches.youtube.video.information
+
+import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.InstructionLocation.MatchFirst
+import app.morphe.patcher.OpcodesFilter
+import app.morphe.patcher.StringComparisonType
+import app.morphe.patcher.anyInstruction
+import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
+import app.morphe.patcher.string
+import app.morphe.patches.youtube.shared.VideoQualityChangedFingerprint
+import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
+
+/**
+ * Click on an item of the playback speed menu, which reads the speed of the item.
+ */
+internal object PlaybackSpeedOnItemClickFingerprint : Fingerprint(
+    name = "onItemClick",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L", "L", "I", "J"),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET,
+            type = "F"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("F"),
+            returnType = "V"
+        )
+    )
+)
+
+internal object PlayerInitFingerprint : Fingerprint(
+    filters = listOf(
+        string("playVideo called on player response with no videoStreamingData."),
+    )
+)
+
+internal object ChannelInformationFingerprint : Fingerprint(
+    classFingerprint = PlayerInitFingerprint,
+    filters = listOf(
+        string("loadVideo() called on LocalDirector in wrong state"),
+    )
+)
+
+/**
+ * Makes a playback the current one, such as a preloaded Short when it's scrolled to,
+ * which is not loaded again with loadVideo().
+ */
+internal fun currentPlaybackFingerprint(playerResponseType: String) = Fingerprint(
+    classFingerprint = PlayerInitFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L"),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this"
+        ),
+        // The player response of the playback.
+        methodCall(
+            returnType = playerResponseType,
+            parameters = listOf()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf(playerResponseType, "L"),
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+internal fun getChannelIdFingerprint(playerResponseType: String) = object : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        // Is live stream.
+        methodCall(
+            definingClass = playerResponseType,
+            returnType = "Z"
+        ),
+        // Channel id. 21.17 places the live stream check far before it.
+        methodCall(
+            definingClass = playerResponseType,
+            returnType = "Ljava/lang/String;"
+        ),
+        string(
+            string = "com.google.android.apps.youtube.mdx.watch.LAST_MEALBAR_PROMOTED_LIVE_FEED_CHANNELS",
+            location = MatchAfterWithin(20)
+        )
+    )
+) {}
+
+internal fun getVideoTitleFingerprint(playerResponseType: String) = object : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(playerResponseType),
+    filters = listOf(
+        methodCall(
+            definingClass = playerResponseType,
+            returnType = "Ljava/lang/String;"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
+        opcode(Opcode.IF_NEZ, MatchAfterImmediately()),
+        string("", location = MatchAfterImmediately())
+    )
+) {}
+
+/**
+ * The channel name is read for the "Person" metadata of the app indexing.
+ * Some targets, such as 21.09, have the "setMetadata may only be called once" check in another place.
+ */
+internal fun getChannelNameFingerprint(playerResponseType: String) = object : Fingerprint(
+    filters = listOf(
+        string("Person"),
+        methodCall(
+            definingClass = playerResponseType,
+            returnType = "Ljava/lang/String;",
+            location = MatchAfterWithin(5)
+        )
+    )
+) {}
+
+internal object PlayerStatusEnumFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.STATIC, AccessFlags.CONSTRUCTOR),
+    strings = listOf(
+        "NEW",
+        "PLAYBACK_PENDING",
+        "PLAYBACK_LOADED",
+        "PLAYBACK_INTERRUPTED",
+        "INTERSTITIAL_REQUESTED",
+        "INTERSTITIAL_PLAYING",
+        "VIDEO_PLAYING",
+        "ENDED",
+    )
+)
+
+internal object PlayerStatusFingerprint : Fingerprint(
+    classFingerprint = PlayerInitFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = { listOf(PlayerStatusEnumFingerprint.originalClassDef.type) },
+    filters = listOf(
+        // The opcode for the first index of the method is sget-object.
+        // Even in sufficiently old versions, such as YT 17.34, the opcode for the first index is sget-object.
+        opcode(Opcode.SGET_OBJECT),
+        methodCall(
+            definingClass = "Lj$/time/Instant;",
+            name = "plus"
+        )
+    )
+)
+
+internal object SeekFingerprint : Fingerprint(
+    classFingerprint = PlayerInitFingerprint,
+    filters = listOf(
+        anyInstruction(
+            // 20.xx
+            string("Attempting to seek during an ad"),
+            // 21.02+
+            string("currentPositionMs.")
+        )
+    )
+)
+
+private object CreateVideoPlayerSeekbarFingerprint : Fingerprint(
+    name = "onDraw",
+    returnType = "V",
+    filters = listOf(
+        string("timed_markers_width")
+    )
+)
+
+internal object VideoLengthFingerprint : Fingerprint(
+    classFingerprint = CreateVideoPlayerSeekbarFingerprint,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall("Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V"),
+
+        methodCall(returnType = "J"),
+        methodCall(returnType = "J", location = MatchAfterWithin(5)),
+        methodCall(returnType = "J", location = MatchAfterWithin(10)),
+        methodCall(returnType = "J", location = MatchAfterWithin(10)),
+
+        methodCall(returnType = "Z", parameters = listOf()),
+        // 21.47+ has a branch before the compare that can skip it.
+        opcode(Opcode.CMP_LONG, location = MatchAfterWithin(30))
+    )
+)
+
+/**
+ * Matches using class found in [MdxPlayerDirectorSetVideoStageFingerprint].
+ */
+internal object MdxSeekFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf("J", "L"),
+    // The relative seek method has the same signature and ends with the same 3 opcodes,
+    // but this method has only these 3 instructions.
+    filters = listOf(
+        opcode(Opcode.INVOKE_VIRTUAL, location = MatchFirst()),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(Opcode.RETURN, location = MatchAfterImmediately())
+    )
+)
+
+internal object MdxPlayerDirectorSetVideoStageFingerprint : Fingerprint(
+    filters = listOf(
+        string("MdxDirector setVideoStage ad should be null when videoStage is not an Ad state "),
+    )
+)
+
+/**
+ * Matches using class found in [MdxPlayerDirectorSetVideoStageFingerprint].
+ */
+internal object MdxSeekRelativeFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    // Return type is boolean up to 19.39, and void with 19.39+.
+    parameters = listOf("J", "L"),
+    filters = OpcodesFilter.opcodesToFilters(
+        Opcode.IGET_OBJECT,
+        Opcode.INVOKE_INTERFACE,
+    )
+)
+
+internal object SeekRelativeFingerprint : Fingerprint(
+    classFingerprint = PlayerInitFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    // Return type is boolean up to 19.39, and void with 19.39+.
+    parameters = listOf("J", "L"),
+    filters = OpcodesFilter.opcodesToFilters(
+        Opcode.ADD_LONG_2ADDR,
+        Opcode.INVOKE_VIRTUAL,
+    )
+)
+
+internal object GetVideoTimeFingerprint : Fingerprint(
+    classFingerprint = PlayerInitFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = listOf(),
+    returnType = "V",
+    filters = listOf(
+        methodCall(  // getVideoTime()
+            definingClass = "this",
+            returnType = "J",
+            parameters = listOf(),
+        ),
+        literal(69, location = MatchAfterWithin(5))
+    )
+)
+
+internal object PlaybackSpeedMenuSpeedChangedFingerprint : Fingerprint(
+    classFingerprint = VideoQualityChangedFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "L",
+    parameters = listOf("L"),
+    filters = listOf(
+        opcode(Opcode.IF_EQZ),
+        fieldAccess(opcode = Opcode.IGET, type = "F")
+    )
+)
+
+internal object PlaybackStartDescriptorToStringFingerprint : Fingerprint(
+    name = "toString",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Ljava/lang/String;",
+    filters = listOf(
+        methodCall(smali = "Ljava/util/Locale;->getDefault()Ljava/util/Locale;"),
+        // First method call after Locale is the video ID.
+        methodCall(returnType = "Ljava/lang/String;", parameters = listOf()),
+        // 21.49+ adds the embedded player mode at the end.
+        string(
+            "PlaybackStartDescriptor:\n  VideoId:%s\n  PlaylistId:%s\n  Index:%d\n  VideoIds:%s",
+            StringComparisonType.STARTS_WITH
+        )
+    )
+)
+
+internal object SetPlaybackSpeedFormattedStringFingerprint : Fingerprint(
+    definingClass = EXTENSION_CLASS,
+    name = "setPlaybackSpeedFormattedString",
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            definingClass = EXTENSION_CLASS,
+            name = "userSelectedPlaybackSpeed",
+            parameters = listOf("F")
+        )
+    )
+)
+
+internal object VideoQualitySetterFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("[L", "I", "Z"),
+    filters = OpcodesFilter.opcodesToFilters(
+        Opcode.IF_EQZ,
+        Opcode.INVOKE_VIRTUAL,
+        Opcode.MOVE_RESULT_OBJECT,
+        Opcode.INVOKE_VIRTUAL,
+        Opcode.IPUT_BOOLEAN,
+    ),
+    strings = listOf("menu_item_video_quality")
+)
+
+/**
+ * Matches with the class found in [VideoQualitySetterFingerprint].
+ */
+internal object SetVideoQualityFingerprint : Fingerprint(
+    classFingerprint = VideoQualitySetterFingerprint,
+    returnType = "V",
+    parameters = listOf("L"),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = MatchFirst()
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            location = MatchAfterImmediately()
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = MatchAfterImmediately()
+        ),
+    )
+)

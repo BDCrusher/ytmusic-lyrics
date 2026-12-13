@@ -1,0 +1,105 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
+package app.morphe.extension.youtube.sponsorblock.preferences;
+
+import static app.morphe.extension.shared.StringRef.str;
+
+import android.content.Context;
+import android.os.Bundle;
+import android.util.AttributeSet;
+import android.widget.EditText;
+
+import androidx.annotation.Nullable;
+
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.preference.ResettableEditTextPreference;
+import app.morphe.extension.shared.sponsorblock.SponsorBlockHelpers;
+import app.morphe.extension.shared.ui.CustomDialog;
+
+/**
+ * EditTextPreference whose dialog adds a Copy action and validates the user ID before saving.
+ */
+@SuppressWarnings({"unused", "deprecation"})
+public class SponsorBlockPrivateUserIdPreference extends ResettableEditTextPreference {
+
+    public SponsorBlockPrivateUserIdPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
+        super(context, attrs, defStyleAttr, defStyleRes);
+        installChangeListener();
+    }
+
+    public SponsorBlockPrivateUserIdPreference(Context context, AttributeSet attrs, int defStyleAttr) {
+        super(context, attrs, defStyleAttr);
+        installChangeListener();
+    }
+
+    public SponsorBlockPrivateUserIdPreference(Context context, AttributeSet attrs) {
+        super(context, attrs);
+        installChangeListener();
+    }
+
+    public SponsorBlockPrivateUserIdPreference(Context context) {
+        super(context);
+        installChangeListener();
+    }
+
+    private void installChangeListener() {
+        setOnPreferenceChangeListener((p, newValue) -> {
+            String newUUID = newValue.toString();
+            if (!SponsorBlockHelpers.isValidSBUserID(newUUID)) {
+                Utils.showSnackbarLong(getInvalidUserIdMessage());
+                return false;
+            }
+            return true;
+        });
+    }
+
+    protected String getInvalidUserIdMessage() {
+        return str("morphe_private_user_id_invalid");
+    }
+
+    protected String getCopyButtonText() {
+        return str("morphe_settings_copy");
+    }
+
+    @Override
+    protected void showDialog(@Nullable Bundle state) {
+        try {
+            Context context = getContext();
+            EditText editText = getEditText();
+
+            String initialValue = getText() != null ? getText() : "";
+            editText.setText(initialValue);
+            editText.setSelection(initialValue.length());
+
+            CustomDialog customDialog = new CustomDialog.Builder(context)
+                    .setTitle(getTitle() != null ? getTitle().toString() : "")
+                    .setEditText(editText)
+                    .setOkButton(() -> {
+                        String newValue = editText.getText().toString();
+                        if (callChangeListener(newValue)) {
+                            setText(newValue);
+                        }
+                    })
+                    .setCancelButton()
+                    .setNeutralButton(getCopyButtonText(), () -> {
+                        try {
+                            Utils.setClipboard(getEditText().getText());
+                        } catch (Exception ex) {
+                            Logger.printException(() -> "Copy private user ID failure", ex);
+                        }
+                    })
+                    .build();
+
+            customDialog.getDialog().setCancelable(true);
+            customDialog.show();
+        } catch (Exception ex) {
+            Logger.printException(() -> "showDialog failure", ex);
+        }
+    }
+}

@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- layout.contenttypefilter.contentTypeFilterPatch -->
+    <string-array name="morphe_content_type_filter_entries">
+        <item>@string/morphe_content_type_filter_entry_all</item>
+        <item>@string/morphe_content_type_filter_entry_videos</item>
+        <item>@string/morphe_content_type_filter_entry_images</item>
+        <item>@string/morphe_content_type_filter_entry_text</item>
+        <item>@string/morphe_content_type_filter_entry_links</item>
+    </string-array>
+    <string-array name="morphe_content_type_filter_entry_values" translatable="false">
+        <item>ALL</item>
+        <item>VIDEOS</item>
+        <item>IMAGES</item>
+        <item>TEXT</item>
+        <item>LINKS</item>
+    </string-array>
+
+    <!-- layout.autoscroll.feedAutoScrollPatch -->
+    <string-array name="morphe_feed_auto_scroll_speed_entries">
+        <item>@string/morphe_feed_auto_scroll_speed_entry_slow</item>
+        <item>@string/morphe_feed_auto_scroll_speed_entry_medium</item>
+        <item>@string/morphe_feed_auto_scroll_speed_entry_fast</item>
+        <item>@string/morphe_feed_auto_scroll_speed_entry_very_fast</item>
+    </string-array>
+    <string-array name="morphe_feed_auto_scroll_speed_entry_values" translatable="false">
+        <item>SLOW</item>
+        <item>MEDIUM</item>
+        <item>FAST</item>
+        <item>VERY_FAST</item>
+    </string-array>
+
+    <!-- layout.tabletgrid.tabletGridFeedPatch -->
+    <string-array name="morphe_tablet_grid_columns_entries">
+        <item>@string/morphe_tablet_grid_columns_entry_auto</item>
+        <item>@string/morphe_tablet_grid_columns_entry_two</item>
+        <item>@string/morphe_tablet_grid_columns_entry_three</item>
+    </string-array>
+    <string-array name="morphe_tablet_grid_columns_entry_values" translatable="false">
+        <item>AUTO</item>
+        <item>TWO</item>
+        <item>THREE</item>
+    </string-array>
+
+    <!-- layout.sidepanel.postSidePanelPatch -->
+    <string-array name="morphe_post_side_panel_width_entries">
+        <item>@string/morphe_post_side_panel_width_entry_one_third</item>
+        <item>@string/morphe_post_side_panel_width_entry_two_thirds</item>
+    </string-array>
+    <string-array name="morphe_post_side_panel_width_entry_values" translatable="false">
+        <item>ONE_THIRD</item>
+        <item>TWO_THIRDS</item>
+    </string-array>
+
+    <string-array name="morphe_post_side_panel_dim_entries">
+        <item>@string/morphe_post_side_panel_dim_entry_off</item>
+        <item>@string/morphe_post_side_panel_dim_entry_light</item>
+        <item>@string/morphe_post_side_panel_dim_entry_medium</item>
+        <item>@string/morphe_post_side_panel_dim_entry_strong</item>
+    </string-array>
+    <string-array name="morphe_post_side_panel_dim_entry_values" translatable="false">
+        <item>OFF</item>
+        <item>LIGHT</item>
+        <item>MEDIUM</item>
+        <item>STRONG</item>
+    </string-array>
+
+    <!-- layout.automod.autoModeratorCommentsPatch -->
+    <string-array name="morphe_automoderator_comments_entries">
+        <item>@string/morphe_automoderator_comments_entry_show</item>
+        <item>@string/morphe_automoderator_comments_entry_collapse</item>
+        <item>@string/morphe_automoderator_comments_entry_hide</item>
+    </string-array>
+    <string-array name="morphe_automoderator_comments_entry_values" translatable="false">
+        <item>SHOW</item>
+        <item>COLLAPSE</item>
+        <item>HIDE</item>
+    </string-array>
+
+    <!-- layout.collapseall.collapseAllCommentsPatch -->
+    <string-array name="morphe_collapse_all_comments_scope_entries">
+        <item>@string/morphe_collapse_all_comments_scope_entry_top_comments</item>
+        <item>@string/morphe_collapse_all_comments_scope_entry_replies</item>
+        <item>@string/morphe_collapse_all_comments_scope_entry_nested_replies</item>
+    </string-array>
+    <string-array name="morphe_collapse_all_comments_scope_entry_values" translatable="false">
+        <item>TOP_COMMENTS</item>
+        <item>REPLIES</item>
+        <item>NESTED_REPLIES</item>
+    </string-array>
+
+    <!-- layout.commentlines.colorizeCommentIndentLinesPatch -->
+    <string-array name="morphe_colorize_comment_indent_lines_palette_entries">
+        <item>@string/morphe_colorize_comment_indent_lines_palette_entry_rainbow</item>
+        <item>@string/morphe_colorize_comment_indent_lines_palette_entry_pastel</item>
+        <item>@string/morphe_colorize_comment_indent_lines_palette_entry_muted</item>
+    </string-array>
+    <string-array name="morphe_colorize_comment_indent_lines_palette_entry_values" translatable="false">
+        <item>RAINBOW</item>
+        <item>PASTEL</item>
+        <item>MUTED</item>
+    </string-array>
+
+    <!-- layout.post.customizePostLayoutPatch -->
+    <string-array name="morphe_view_count_entries">
+        <item>@string/morphe_view_count_entry_default</item>
+        <item>@string/morphe_view_count_entry_show</item>
+        <item>@string/morphe_view_count_entry_hide</item>
+    </string-array>
+    <string-array name="morphe_view_count_entry_values" translatable="false">
+        <item>DEFAULT</item>
+        <item>SHOW</item>
+        <item>HIDE</item>
+    </string-array>
+
+    <!-- layout.quickbuttons.quickButtonsPatch -->
+    <string-array name="morphe_quick_button_1_entries">
+        <item>@string/morphe_quick_button_entry_none</item>
+        <item>@string/morphe_quick_button_entry_repost</item>
+        <item>@string/morphe_quick_button_entry_share</item>
+        <item>@string/morphe_quick_button_entry_download</item>
+        <item>@string/morphe_quick_button_entry_copy_link</item>
+        <item>@string/morphe_quick_button_entry_copy_text</item>
+        <item>@string/morphe_quick_button_entry_award</item>
+        <item>@string/morphe_quick_button_entry_save</item>
+        <item>@string/morphe_quick_button_entry_follow</item>
+        <item>@string/morphe_quick_button_entry_hide</item>
+    </string-array>
+    <string-array name="morphe_quick_button_1_entry_values" translatable="false">
+        <item>NONE</item>
+        <item>REPOST</item>
+        <item>SHARE</item>
+        <item>DOWNLOAD</item>
+        <item>COPY_LINK</item>
+        <item>COPY_TEXT</item>
+        <item>AWARD</item>
+        <item>SAVE</item>
+        <item>FOLLOW</item>
+        <item>HIDE</item>
+    </string-array>
+    <string-array name="morphe_quick_button_2_entries">
+        <item>@string/morphe_quick_button_entry_none</item>
+        <item>@string/morphe_quick_button_entry_repost</item>
+        <item>@string/morphe_quick_button_entry_share</item>
+        <item>@string/morphe_quick_button_entry_download</item>
+        <item>@string/morphe_quick_button_entry_copy_link</item>
+        <item>@string/morphe_quick_button_entry_copy_text</item>
+        <item>@string/morphe_quick_button_entry_award</item>
+        <item>@string/morphe_quick_button_entry_save</item>
+        <item>@string/morphe_quick_button_entry_follow</item>
+        <item>@string/morphe_quick_button_entry_hide</item>
+    </string-array>
+    <string-array name="morphe_quick_button_2_entry_values" translatable="false">
+        <item>NONE</item>
+        <item>REPOST</item>
+        <item>SHARE</item>
+        <item>DOWNLOAD</item>
+        <item>COPY_LINK</item>
+        <item>COPY_TEXT</item>
+        <item>AWARD</item>
+        <item>SAVE</item>
+        <item>FOLLOW</item>
+        <item>HIDE</item>
+    </string-array>
+
+    <!-- misc.privatebrowsing.privateBrowsingModePatch -->
+    <string-array name="morphe_private_browsing_mode_entries">
+        <item>@string/morphe_private_browsing_mode_entry_default</item>
+        <item>@string/morphe_private_browsing_mode_entry_anonymous_browsing</item>
+        <item>@string/morphe_private_browsing_mode_entry_incognito</item>
+    </string-array>
+    <string-array name="morphe_private_browsing_mode_entry_values" translatable="false">
+        <item>DEFAULT</item>
+        <item>ANONYMOUS_BROWSING</item>
+        <item>INCOGNITO</item>
+    </string-array>
+
+    <!-- misc.privacy.sanitizeSharingLinksPatch -->
+    <string-array name="morphe_share_link_domain_entries">
+        <item>@string/morphe_share_link_domain_entry_reddit</item>
+        <item>@string/morphe_share_link_domain_entry_vxreddit</item>
+        <item>@string/morphe_share_link_domain_entry_redditez</item>
+        <item>@string/morphe_share_link_domain_entry_custom</item>
+    </string-array>
+    <string-array name="morphe_share_link_domain_entry_values" translatable="false">
+        <item>REDDIT</item>
+        <item>VXREDDIT</item>
+        <item>REDDITEZ</item>
+        <item>CUSTOM</item>
+    </string-array>
+
+    <!-- layout.glassnav.glassNavigationBarPatch -->
+    <string-array name="morphe_glass_navigation_bar_preset_entries">
+        <item>@string/morphe_glass_navigation_bar_preset_entry_custom</item>
+        <item>@string/morphe_glass_navigation_bar_preset_entry_reddit</item>
+        <item>@string/morphe_glass_navigation_bar_preset_entry_ios</item>
+        <item>@string/morphe_glass_navigation_bar_preset_entry_material</item>
+        <item>@string/morphe_glass_navigation_bar_preset_entry_one_ui</item>
+        <item>@string/morphe_glass_navigation_bar_preset_entry_color_os</item>
+        <item>@string/morphe_glass_navigation_bar_preset_entry_harmony_os</item>
+    </string-array>
+    <string-array name="morphe_glass_navigation_bar_preset_entry_values" translatable="false">
+        <item>CUSTOM</item>
+        <item>REDDIT</item>
+        <item>IOS</item>
+        <item>MATERIAL</item>
+        <item>ONE_UI</item>
+        <item>COLOR_OS</item>
+        <item>HARMONY_OS</item>
+    </string-array>
+    <string-array name="morphe_glass_navigation_bar_color_entries">
+        <item>@string/morphe_glass_navigation_bar_color_entry_auto</item>
+        <item>@string/morphe_glass_navigation_bar_color_entry_light</item>
+        <item>@string/morphe_glass_navigation_bar_color_entry_dark</item>
+    </string-array>
+    <string-array name="morphe_glass_navigation_bar_color_entry_values" translatable="false">
+        <item>AUTO</item>
+        <item>LIGHT</item>
+        <item>DARK</item>
+    </string-array>
+    <string-array name="morphe_glass_navigation_bar_search_side_entries">
+        <item>@string/morphe_glass_navigation_bar_search_side_entry_right</item>
+        <item>@string/morphe_glass_navigation_bar_search_side_entry_left</item>
+    </string-array>
+    <string-array name="morphe_glass_navigation_bar_search_side_entry_values" translatable="false">
+        <item>END</item>
+        <item>START</item>
+    </string-array>
+    <string-array name="morphe_glass_navigation_bar_style_entries">
+        <item>@string/morphe_glass_navigation_bar_style_entry_tinted</item>
+        <item>@string/morphe_glass_navigation_bar_style_entry_frosted</item>
+    </string-array>
+    <string-array name="morphe_glass_navigation_bar_style_entry_values" translatable="false">
+        <item>TINTED</item>
+        <item>FROSTED</item>
+    </string-array>
+    <string-array name="morphe_glass_navigation_bar_strength_entries">
+        <item>@string/morphe_glass_navigation_bar_strength_entry_clear</item>
+        <item>@string/morphe_glass_navigation_bar_strength_entry_balanced</item>
+        <item>@string/morphe_glass_navigation_bar_strength_entry_solid</item>
+    </string-array>
+    <string-array name="morphe_glass_navigation_bar_strength_entry_values" translatable="false">
+        <item>CLEAR</item>
+        <item>BALANCED</item>
+        <item>SOLID</item>
+    </string-array>
+
+    <!-- layout.theme.themePatch -->
+    <string-array name="morphe_theme_material_you_strength_entries">
+        <item>@string/morphe_theme_material_you_strength_entry_light</item>
+        <item>@string/morphe_theme_material_you_strength_entry_medium</item>
+        <item>@string/morphe_theme_material_you_strength_entry_vivid</item>
+    </string-array>
+    <string-array name="morphe_theme_material_you_strength_entry_values" translatable="false">
+        <item>LIGHT</item>
+        <item>MEDIUM</item>
+        <item>VIVID</item>
+    </string-array>
+
+    <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
+    <string-array name="morphe_video_playback_speed_controls_entries">
+        <item>@string/morphe_video_playback_speed_controls_entry_default</item>
+        <item>@string/morphe_video_playback_speed_controls_entry_menu</item>
+        <item>@string/morphe_video_playback_speed_controls_entry_menu_and_hold</item>
+    </string-array>
+    <string-array name="morphe_video_playback_speed_controls_entry_values" translatable="false">
+        <item>DEFAULT</item>
+        <item>MENU</item>
+        <item>MENU_AND_HOLD</item>
+    </string-array>
+</resources>

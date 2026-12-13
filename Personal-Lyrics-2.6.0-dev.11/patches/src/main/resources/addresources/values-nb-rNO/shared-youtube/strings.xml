@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared with YouTube and YT Music -->
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+        <string name="summary_key">First \'item\' text\nSecond \"item\" text</string>
+
+    Good:
+        <string name="summary_key">"First 'item' text
+Second \"item\" text"</string>
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- layout.theme.splashAnimationPatch -->
+  <string name="morphe_splash_screen_style_title">Oppstartsanimasjon</string>
+  <string name="morphe_splash_screen_style_ai_hint">Den animerte logoen som vises mens appen åpnes ved oppstart</string>
+  <string name="morphe_splash_screen_style_entry_1">Deaktivert</string>
+  <string name="morphe_splash_screen_style_entry_2">Farge</string>
+  <string name="morphe_splash_screen_style_entry_3">Morphe Farge</string>
+  <string name="morphe_splash_screen_style_entry_4">Monokrom</string>
+  <string name="morphe_splash_screen_style_entry_5">Morphe Monokrom</string>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">Start på nytt for å fullføre oppsettet</string>
+  <!-- layout.branding.baseCustomBrandingPatch -->
+  <string name="morphe_custom_branding_name_title">Appnavn</string>
+  <string name="morphe_custom_branding_name_ai_hint">Navnet som vises under appikonet i starthjelperen</string>
+  <!-- layout.theme.baseThemePatch -->
+  <string name="morphe_theme_color_dark_title">Bakgrunn for mørkt tema</string>
+  <string name="morphe_theme_color_dark_entry_2">Rent svart</string>
+  <string name="morphe_theme_color_dark_entry_3">Material You (Rent svart)</string>
+  <string name="morphe_theme_color_dark_entry_9">Klassisk YouTube </string>
+  <string name="morphe_theme_color_dark_entry_10">Mørk rosa </string>
+  <string name="morphe_theme_color_dark_entry_11">Mørk blå </string>
+  <string name="morphe_theme_color_dark_entry_12">Mørk grønn </string>
+  <string name="morphe_theme_color_dark_entry_13">Mørk gul </string>
+  <string name="morphe_theme_color_dark_entry_14">Mørk oransje </string>
+  <string name="morphe_theme_color_dark_entry_15">Mørk rød </string>
+  <string name="morphe_theme_color_dark_custom_title">Egendefinert mørk bakgrunn</string>
+  <string name="morphe_theme_color_dark_custom_summary">Angi bakgrunnsfargen for det mørke temaet</string>
+  <string name="morphe_theme_color_entry_1">App-standard</string>
+  <string name="morphe_theme_color_entry_4">Material You (Nøytral) </string>
+  <string name="morphe_theme_color_entry_5">Material You (Primær) </string>
+  <string name="morphe_theme_color_entry_6">Material You (Sekundær) </string>
+  <string name="morphe_theme_color_entry_7">Material You (Tertiær) </string>
+  <string name="morphe_theme_color_custom_entry">Tilpasset</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">Nedlastinger</string>
+  <string name="morphe_download_mode_title">Nedlastingmodus</string>
+  <string name="morphe_download_mode_entry_default">Standard</string>
+  <string name="morphe_download_mode_entry_in_app">Nedlasting i appen</string>
+  <string name="morphe_download_mode_entry_external">Ekstern nedlaster</string>
+  <string name="morphe_download_mode_entry_export">Eksporter til dokumenter</string>
+  <string name="morphe_export_video_download_quality">Kvalitet</string>
+  <string name="morphe_export_video_download_format">Format</string>
+  <string name="morphe_export_video_download_audio_language">Lydspråk</string>
+  <string name="morphe_export_video_download_audio_only">Kun lyd</string>
+  <string name="morphe_export_video_download_button">Last ned</string>
+  <string name="morphe_external_downloader_name_title">Nedlastingspakkenavn</string>
+  <string name="morphe_external_downloader_name_summary">Pakkens navn til din installerte eksterne nedlastingsapp</string>
+  <string name="morphe_external_downloader_other_item_hint">Angi pakkenavn</string>
+  <string name="morphe_external_downloader_other_item">Annet</string>
+  <string name="morphe_external_downloader_not_found_title">Appen er ikke installert</string>
+  <string name="morphe_external_downloader_not_installed_warning">%s er ikke installert. Vennligst installer det</string>
+  <string name="morphe_external_downloader_package_not_found_warning">"Kunne ikke finne installert app med pakkenavn: %s
+
+Verifiser at pakkenavnet er korrekt og appen er installert"</string>
+  <string name="morphe_external_downloader_empty_warning">Pakkenavn kan ikke være tomt</string>
+  <string name="morphe_export_download_folder_dialog_title">Eksportermappe</string>
+  <string name="morphe_export_download_folder_change">Endre mappe</string>
+  <string name="morphe_export_download_folder_changed">Eksportermappe endret</string>
+  <string name="morphe_export_download_folder_reset">Eksportermappe tilbakestilt</string>
+  <string name="morphe_export_download_folder_missing">Fant ikke eksportermappe %s</string>
+  <string name="morphe_export_download_flyout_title">Eksporter til enhet</string>
+  <string name="morphe_export_download_canceled">Eksport avbrutt</string>
+  <string name="morphe_offline_video_quality_1440p">Quad HD (1440p)</string>
+  <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
+  <string name="morphe_custom_branding_name_entry_5">Tilpass</string>
+  <string name="morphe_custom_branding_icon_entry_1">Original</string>
+  <string name="morphe_custom_branding_icon_entry_2">Morphe svart</string>
+  <string name="morphe_custom_branding_icon_entry_3">Morphe mørk</string>
+  <string name="morphe_custom_branding_icon_entry_4">Morphe lys</string>
+  <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
+  <string name="morphe_custom_branding_icon_entry_5">Morphe lek lett</string>
+  <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
+  <string name="morphe_custom_branding_icon_entry_6">Morphe lek svart</string>
+  <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
+  <string name="morphe_custom_branding_icon_entry_7">Tilpass</string>
+  <string name="morphe_custom_branding_icon_user_dialog_message">"Dette endrer ikonet som vises i appstarteren din.
+
+Denne innstillingen vil ikke endre ikonet på noen av disse stedene:
+• Applisten i enhetens systeminnstillinger
+• Visse push-varsler
+• Appvelgeren for «Åpne med»
+• Android Auto-ikonet
+
+For å endre ikonet overalt, må du patche på nytt og endre patch-alternativet «App-ikon»."</string>
+  <string name="morphe_custom_branding_notification_icon_title">Varslingsikon</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Det lille ikonet i statuslinjen og varsler</string>
+  <string name="morphe_custom_branding_notification_icon_entry_1">Tilpass app-ikon</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe spill</string>
+  <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe-varsel</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_message">Tittelisten din blir ikke lagret.&lt;br&gt;&lt;br&gt;Dette skyldes mest sannsynlig en DNS-reklameblokker eller et nettverksproxy&lt;br&gt;&lt;br&gt;For å løse dette, legg til &lt;b&gt;s.youtube.com&lt;/b&gt; i hvitlisten eller skru av alle DNS-blokkerer og proxyer</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">Forfalske videostrømmer</string>
+  <string name="morphe_spoof_video_streams_screen_summary">Konfigurer klient-spoofing for å unngå avspillingsproblemer</string>
+  <string name="morphe_spoof_video_streams_summary">"Fikser avspillingsproblemer for de fleste brukere ved å be om en kompatibel videostrøm
+
+Hvis du er en YouTube Premium-bruker, er kanskje ikke denne innstillingen nødvendig."</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Fixer videoer som ikke spilles av, fortsetter å laste eller bufre, eller viser en avspillingsfeil eller \"innholdet er ikke tilgjengelig\"</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">Kunne ikke hente noen klientstrømmer</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Standardklient fungerer ikke</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s fungerte ikke flere ganger på rad, men %2$s fungerte.
+
+Gjør %2$s til standardklient?"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">Bytt</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">Hvis du skrur av denne innstillingen, kan det oppstå problemer med avspilling</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView er slått av eller ikke installert.
+
+Videovilkåring krever Android System WebView. Slå det på og oppdater til nyeste versjon.
+
+Trykk OK for å åpne Android System WebView."</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView er utdatert (versjon %s).
+
+Videoavspilling kan feile frem til Android System WebView er oppdatert til nyeste versjon.
+
+Trykk OK for å åpne Android System WebView."</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView er ikke installert. Installer det for å fikse videoavspilling</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Prøv å aktivere: Forfalske videostrømmer > Android VR-pålogging</string>
+  <string name="morphe_spoof_video_streams_client_type_title">Standardklient</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">Bruk QuackJS</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">Bruk QuackJS i stedet for yt-dlp-ejs (WebView) for deobfuskering</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Skriptletter for JavaScript-motor</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript-kode som kjøres i WebView-en sin JavaScript-motor (V8), før spillerens JavaScript lastes inn
+
+Motoren deobfuskere kun videostrømmene til klientene som krever det"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Skriptletter for JavaScript-motor mislyktes: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Skriptletter for nettsider</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript-kode som kjøres på nettsiden som Web- og Mobile Web-klientene åpner for å hente strømmingssesjonen, når siden begynner å lastes
+
+En feil kan stoppe videostrømmene til disse klientene"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Kjøres én gang på hver side, når siden begynner å lastes, før spilleren på siden
+// En feil vises i et varsel. Start appen på nytt etter en endring
+
+// Set en verdi før spilleren på siden leser den
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Pakk inn en funksjon på siden, for eksempel nettverksforespørsler
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Endre dataene siden leser
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Kjør kode når siden er lastet. console.error vises i feilsøkingsloggen
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Skriptlett for nettside mislyktes: %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Pålogging for \"Android VR\"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" krever en separat pålogging. Trykk her for å fortsette</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Logget inn på \"Android VR\" for øyeblikket</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">For å bruke denne funksjonen, endre \"Standardklient\" til \"Android VR\"</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Kontrolleres av MicroG-RE
+
+For å bruke den gamle påloggingsflyten, deaktiver \"Logg på Google-apper\""</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Logg inn på \"Android VR\"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Pålogging til \"Android VR\" kan løse avspillingsproblemer for enkelte brukere
+
+Trykk fortsett nedenfor for å logge inn"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Logg ut</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Instruksjoner</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Aktiveringskode: %s
+
+1. Trykk på 'Åpne nettsted' nedenfor for å åpne nettstedet 'Koble til en enhet'
+2. Lim inn fra utklippstavlen (eller skriv inn) aktiveringskoden som vises ovenfor
+3. Logg på Google om du blir bedt om det. Hvis du har flere kontoer, velger du denne YouTube-kontoen
+4. Trykk på 'Tillat YouTube VR-tilgang'
+5. Gå tilbake til denne appen etter at meldingen 'Enhet tilkoblet' vises"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">Kunne ikke utstede en aktiveringskode</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">Kunne ikke utstede et autorisasjonstoken</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Logget inn</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autentisering lagret
+
+• Dine Morphe-innstillinger vil ikke importere/eksportere Android VR-autentisering
+• Hvis denne appen ikke brukes på 6 måneder, vil Google fjerne denne autentiseringen
+• Du må logge inn igjen hvis du endrer Google-passordet ditt eller avregistrerer denne enheten fra Google-innstillingene dine"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Pålogging via nett</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Valgfritt: Logg på YouTube-nettstedet for å spille av videoer med kontoen din. Trykk her for å fortsette</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">For øyeblikket pålogget på YouTube-nettstedet</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">For å bruke denne funksjonen, endre \"Standardklient\" til en nettklient</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">Logg på YouTube-nettstedet</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Nettklienter spiller videoer uten pålogging, eller pålogget på YouTube-nettstedet
+
+• Når du er pålogget, kan videoer som krever konto spilles av, slik som aldersbegrensede videoer
+• Google-påloggingssiden åpnes i denne appen
+• Påloggingen brukes kun for å hente videoene du spiller av
+• Påloggingen lagres kun på denne enheten
+• Hver nettklient har sin egen pålogging for den valgte standardklienten
+
+Trykk fortsett nedenfor for å logge på"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Pålogging lagret
+
+• Morphe-innstillingene dine vil ikke importere/eksportere påloggingen til YouTube-nettstedet
+• Hvis Google avslutter påloggingen, spilles videoer av uten pålogging til du logger inn igjen
+• Utlogging logger også denne enheten ut av YouTube-nettstedet"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Web-påloggingen utløp, prøv å logge inn igjen</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Logget ut av YouTube-nettstedet</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\"Android System WebView\" er ikke tilgjengelig. Installer eller aktiver det for å logge inn</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2 er midlertidig ikke tilgjengelig (API-tidsavbrudd)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">\"Android VR\"-innlogging utløpt, prøv å logge inn på VR igjen</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2 er midlertidig utilgjengelig (status %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2 er midlertidig ikke tilgjengelig</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">Kan ikke logge på VR, nettstedautentiseringen ble ikke godkjent</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">Kan ikke logge på VR: %s</string>
+  <string name="morphe_oauth2_toast_reset">Logget ut av \"Android VR\"</string>
+  <string name="morphe_oauth2_toast_invalid">Ugyldig VR-påloggingstoken, prøv å logge inn på VR igjen</string>
+  <!-- misc.medianotification.mediaNotificationControlsPatch -->
+  <string name="morphe_notification_media_screen_title">Mediekontroller for varsler</string>
+  <string name="morphe_notification_media_screen_summary">Tilpass avspillingskontrollene som vises på låseskjermen og i varslingspanelet.</string>
+  <string name="morphe_hide_notification_media_prev_next_summary">Skjuler forrige- og neste-knappene i medievarslingen, på låseskjermen og i hodetelefonkontrollene.</string>
+  <string name="morphe_disable_notification_media_seekbar_title">Deaktiver søkebjelken</string>
+  <string name="morphe_disable_notification_media_seekbar_summary">Forhindrer at søkebjelken kan dras på låseskjermen og i varslingspanelet.</string>
+  <string name="morphe_seek_notification_media_prev_next_title">Søk med forrige &amp; neste-knapper</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Gjør knappene for varsler og låseskjerm slik at de spoler frem og tilbake i stedet for å bytte spor</string>
+  <string name="morphe_seek_notification_media_prev_next_summary">Endrer kontrollene for meldinger om medieavspilling, låseskjerm og hodetelefoner til å søke i stedet for å bytte videoer</string>
+  <string name="morphe_seek_notification_media_rewind_length_title">Tilbakespolingslengde</string>
+  <string name="morphe_seek_notification_media_rewind_length_summary">Antall sekunder å tilbakespole med Forrige-knappen</string>
+  <string name="morphe_seek_notification_media_fast_forward_length_title">Fremoverspolingslengde</string>
+  <string name="morphe_seek_notification_media_fast_forward_length_summary">Antall sekunder å spole fremover med Neste-knappen</string>
+  <string name="morphe_seek_notification_media_length_invalid">Søkelengden må være mellom 1 og %s sekunder. Bruker standardverdi</string>
+  <!-- misc.quic.disableQUICProtocolPatch -->
+  <string name="morphe_disable_quic_protocol_title">Deaktiver QUIC-protokollen</string>
+  <!-- video.quality.prioritizeVideoQualityPatch -->
+  <string name="morphe_prioritize_video_quality_title">Prioriter videokvalitet</string>
+  <string name="morphe_prioritize_video_quality_summary">Prioriterer høyeste tilgjengelige videokvalitet over kodekeffektivitet</string>
+  <string name="morphe_prioritize_video_quality_dialog">Hvis denne innstillingen er slått av, kan eldre videoer vise ingen alternativer for videokvalitet</string>
+  <!-- misc.audio.drc.disableDRCAudioPatch  -->
+  <string name="morphe_disable_drc_audio_stream_title">Deaktiver DRC-lyd</string>
+  <string name="morphe_disable_drc_audio_stream_summary">Spiller originallyden i stedet for versjonen med komprimert dynamisk område</string>
+  <string name="morphe_disable_loudness_normalization_title">Deaktiver lydstyrkenormalisering</string>
+  <string name="morphe_disable_loudness_normalization_summary">Spiller høy lyd med originalt volum i stedet for å senke den til et standardnivå</string>
+  <!-- misc.audio.tracks.forceOriginalAudioPatch -->
+  <string name="morphe_force_original_audio_title">Tving originalt lydspråk</string>
+  <string name="morphe_force_original_audio_summary">Spiller alltid av videoens originale lydspor i stedet for en dubbet versjon</string>
+  <!-- misc.audio.silence.skipSilencePatch -->
+  <string name="morphe_skip_silence_title">Hopp over stillhet</string>
+  <string name="morphe_skip_silence_ai_hint">Hopp over de stille partiene uten lyd</string>
+  <string name="morphe_skip_silence_summary">Hopper automatisk over stillhetspauser i video-lyd</string>
+  <string name="morphe_skip_silence_minimum_pause_title">Minimum pauselengde</string>
+  <string name="morphe_skip_silence_minimum_pause_summary">Bare pauser som er minst så lange forkortes. Trer i kraft når neste video starter</string>
+  <!-- misc.videoeffects.videoEffectsPatch -->
+  <string name="morphe_video_effect_title">Videoeffekt</string>
+  <string name="morphe_video_effect_entry_none">Av</string>
+  <string name="morphe_video_effects_custom_title">Rediger videoeffekter</string>
+  <string name="morphe_video_effects_custom_summary">Endre, gi nytt navn til, slette eller legge til videoeffekter. Effekter er shader-kode, så en AI-chatbot kan skrive nye</string>
+  <string name="morphe_video_effects_custom_empty">Ingen videoeffekter. Trykk på Legg til effekt for å lage en.</string>
+  <string name="morphe_video_effects_custom_add">Legg til effekt</string>
+  <string name="morphe_video_effects_custom_restore">Gjenopprett standardverdier</string>
+  <string name="morphe_video_effects_custom_add_title">Ny effekt</string>
+  <string name="morphe_video_effects_custom_edit_title">Rediger effekt</string>
+  <string name="morphe_video_effects_custom_name_empty">Oppgi et navn for effekten</string>
+  <string name="morphe_video_effects_custom_name_exists">En effekt med dette navnet eksisterer allerede</string>
+  <string name="morphe_video_effects_custom_error_title">Effekten har en feil</string>
+  <string name="morphe_video_effects_custom_error_message">"Videoer vises uten effekten til koden er rettet. Gi denne feilmeldingen til AI-en som skrev koden:
+
+%s"</string>
+  <string name="morphe_video_effects_custom_cut_off_message">"Koden slutter inne i en funksjon eller kommentar, så den ble sannsynligvis kuttet av da den ble kopiert eller limt inn. Limt inn tekst kan kuttes av ved %s tegn.
+
+Be AI-en om kortere kode, eller lim inn koden i deler."</string>
+  <string name="morphe_video_effects_custom_copy_error">Kopier feilmelding</string>
+  <string name="morphe_video_effects_custom_save_anyway">Lagre uansett</string>
+  <string name="morphe_video_effects_custom_delete_title">Slett effekt?</string>
+  <string name="morphe_video_effects_custom_delete_message">%s vil bli slettet.</string>
+  <!-- misc.proxy.networkProxyPatch -->
+  <string name="morphe_proxy_screen_title">Nettverksproxy</string>
+  <string name="morphe_proxy_screen_summary">Rute støttede nettverksforespørsler gjennom en proxy</string>
+  <string name="morphe_proxy_enabled_title">Aktiver proxy</string>
+  <string name="morphe_proxy_enabled_summary">Ruter støttede nettverksforespørsler gjennom en konfigurert HTTP- eller HTTPS-proxy</string>
+  <string name="morphe_proxy_host_title">Proxy-vert</string>
+  <string name="morphe_proxy_host_summary">Vertsnavn eller IP-adresse til proxy-serveren</string>
+  <string name="morphe_proxy_port_title">Proxy-port</string>
+  <string name="morphe_proxy_port_summary">Porten til proxy-serveren</string>
+  <string name="morphe_proxy_https_title">Bruk HTTPS-proxy</string>
+  <string name="morphe_proxy_https_summary">Bruk HTTPS for å koble til proxy-serveren i stedet for HTTP</string>
+  <string name="morphe_proxy_auth_enabled_title">Proxy-autentisering</string>
+  <string name="morphe_proxy_auth_enabled_summary">Sender Basic-autentisering med proxy-forespørsler</string>
+  <string name="morphe_proxy_auth_username_title">Proxy-brukernavn</string>
+  <string name="morphe_proxy_auth_username_summary">Brukernavn for Basic-proxy-autentisering</string>
+  <string name="morphe_proxy_auth_password_title">Proxy-passord</string>
+  <string name="morphe_proxy_auth_password_summary">Passord for Basic-proxy-autentisering</string>
+  <string name="morphe_proxy_allow_direct_fallback_title">Tillat direkte fallback</string>
+  <string name="morphe_proxy_allow_direct_fallback_summary">Koble til direkte hvis proxyen feiler</string>
+  <!-- ad.hideFullscreenAdsPatch -->
+  <string name="morphe_hide_fullscreen_ads_title">Skjul reklamer i fullskjerm</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+          'Android Studio' and 'Android VR Downgraded' must be kept untranslated. -->
+  <string name="morphe_force_original_audio_not_available">For å bruke denne funksjonen, endre \'Forfalsk videostrømmer\' til en hvilken som helst klient unntatt \'Android Studio\' og \'Android VR Downgraded\'</string>
+  <!-- misc.privacy.sanitizeSharingLinksPatch -->
+  <string name="morphe_replace_music_with_youtube_title">Endre delingslenker til youtube.com</string>
+  <string name="morphe_replace_music_with_youtube_summary">Erstatter music.youtube.com med youtube.com i delte lenker</string>
+  <string name="morphe_replace_links_with_shortener_title">Endre delingslenker til youtu.be</string>
+  <string name="morphe_replace_links_with_shortener_summary">Tvinger videoer til å bruke det forkortede \"youtu.be\"-URL-formatet</string>
+  <!-- video.quality.rememberVideoQualityPatch -->
+  <string name="morphe_remember_video_quality_last_selected_title">Husk videokvalitet</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Behold oppløsningen du valgte i stedet for at appen endrer den</string>
+  <string name="morphe_remember_video_quality_last_selected_summary">Bruk ditt manuelle kvalitetsvalg på alle fremtidige videoer</string>
+  <string name="morphe_remember_video_quality_last_selected_toast_title">Varsler om kvalitetsendring</string>
+  <string name="morphe_remember_video_quality_last_selected_toast_summary">Viser et varsel når en ny standardkvalitet er lagret</string>
+  <string name="morphe_remember_video_quality_toast_mobile">Endret standard mobilkvalitet til: %s</string>
+  <string name="morphe_remember_video_quality_toast_wifi">Endret standard Wi-Fi-kvalitet til: %s</string>
+  <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_litho_title">Litho-logging</string>
+  <string name="morphe_debug_litho_entry_disabled">Deaktivert</string>
+  <string name="morphe_debug_litho_entry_path">Bane</string>
+  <string name="morphe_debug_litho_entry_path_and_buffer">Sti og buffer</string>
+  <string name="morphe_debug_litho_user_dialog_message">"Logger layout-komponentene i appen, inkludert tekst på skjermen for enkelte UI-komponenter.
+
+Dette kan bidra til å identifisere komponenter når du oppretter egendefinerte filtre.
+
+Likevel vil dette også logge enkelte brukerdata, som IP-adressen din"</string>
+  <!-- Custom filter -->
+  <string name="morphe_custom_filter_screen_title">Egendefinert filter</string>
+  <string name="morphe_custom_filter_screen_summary">Konfigurer egendefinerte filtre for å skjule alle komponenter</string>
+  <string name="morphe_custom_filter_title">Aktiver egendefinert filter</string>
+  <!-- 'Component path builder strings' is the technical name for identifying the Litho UI layout items to hide. This is an advanced feature and most users will never use this. -->
+  <string name="morphe_custom_filter_strings_summary">Liste over komponentbanebyggere som skal filtreres, separert med nye linjer</string>
+  <string name="morphe_custom_filter_toast_invalid_syntax">Ugyldig egendefinert filter: %s</string>
+  <!-- layout.hide.settingsmenu.hideSettingsMenuFilterPatch -->
+  <string name="morphe_settings_menu_filter_screen_title">Innstillingsmenyfilter</string>
+  <string name="morphe_settings_menu_filter_screen_summary">Skjul elementer på appens standardinnstillingsskjerm etter synlig navn</string>
+  <string name="morphe_settings_menu_filter_picker_empty">Åpne appens standardinnstillingsskjerm én gang for å fylle listen</string>
+  <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
+  <string name="morphe_remove_viewer_discretion_dialog_title">Fjern dialog om forholdsregler for seere</string>
+  <string name="morphe_remove_viewer_discretion_dialog_summary">Dette omgår ikke aldersgrensen. Den godtar bare automatisk</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">PoToken-leverandør</string>
+  <string name="morphe_potoken_provider_screen_summary">Konfigurer PoToken-leverandør for å forhindre avspillingsproblemer</string>
+  <string name="morphe_external_potoken_provider_title">Ekstern PoToken-leverandør</string>
+  <string name="morphe_external_potoken_provider_summary">"Fikser avspillingsproblemer ved å bruke en ekstern PoToken-minter (Eksperimentell)
+
+Hvis du er en YouTube Premium-bruker, er denne innstillingen kanskje ikke nødvendig"</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"Fikser avspillingsproblemer ved bruk av en ekstern PoToken-minter (Eksperimentell)
+
+For å bruke denne funksjonen, slå av 'Forfalsk videostrømmer'"</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Hvis det ikke fungerer, prøv å tvangsavslutte MicroG</string>
+  <string name="morphe_external_potoken_provider_settings_summary">Åpne PotHelper-innstillinger</string>
+  <string name="morphe_external_potoken_provider_about_summary">"Denne funksjonen er for tiden under utvikling og fungerer kanskje ikke
+
+Trykk her for å laste ned PotHelper"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper fungerer ikke lenger</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"Tokenet innebygd i denne versjonen av PotHelper fungerer ikke lenger
+
+Slå på «Forfalsk videostrømmer» for å fikse avspilling"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Slå på</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">Forfalske app-versjon</string>
+  <string name="morphe_spoof_app_version_ai_hint">Gjenopprett et eldre utseende og oppsett av appen</string>
+  <string name="morphe_spoof_app_version_summary">Lurer serveren til å tro at du bruker en eldre app-versjon for å gjenopprette gamle brukergrensesnittfunksjoner</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"App-versjonen vil bli spoofet til en eldre versjon.
+
+Dette vil endre utseendet og funksjonene i appen, men ukjente bivirkninger kan oppstå.
+
+Hvis det skrus av senere, anbefales det å slette appdata for å forhindre UI-bugger"</string>
+  <string name="morphe_spoof_app_version_target_title">Mål for å forfalske app-versjon</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">Appens oppdateringsfrekvens</string>
+  <string name="morphe_app_refresh_rate_default">Standard</string>
+  <string name="morphe_app_refresh_rate_fps">%s fps</string>
+  <string name="morphe_app_refresh_rate_type_title">Overstyr oppdateringsfrekvens</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">Alltid</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">Avspilling i portrettmodus</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">Avspilling i fullskjerm</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">Avspilling i portrettmodus og fullskjerm</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">Skrift</string>
+  <string name="morphe_custom_font_type_entry_default">Standard</string>
+  <string name="morphe_custom_font_type_entry_system">Enhetens systemfont</string>
+  <string name="morphe_custom_font_file_title">Egendefinert fontfil</string>
+  <string name="morphe_custom_font_file_summary">Velg en TTF- eller OTF-fontfil</string>
+  <string name="morphe_custom_font_file_invalid">Den valgte filen er ikke en TTF- eller OTF-font</string>
+  <string name="morphe_custom_font_failed_to_load">Egendefinert font kunne ikke lastes inn og er slått av</string>
+  <!-- layout.glassmenus.glassMenusPatch -->
+  <string name="morphe_glass_menus_screen_title">Glassmenyer</string>
+  <string name="morphe_glass_menus_screen_summary">Menyer som frostet glass over det uklare innholdet bak dem</string>
+  <string name="morphe_glass_menus_title">Aktiver glassmenyer</string>
+  <string name="morphe_glass_menus_summary">Viser menyer og bunnark som frostet glass, med innholdet bak dem uskarp</string>
+  <string name="morphe_glass_menus_opacity_summary">Hvor mye menyen dekker det uskarpe innholdet (0 er gjennomsiktig, 100 er ugjennomsiktig)</string>
+  <string name="morphe_glass_menus_blur_title">Uskarphet</string>
+  <string name="morphe_glass_menus_blur_summary">Hvor mye innholdet bak menyen er uskarpt</string>
+  <string name="morphe_glass_menus_dim_title">Dimming</string>
+  <string name="morphe_glass_menus_dim_summary">Hvor mye skjermen rundt et bunnark er mørklagt</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <!-- Brief notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
+  <string name="morphe_ryd_failure_connection_timeout">Misliker er midlertidig ikke tilgjengelige (API-timeout)</string>
+  <string name="morphe_ryd_failure_connection_status_code">Misliker er ikke tilgjengelig (status %s)</string>
+  <string name="morphe_ryd_failure_client_rate_limit_requested">Misliker er ikke tilgjengelige (klientens API-grense)</string>
+  <string name="morphe_ryd_failure_generic">Misliker er ikke tilgjengelige (%s)</string>
+  <!-- Video likes have been set to hidden by the video uploader. -->
+  <string name="morphe_ryd_video_likes_hidden_by_video_owner">Skjult av eier</string>
+  <string name="morphe_ryd_accessibility_dislike_count">Mislik denne videoen, sammen med %s andre personer</string>
+  <string name="morphe_ryd_accessibility_dislike_percentage">Mislik denne videoen, %s av stemmene er misliker</string>
+  <string name="morphe_ryd_enabled_title">Aktiver Return YouTube Dislike</string>
+  <string name="morphe_ryd_dislike_percentage_title">Vis misliker som prosentandel</string>
+  <string name="morphe_ryd_dislike_percentage_summary">Viser misliker som en prosentandel av likerklikk i stedet for et tall</string>
+  <string name="morphe_ryd_estimated_like_title">Vis estimerte likerklikk</string>
+  <string name="morphe_ryd_estimated_like_summary">Viser et estimert antall likerklikk på videoer der skaperen har deaktivert likerklikk</string>
+  <string name="morphe_ryd_toast_on_connection_error_summary">Viser en varsling når Return YouTube Dislike-serveren ikke er tilgjengelig</string>
+  <string name="morphe_ryd_attribution_summary">"Return YouTube Dislike gjenoppretter mislikertellingene som YouTube skjulte i 2021. Tellingene kommer fra data som ble arkivert før fjerningen, og er estimert for nyere videoer fra stemmene til brukerne, så de er omtrentlige og oppdateres med noen få dagers mellomrom
+
+ID-en til videoen du ser, sendes til Return YouTube Dislike API, og liker og misliker dine sendes anonymt for å forbedre estimatene."</string>
+  <!-- Statistic strings are shown in the settings only when Morphe debug mode is enabled. Typical users will never see these. -->
+  <string name="morphe_ryd_statistics_category_title">Return YouTube Dislike API-statistikk for denne enheten</string>
+  <string name="morphe_ryd_statistics_getFetchCallResponseTimeAverage_title">API-responstid, gjennomsnitt</string>
+  <string name="morphe_ryd_statistics_getFetchCallResponseTimeMin_title">API-responstid, minimum</string>
+  <string name="morphe_ryd_statistics_getFetchCallResponseTimeMax_title">API-responstid, maksimum</string>
+  <string name="morphe_ryd_statistics_getFetchCallResponseTimeLast_title">API-responstid, siste media</string>
+  <string name="morphe_ryd_statistics_getFetchCallResponseTimeLast_rate_limit_summary">Misliker er midlertidig ikke tilgjengelige – Klientens API-grense er gjeldende</string>
+  <string name="morphe_ryd_statistics_getFetchCallCount_title">API-henting av stemmer, antall kall</string>
+  <string name="morphe_ryd_statistics_getFetchCallCount_zero_summary">Ingen nettverkskall er utført</string>
+  <string name="morphe_ryd_statistics_getFetchCallCount_non_zero_summary">%s nettverkskall utført</string>
+  <string name="morphe_ryd_statistics_getFetchCallNumberOfFailures_title">API-henting av stemmer, antall tidsavbrudd</string>
+  <string name="morphe_ryd_statistics_getFetchCallNumberOfFailures_zero_summary">Ingen nettverkskall har tidsavbrudd</string>
+  <string name="morphe_ryd_statistics_getFetchCallNumberOfFailures_non_zero_summary">%s nettverkskall tidsavbrutt</string>
+  <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_title">API-klientens grenser for hastighet</string>
+  <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_zero_summary">Ingen klientgrenser for hastighet er registrert</string>
+  <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_non_zero_summary">Klientens hastighetsbegrensning ble møtt %s ganger</string>
+  <string name="morphe_ryd_statistics_millisecond_text">%s millisekunder</string>
+  <string name="morphe_navigation_bar_screen_summary">Velg hvilke knapper som vises i navigasjonslinjen nederst</string>
+  <string name="morphe_toolbar_screen_title">Verktøylinje</string>
+  <string name="morphe_toolbar_screen_summary">Velg hvilke komponenter som vises i verktøylinjen</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Innhold</string>
+  <string name="morphe_settings_group_playback_title">Avspilling</string>
+  <string name="morphe_settings_group_integrations_title">Integrasjoner</string>
+  <string name="morphe_settings_group_app_title">App</string>
+  <string name="morphe_comments_screen_title">Kommentarer</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Spiller</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Generelt</string>
+  <string name="morphe_navigation_screen_title">Navigasjon</string>
+  <string name="morphe_privacy_screen_title">Personvern &amp; lenker</string>
+  <string name="morphe_morphe_settings_screen_title">Innstillinger &amp; sikkerhetskopiering</string>
+  <string name="morphe_video_quality_category_title">Kvalitet</string>
+  <string name="morphe_video_audio_category_title">Lyd</string>
+  <string name="morphe_video_picture_category_title">Bilde</string>
+  <!-- Shared strings -->
+  <string name="morphe_duration_1s">1 sekund</string>
+  <string name="morphe_duration_2s">2 sekunder</string>
+  <string name="morphe_duration_3s">3 sekunder</string>
+  <string name="morphe_duration_4s">4 sekunder</string>
+  <string name="morphe_duration_5s">5 sekunder</string>
+  <string name="morphe_duration_6s">6 sekunder</string>
+  <string name="morphe_duration_7s">7 sekunder</string>
+  <string name="morphe_duration_8s">8 sekunder</string>
+  <string name="morphe_duration_9s">9 sekunder</string>
+  <string name="morphe_duration_10s">10 sekunder</string>
+  <string name="morphe_change_start_page_entry_default">Standard</string>
+  <string name="morphe_change_start_page_entry_explore">Utforsk</string>
+  <string name="morphe_change_start_page_entry_history">Historikk</string>
+  <string name="morphe_change_start_page_entry_library">Bibliotek</string>
+  <string name="morphe_change_start_page_entry_playlists">Spillelister</string>
+  <string name="morphe_change_start_page_entry_search">Søk</string>
+  <string name="morphe_change_start_page_entry_subscriptions">Abonnementer</string>
+  <string name="morphe_change_start_page_title">Startside</string>
+  <string name="morphe_change_start_page_ai_hint">Hvilken fane eller side appen åpnes på, som for eksempel Abonnementer, Utforske eller Bibliotek</string>
+  <string name="morphe_action_buttons_screen_title">Handlingsknapper</string>
+  <string name="morphe_flyout_menu_screen_title">Utfellingsmeny</string>
+  <string name="morphe_miniplayer_screen_title">Minispiller</string>
+  <string name="morphe_appearance_title">Utseende</string>
+  <string name="morphe_cancel">Avbryt</string>
+  <string name="morphe_comments_screen_summary">Velg hvilke komponenter som vises i kommentarfeltet</string>
+  <string name="morphe_copy_code">Kopier kode</string>
+  <string name="morphe_corner_radius_title">Hjørneradius</string>
+  <string name="morphe_do_not_show_again">Ikke vis igjen</string>
+  <string name="morphe_download_force_4k_title">Tving tilgjengelighet for 4K-nedlasting</string>
+  <string name="morphe_glass_opacity_title">Glassopasitet</string>
+  <string name="morphe_header_logo_title">Topplogo</string>
+  <string name="morphe_header_logo_ai_hint">Logoen øverst i venstre hjørne av hjemskjermen</string>
+  <string name="morphe_hide_action_bar_title">Skjul handlingslinje</string>
+  <string name="morphe_hide_cast_button_title">Skjul Cast-knapp</string>
+  <string name="morphe_hide_comments_button_title">Skjul kommentar-knapp</string>
+  <string name="morphe_hide_comments_community_guidelines_title">Skjul retningslinjer for fellesskapet</string>
+  <string name="morphe_hide_comments_emoji_button_title">Skjul emoji-knapp</string>
+  <string name="morphe_hide_comments_gif_button_title">Skjul GIF-knappen</string>
+  <string name="morphe_hide_comments_gifs_and_images_summary">Skjuler GIF-er og bilder vedlagt i kommentarer og svar</string>
+  <string name="morphe_hide_comments_gifs_and_images_title">Skjul GIF-er og bilder</string>
+  <string name="morphe_hide_comments_info_button_title">Skjul Info-knappen</string>
+  <string name="morphe_hide_comments_timestamp_button_title">Skjul tidsstempel-knappen</string>
+  <string name="morphe_hide_horizontal_shelves_title">Skjul horisontale hyller</string>
+  <string name="morphe_hide_like_dislike_button_title">Skjul Liker- og misliker-knappen</string>
+  <string name="morphe_hide_like_dislike_buttons_title">Skjul Liker- og misliker-knappene</string>
+  <string name="morphe_hide_navigation_bar_title">Skjul navigasjonsfelt</string>
+  <string name="morphe_hide_navigation_button_labels_title">Skjul etiketter for navigasjonsknapper</string>
+  <string name="morphe_hide_previous_next_buttons_title">Skjul Forrige &amp; Neste-knapper</string>
+  <string name="morphe_hide_search_button_title">Skjul Søkeknappen</string>
+  <string name="morphe_hide_translate_button_title">Skjul Oversett-knappen</string>
+  <string name="morphe_hide_video_ads_title">Skjul videoannonser</string>
+  <string name="morphe_loading">Laster…</string>
+  <string name="morphe_name">Navn</string>
+  <string name="morphe_navigation_bar_glass_size_button_spacing">Knappavstand</string>
+  <string name="morphe_navigation_bar_glass_size_buttons_shown">Knapper vist: %1$s av %2$s</string>
+  <string name="morphe_navigation_bar_glass_size_height">Høyde</string>
+  <string name="morphe_navigation_bar_glass_size_width">Maksimal bredde</string>
+  <string name="morphe_navigation_bar_glass_title">Aktiver glass-navigasjonslinje</string>
+  <string name="morphe_positive_number_invalid">Verdien må være et positivt tall</string>
+  <string name="morphe_private_user_id_invalid">Privat bruker-ID må være minst 30 tegn lang</string>
+  <string name="morphe_private_user_id_title">Din private bruker-ID</string>
+  <string name="morphe_rename">Gi nytt navn</string>
+  <string name="morphe_show_settings_button_title">Vis Innstillinger-knapp</string>
+  <string name="morphe_show_settings_button_type_title">Handling for innstillingsknapp</string>
+  <string name="morphe_show_video_effect_menu_title">Vis meny for videoeffekter</string>
+  <string name="morphe_submit">Send inn</string>
+  <string name="morphe_time_adjustment_step_title">Trinn for tidsjustering</string>
+  <string name="morphe_toast_on_connection_error_title">Vis varsler om tilkoblingsfeil</string>
+  <string name="morphe_toast_on_skip_title">Vis varsel om hopp</string>
+  <string name="morphe_translated_only">Kun oversatt</string>
+  <string name="morphe_translating">Oversetter…</string>
+  <string name="morphe_translation_language_title">Oversettelsesspråk</string>
+  <string name="morphe_username_change_unknown_error">Kunne ikke endre brukernavn: Status: %1$s %2$s</string>
+  <string name="morphe_username_changed">Brukernavnet er endret</string>
+  <string name="morphe_username_html">Brukernavnet ditt: &lt;b&gt;%s&lt;/b&gt;</string>
+  <string name="morphe_videos">Videoer</string>
+  <string name="morphe_vote_downvote">Nedstem</string>
+  <string name="morphe_vote_upvote">Oppstem</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Aktiver Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Discord-konto</string>
+  <string name="morphe_discord_rpc_account_login_failed">Kunne ikke logge inn på Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Kunne ikke logge inn på Discord, ingen nettleser er installert</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Ikke nødvendig, Discord-appen på denne enheten viser aktiviteten din. Trykk for å logge inn uansett</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Logget inn som %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Ikke logget inn. Trykk for å logge inn</string>
+  <string name="morphe_discord_rpc_account_log_out">Logg ut</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Logget ut</string>
+  <string name="morphe_discord_rpc_activity_name_title">Aktivitetsnavn</string>
+  <string name="morphe_discord_rpc_button_label_title">Knappetekst</string>
+  <string name="morphe_discord_rpc_details_template_title">Første linje</string>
+  <string name="morphe_discord_rpc_display_category_title">Visning</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Skjul når pausert</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Vis knapp</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Vis tidsstempler</string>
+  <string name="morphe_discord_rpc_state_template_title">Andre linje</string>
+  <string name="morphe_discord_rpc_templates_category_title">Tekst</string>
+</resources>

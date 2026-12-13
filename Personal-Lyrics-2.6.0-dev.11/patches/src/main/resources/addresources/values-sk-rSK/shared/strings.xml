@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+        <string name="summary_key">First \'item\' text\nSecond \"item\" text</string>
+
+    Good:
+        <string name="summary_key">"First 'item' text
+Second \"item\" text"</string>
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.settings.settingsResourcePatch -->
+  <string name="morphe_settings_confirm_user_dialog_title">Naozaj chcete pokračovať?</string>
+  <string name="morphe_settings_save">Uložiť</string>
+  <string name="morphe_settings_reset">Reset</string>
+  <string name="morphe_settings_reset_color">Pôvodná farba</string>
+  <string name="morphe_settings_move_up">Presunúť hore</string>
+  <string name="morphe_settings_move_down">Presunúť dolú</string>
+  <string name="morphe_settings_color_invalid">Neplatná farba</string>
+  <string name="morphe_settings_restart_title">Vyžaduje sa reštart</string>
+  <string name="morphe_settings_restart_dialog_message">Restartujte aplikáciu, aby sa táto zmena prejavila</string>
+  <string name="morphe_settings_restart">Reštartovať</string>
+  <string name="morphe_settings_import">Importovať</string>
+  <string name="morphe_settings_import_reset">Nastavenia Morphe boli obnovené na predvolené</string>
+  <string name="morphe_settings_import_success">Importovaných %s nastavení</string>
+  <string name="morphe_settings_import_failure_parse">Importovanie zlyhalo: %s</string>
+  <string name="morphe_settings_navigate_up">Späť</string>
+  <string name="morphe_settings_search_hint">Nastavenia vyhľadávania</string>
+  <string name="morphe_settings_search_bar_hint">%s Hľadať</string>
+  <string name="morphe_settings_search_idle_description">Hľadať v nastaveniach Morphe</string>
+  <string name="morphe_settings_screen_info_title">O aplikácii</string>
+  <string name="morphe_settings_search_no_results_title">Nenašli sa žiadne výsledky pre \'%s\'</string>
+  <string name="morphe_settings_search_no_results_summary">Skúste iné kľúčové slovo</string>
+  <string name="morphe_settings_search_recent_searches">Nedávne vyhľadávania</string>
+  <string name="morphe_settings_search_more_results">Viac výsledkov</string>
+  <string name="morphe_settings_search_remove_message">Odstrániť z histórie vyhľadávania?</string>
+  <string name="morphe_settings_search_remove">Odstrániť z histórie vyhľadávania</string>
+  <string name="morphe_settings_search_clear_history">Vymazať históriu vyhľadávania</string>
+  <string name="morphe_settings_search_clear_history_message">Naozaj chcete vymazať celú históriu vyhľadávania?</string>
+  <string name="morphe_settings_search_tips_title">Tipy na vyhľadávanie</string>
+  <string name="morphe_settings_search_tips_summary">"• Ťuknite na cestu, aby ste sa do nej presunuli
+• K nastaveniu sa dostanete dlhým stlačením
+• Stlačením klávesy Enter uložíte vyhľadávanie do histórie
+• Vyhľadávanie ignoruje veľkosť písmen a interpunkciu
+• Nad vypnutými nastaveniami sa zobrazujú nadradené nastavenia"</string>
+  <string name="morphe_settings_search_empty_history_title">História vyhľadávania je prázdna</string>
+  <string name="morphe_settings_search_empty_history_summary">Pre uloženie do histórie vyhľadávania zadajte vyhľadávací dotaz a stlačte Enter</string>
+  <string name="morphe_settings_search_history_title">Zobraziť históriu vyhľadávania v nastaveniach</string>
+  <string name="morphe_settings_search_bar_title">Zobrazovať vyhľadávací panel v nastaveniach</string>
+  <string name="morphe_settings_search_bar_summary">K dispozícii je obrazovka nastavení s vyhľadávacím panelom s tlačidlami Jazyk a O aplikácii namiesto názvu nastavení a tlačidla vyhľadávania</string>
+  <string name="morphe_settings_name_title">Názov nastavenia Morphe</string>
+  <string name="morphe_settings_name_default_item">Predvolený</string>
+  <string name="morphe_settings_name_entry_2">Rozšírenia</string>
+  <string name="morphe_settings_name_entry_3">Vylepšenia</string>
+  <string name="morphe_settings_name_entry_4">Čas morfovania</string>
+  <string name="morphe_settings_name_custom_item">Vlastná</string>
+  <string name="morphe_settings_name_custom_item_hint">Zadajte názov</string>
+  <string name="morphe_settings_name_empty_warning">Názov nesmie byť prázdny</string>
+  <string name="morphe_settings_new_indicator_days_title">Označiť nové nastavenia</string>
+  <string name="morphe_settings_new_indicator_days_summary">Počet dní, počas ktorých sa vedľa nastavení a možností pridaných aktualizáciou zobrazuje bod</string>
+  <string name="morphe_settings_new_indicator_days_off">Vypnuté</string>
+  <string name="morphe_settings_new_indicator_clear_title">Označiť všetky nastavenia ako videné</string>
+  <string name="morphe_settings_new_indicator_clear_summary">Odstrániť bod zo všetkých nových nastavení a možností</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_title">Označiť všetky nastavenia ako videné?</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Bod bude odstránený zo všetkých nových nastavení a možností. Nastavenia pridané v budúcich aktualizáciách zostanú zvýraznené.</string>
+  <string name="morphe_show_menu_icons_title">Zobraziť ikony nastavení Morphe</string>
+  <string name="morphe_settings_menu_copy_path">Kopírované: %s</string>
+  <string name="morphe_language_title">Jazyk Morphe</string>
+  <string name="morphe_language_ai_hint">Používať aplikáciu v inom jazyku ako v telefóne</string>
+  <string name="morphe_language_user_dialog_message">"Preklady pre niektoré jazyky sa môžu byť neúplné.
+
+Ak chcete prekladať nové jazyky alebo vylepšiť existujúce preklady, navštívte morphe.software/translate"</string>
+  <string name="morphe_language_DEFAULT">Jazyk aplikácie</string>
+  <string name="morphe_pref_import_export_title">Importovať / Exportovať</string>
+  <string name="morphe_pref_import_export_summary">Importovať / Exportovať nastavenia Morphe</string>
+  <string name="morphe_settings_import_file">Importovať zo súboru</string>
+  <string name="morphe_settings_import_file_success">Nastavenia boli úspešne importované, klepnite na Uložiť, aby ste ich aplikovali</string>
+  <string name="morphe_settings_import_file_failed">Nepodarilo sa importovať nastavenia</string>
+  <string name="morphe_settings_export_file">Exportovať do súboru</string>
+  <string name="morphe_settings_export_file_success">Nastavenia boli úspešne exportované</string>
+  <string name="morphe_settings_export_file_failed">Nepodarilo sa exportovať nastavenia</string>
+  <string name="morphe_settings_copy_too_large_title">Nastavenia sú príliš veľké na kopírovanie</string>
+  <string name="morphe_settings_copy_too_large_message">"Vaše nastavenia sú príliš veľké na to, aby ich niektoré klávesnice skopírovali, takže časť nastavení môže byť stratená.
+
+Exportujte nastavenia do súboru, aby ste ich zachovali všetky, alebo kopírujte bez najväčších nastavení."</string>
+  <string name="morphe_settings_copy_without_large">Kopírovať bez najväčších</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Nastavenia boli skopírované, s vynechaním: %s</string>
+  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
+  <string name="morphe_settings_about_component">Záplaty</string>
+  <string name="morphe_settings_about_version">Verzia</string>
+  <string name="morphe_settings_about_prerelease">Predbežná verzia</string>
+  <string name="morphe_settings_about_update_available">Aktualizácia je k dispozícii: %s</string>
+  <string name="morphe_settings_about_update_hint">Ak chcete aktualizovať svoje záplaty, použite Morphe na opätovné zaplátovanie tejto aplikácie</string>
+  <string name="morphe_settings_about_links_header">Oficiálne odkazy</string>
+  <string name="morphe_settings_about_links_website">Webová stránka</string>
+  <string name="morphe_settings_about_links_donate">Prispieť</string>
+  <string name="morphe_settings_about_links_translations">Preklady</string>
+  <string name="morphe_settings_about_links_dev_header_up_to_date">Aktuálne</string>
+  <string name="morphe_settings_about_contributors">Prispievatelia</string>
+  <!-- Periods the contributors are listed for, picked from a menu in the header -->
+  <string name="morphe_settings_about_contributors_all_time">Za celý čas</string>
+  <string name="morphe_settings_about_contributors_6_months">6 mesiacov</string>
+  <string name="morphe_settings_about_contributors_3_months">3 mesiace</string>
+  <!-- Spoken name of the button in the header that opens the menu of periods -->
+  <string name="morphe_settings_about_contributors_period_menu">Obdobie</string>
+  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
+  <string name="morphe_settings_about_contributors_count">%s užívateľov</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s commit</string>
+  <string name="morphe_settings_about_contributor_commits">+%s commitov</string>
+  <string name="morphe_settings_about_contributor_profile">Profil na GitHub</string>
+  <!-- People who donate to Morphe -->
+  <string name="morphe_settings_about_supporters">Krajníci</string>
+  <string name="morphe_settings_about_supporters_summary">Podporovatelia na Open Collective</string>
+  <string name="morphe_settings_about_supporters_become">Staňte sa podporovateľom</string>
+  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
+  <string name="morphe_settings_about_people_more">A ešte %s ďalších</string>
+  <string name="morphe_settings_about_people_unavailable">Nepodarilo sa načítať zoznam</string>
+  <string name="morphe_settings_about_contributors_current">Aktuálny vývoj</string>
+  <string name="morphe_settings_about_contributors_prior">Predchádzajúci vývoj</string>
+  <string name="morphe_settings_about_links_morphe">Aktívny vývoj</string>
+  <string name="morphe_settings_about_links_rvx">2022 &#8209; 2025</string>
+  <string name="morphe_settings_about_links_rv">2022 &#8209; 2025</string>
+  <string name="morphe_settings_about_links_vanced">2019 &#8209; 2022</string>
+  <string name="morphe_settings_about_links_licenses">Licenčné upozornenia</string>
+  <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_screen_title">Ladenie chýb</string>
+  <string name="morphe_debug_screen_summary">Konfigurujte rozšírené možnosti pre vývojárov a diagnostické protokoly</string>
+  <string name="morphe_debug_level_title">Zaznamenávanie ladiacich informácií</string>
+  <string name="morphe_debug_level_entry_disabled">Vypnutý</string>
+  <string name="morphe_debug_level_entry_debug">Ladenie</string>
+  <string name="morphe_debug_level_entry_verbose">Podrobné</string>
+  <string name="morphe_debug_toast_on_error_title">Zobraziť oznámenie v prípade chyby Morphe</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Vypnutím chybových upozornení skryjete všetky notifikácie Morphe o chybách.
+
+Nebudete informovaný o žiadnych nečakaných udalostiach"</string>
+  <string name="morphe_debug_export_logs_title">Exportovať záznamy ladenia</string>
+  <string name="morphe_debug_export_logs_summary">Exportovať záznamy ladenia Morphe</string>
+  <string name="morphe_debug_export_logs_success">Záznamy ladenia boli exportované</string>
+  <string name="morphe_debug_export_logs_failed">Nepodarilo sa exportovať záznamy ladenia</string>
+  <string name="morphe_debug_logs_search_hint">Vyhľadávanie v záznamoch ladenia…</string>
+  <string name="morphe_debug_logs_disabled">Zaznamenávanie ladiacich informácií nie je povolené</string>
+  <string name="morphe_debug_logs_none_found">Žiadne záznamy ladenia neboli nájdené</string>
+  <string name="morphe_debug_logs_copied_to_clipboard">Záznamy ladenia skopírované</string>
+  <string name="morphe_debug_logs_failed_to_export">Nepodarilo sa exportovať záznamy ladenia: %s</string>
+  <string name="morphe_debug_logs_clear_toast">Záznamy ladenia boli vymazané</string>
+  <string name="morphe_debug_feature_flags_manager_title">Správca príznakov funkcií</string>
+  <string name="morphe_debug_feature_flags_manager_summary">Spravovať príznaky booleovských funkcií</string>
+  <string name="morphe_debug_feature_flags_manager_search_hint">Vyhľadávanie v funkciách…</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_inactive">Neaktívne (%s)</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_active">Aktívne (%s)</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_blocked">Zablokované (%s)</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_forced">Vynútené (%s)</string>
+  <string name="morphe_debug_feature_flags_manager_action_force_on">Vynútiť zapnutie</string>
+  <string name="morphe_debug_feature_flags_manager_action_force_off">Zablokovať</string>
+  <string name="morphe_debug_feature_flags_manager_toast_saved">Príznaky funkcií uložené</string>
+  <string name="morphe_debug_feature_flags_manager_toast_reset">Príznaky funkcií resetované</string>
+  <string name="morphe_debug_feature_flags_manager_toast_copied">Príznaky funkcií skopírované do schránky</string>
+  <string name="morphe_debug_feature_flags_manager_toast_no_flags">Reštartujte aplikáciu, aby ste mohli použiť toto nastavenie</string>
+  <string name="morphe_debug_feature_flags_manager_import_export_title">Export a import</string>
+  <string name="morphe_debug_feature_flags_manager_import_success">Importovaných %s funkčných prepínačov</string>
+  <string name="morphe_debug_feature_flags_manager_import_failed">Nenašli sa žiadne funkčné prepínače</string>
+  <string name="morphe_debug_feature_flags_manager_export_file_success">Funkčné prepínače sa úspešne vyexportovali</string>
+  <string name="morphe_debug_feature_flags_manager_export_file_failed">Nepodarilo sa vyexportovať funkčné prepínače</string>
+  <string name="morphe_debug_feature_flags_manager_import_file_success">Funkčné prepínače sa načítali, pre použitie ťuknite na Uložiť</string>
+  <string name="morphe_debug_feature_flags_manager_import_file_failed">Nepodarilo sa prečítať súbor</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_title">Binárne vyhľadávanie</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_start_message">"Zistí, ktorý funkčný prepínač spôsobuje správanie aplikácie.
+
+Polovica z %s prepínačov je zablokovaná a po každom reštartovaní odpoviete, či je správanie stále prítomné.
+
+Správanie reprodukujte pred spustením, inak v hľadaní chýbajú prepínače, ktoré aplikácia ešte nevyžiadala"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_start_button">Začiatok</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_no_candidates">"Žiadne funkčné prepínače na vyhľadávanie.
+
+Pri binárnom vyhľadávaní sa môžu použiť iba prepínače, ktoré aplikácia našla a nie sú momentálne vynútene zapnuté"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_status">"Krok %1$s
+
+Prepínačov zostáva: %2$s, z toho je %3$s blokovaných pre tento krok.
+
+Reštartujte aplikáciu, skontrolujte, či je správanie prítomné, a potom odpovedzte nižšie"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_in_progress">Prebieha vyhľadávanie funkčných prepínačov</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_present">Správanie je prítomné</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_absent">Správanie nie je prítomné</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_cancel">Zrušiť binárne vyhľadávanie</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_canceled">Binárne vyhľadávanie bolo zrušené</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_found">"Funkčný prepínač %s spôsobuje toto správanie.
+
+Teraz je zablokovaný"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_exhausted">"Nepodarilo sa nájsť funkčný prepínač.
+
+Zdá sa, že správanie aplikácie nie je riadené žiadnym funkčným prepínačom"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_exhausted_multiple">"Nepodarilo sa nájsť jediný funkčný prepínač.
+
+Správanie sa počas hľadania stratilo, takže môže byť zapojených viac prepínačov alebo bola jedna z odpovedí nesprávna"</string>
+  <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
+  <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Konfigurovať možnosti MicroG</string>
+  <string name="microg_settings_ai_hint">Spravovať prihlasovanie do účtu Google, GmsCore a nastavenia push oznámení na pozadí</string>
+  <string name="microg_settings_summary">Otvorte nastavenia microG</string>
+  <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
+  <string name="gms_core_toast_not_installed_message">microG nie je nainštalovaný. Nainštalujte ho</string>
+  <string name="gms_core_dialog_title">Vyžaduje sa akcia</string>
+  <string name="gms_core_dialog_outdated_message">"Vaša verzia MicroG v%1$s je zastaraná a môže spôsobovať problémy.
+
+Prosím, aktualizujte MicroG na najnovšiu verziu v%2$s"</string>
+  <string name="gms_core_dialog_ignore_text">Ignorovať</string>
+  <string name="gms_core_dialog_conflict_message">"Inštalovaný MicroG nie je odporúčaný aplikáciou Morphe:
+
+%s
+
+Ťuknite na odinštalovanie, potom znova otvorete túto aplikáciu a nainštalujte MicroG RE"</string>
+  <string name="gms_core_dialog_uninstall_text">Odinštalovať</string>
+  <!-- "Don't kill my app" should be kept in English and not translated -->
+  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"microG nemá povolenie spúšťať sa na pozadí.
+
+Postupujte podľa návodu na 'Don't kill my app' pre váš telefón a aplikujte inštrukcie na vašu inštaláciu microG.
+
+Je to potrebné pre správnu funkciu aplikácie"</string>
+  <string name="gms_core_dialog_open_website_text">Prejsť na webovú stránku</string>
+  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Aby sa predišlo problémom optimalizácie batérie pre microG musia byť vypnuté.
+
+Vypnutie optimalizácie batérie pre microG neovplyvní spotrebu batérie.
+
+Ťuknite na tlačidlo pokračovať a povoľte zmeny optimalizácie"</string>
+  <string name="morphe_gms_core_battery_optimization_dialog_title">Zobraziť dialóg pre optimalizáciu batérie pre MicroG</string>
+  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Vypnutím sa skryje výzva MicroG na optimalizáciu batérie.
+
+Ak nezmeníte optimalizácie batérie môže sa stať, že:
+• aplikácia sa môže náhodne zatvoriť,
+• upozornenia nebudú fungovať,
+• prehrávanie na pozadí nemusí fungovať"</string>
+  <string name="morphe_gms_core_remote_auth_title">Prihlásiť sa do aplikácií Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Umožňuje prihlásenie do ostatných aplikácií Google prostredníctvom MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Vyžaduje aktualizáciu na najnovšiu verziu MicroG-RE</string>
+  <!-- misc.sharesheet.openSystemShareSheetPatch -->
+  <string name="morphe_open_system_share_sheet_title">Otvoriť systémové menu zdieľania</string>
+  <string name="morphe_open_system_share_sheet_summary">Pri zdieľaní obsahu otvára systémový zdieľací panel namiesto vstavaného</string>
+  <!-- misc.gms.linkHandlingPatch -->
+  <string name="morphe_link_handling_title">Obsluha odkazov aplikáciou</string>
+  <string name="morphe_link_handling_summary">Konfigurovať odkazy na otváranie v tejto aplikácii</string>
+  <string name="morphe_link_handling_step1_title">Krok 1: Vypnite odkazy pôvodnej aplikácie</string>
+  <string name="morphe_link_handling_step1_message">Otvorte nastavenia pôvodnej aplikácie a vypnite všetky odkazy domén</string>
+  <string name="morphe_link_handling_step2_title">Krok 2: Zapnite odkazy opravenej aplikácie</string>
+  <string name="morphe_link_handling_step2_message">Otvorte nastavenia opravenej aplikácie a zapnite všetky odkazy domén</string>
+  <string name="morphe_link_handling_open">Otvorte nastavenia</string>
+  <!-- misc.checks.experimentalAppNoticePatch -->
+  <string name="morphe_experimental_app_version_dialog_title">🚨 Experimentálna výstraha 🚨</string>
+  <string name="morphe_experimental_app_version_dialog_message">"Používate experimentálnu verziu aplikácie ⚠️ &lt;b&gt;%1$s&lt;/b&gt;
+&lt;br/&gt;&lt;br/&gt;
+🔧 Očakávajte zvláštne správanie aplikácie alebo neidentifikované chyby, keďže ešte dolaďujeme záplaty pre túto verziu aplikácie.
+&lt;br/&gt;&lt;br/&gt;
+Ak sa chcete vyvarovať zbytočným problémom, potom toto radšej &lt;b&gt;odinštalujte&lt;/b&gt; a zaplátajte odporúčanú verziu aplikácie ✅ &lt;b&gt;%2$s&lt;/b&gt;"</string>
+  <string name="morphe_experimental_app_version_dialog_confirm">⚠️ Chcem experimentálnu verziu</string>
+  <string name="morphe_experimental_app_version_dialog_open_homepage">✅ Chcem stabilnú verziu</string>
+  <!-- misc.announcements.patchesUpdateNoticePatch -->
+  <string name="morphe_patches_update_notice_title">Zobrazovať oznámenia o aktualizáciách patchov v aplikácii</string>
+  <string name="morphe_patches_update_notice_entry_off">Vypnuté</string>
+  <string name="morphe_patches_update_notice_entry_stable">Stabilné vydania</string>
+  <string name="morphe_patches_update_notice_entry_dev">Stabilné a vývojové vydania</string>
+  <string name="morphe_patches_update_notice_dialog_title">Sú dostupné nové záplaty</string>
+  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (aktuálne: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_features">✨ Nové funkcie</string>
+  <string name="morphe_patches_update_notice_dialog_fixes">🐛 Opravy chýb</string>
+  <string name="morphe_patches_update_notice_dialog_other">🚀 Ďalšie zmeny</string>
+  <string name="morphe_patches_update_notice_dialog_more">…a ešte %s ďalších</string>
+  <string name="morphe_patches_update_notice_dialog_dismiss">Zavrieť</string>
+  <!-- misc.crashlog.crashLogPatch -->
+  <string name="morphe_crash_log_saved_documents">Protokol o páde uložený do používateľských dokumentov: %s</string>
+  <string name="morphe_crash_log_saved">Protokol o páde uložený: %s</string>
+  <!-- Default video quality of YouTube, YouTube Music and Reddit -->
+  <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
+  <string name="morphe_video_quality_default_entry_1">Auto</string>
+  <string name="morphe_video_quality_default_wifi_title">Predvolená kvalita videa na Wi-Fi sieti</string>
+  <string name="morphe_video_quality_default_mobile_title">Predvolená kvalita videa v mobilnej sieti</string>
+  <!-- Shared strings -->
+  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
+  <string name="morphe_about_screen_title">O aplikácii</string>
+  <string name="morphe_ads_screen_title">Reklamy</string>
+  <string name="morphe_misc_screen_title">Ostatné</string>
+  <string name="morphe_navigation_bar_screen_title">Navigačný panel</string>
+  <string name="morphe_post_buttons_screen_title">Tlačidlá príspevkov</string>
+  <string name="morphe_custom_branding_icon_title">Ikona aplikácie</string>
+  <string name="morphe_download">Stiahnuť</string>
+  <string name="morphe_hide_create_button_title">Skryť tlačidlo Create</string>
+  <string name="morphe_hide_post_comment_button_title">Skryť tlačidlo Komentáre</string>
+  <string name="morphe_sanitize_sharing_links_summary">Odstraňuje sledovacie parametre zo zdieľaných odkazov</string>
+  <string name="morphe_sanitize_sharing_links_title">Vyčistiť odkazy na zdieľanie</string>
+  <string name="morphe_settings_add">Pridať</string>
+  <string name="morphe_settings_clear">Vyčistiť</string>
+  <string name="morphe_settings_close">Zatvoriť</string>
+  <string name="morphe_settings_continue">Pokračovať</string>
+  <string name="morphe_settings_copy">Kopírovať</string>
+  <string name="morphe_settings_delete">Odstrániť</string>
+  <string name="morphe_settings_remove">Vymazať</string>
+  <string name="morphe_settings_update">Aktualizovať</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Popíšte, čo chcete</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini pre vás nájde správne nastavenia</string>
+  <string name="morphe_settings_assistant_summary_search">Nájdite správne nastavenia ich popisom</string>
+  <string name="morphe_settings_assistant_summary_local">AI vyhľadávanie vo vašom telefóne nájde nastavenia podľa toho, čo máte na mysli</string>
+  <string name="morphe_settings_assistant_suggestions">Odporúčania AI</string>
+  <string name="morphe_settings_assistant_best_matches">Najlepšie zhody</string>
+  <string name="morphe_settings_ai_search_type_title">AI vyhľadávanie</string>
+  <string name="morphe_settings_ai_search_type_entry_none">Vyhľadávanie bez AI</string>
+  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Toto zariadenie nepodporuje Gemini Nano</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Nájdite nastavenia opisom toho, čo chcete. Používa Gemini Nano priamo v zariadení</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Nájdite nastavenia opisom toho, čo chcete. Používa Gemma AI priamo v zariadení</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI vyhľadávanie je k dispozícii na novších telefónoch</string>
+  <string name="morphe_settings_ai_search_delete_title">Chcete vymazať sťahovanie AI vyhľadávania?</string>
+  <string name="morphe_settings_ai_search_delete_message">Uvoľní %s. Ak znova vyberiete Gemma Embeddings, sťahujú sa znova cez Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Odstrániť</string>
+  <string name="morphe_settings_ai_search_delete_keep">Ponechať</string>
+  <string name="morphe_settings_assistant_downloading">Príprava Gemini… %s%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Príprava Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Hľadám v %s…</string>
+  <string name="morphe_settings_assistant_unavailable">Smart odpovede vyžadujú telefón s Gemini Nano. Namiesto toho sa použije vyhľadávanie</string>
+  <string name="morphe_settings_assistant_unavailable_download">Tento telefón nemá Gemini Nano. Stiahnite si AI vyhľadávanie, aby ste našli nastavenia podľa toho, čo máte na mysli, alebo používajte vyhľadávanie podľa slov</string>
+  <string name="morphe_settings_assistant_model_failed">V tomto telefóne nebolo možné spustiť AI vyhľadávanie. Namiesto toho sa použije vyhľadávanie slov</string>
+  <string name="morphe_settings_assistant_model_download">Stiahnuť AI vyhľadávanie</string>
+  <string name="morphe_settings_assistant_model_download_title">Stiahnuť AI vyhľadávanie?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI vyhľadávanie nájde nastavenia podľa toho, čo máte na mysli, nielen podľa slov, ktoré napíšete. Stiahne si %s raz a spustí sa vo vašom telefóne, takže to, čo napíšete, z neho nikdy neodíde.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Stiahnuť</string>
+  <string name="morphe_settings_assistant_model_cancel">Zrušiť sťahovanie</string>
+  <string name="morphe_settings_assistant_model_downloading">Sťahovanie AI vyhľadávania… %s%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Kontrola sťahovania…</string>
+  <string name="morphe_settings_assistant_model_loading">Spustenie AI vyhľadávania…</string>
+  <string name="morphe_settings_assistant_model_indexing">Príprava AI vyhľadávania… %s%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Stiahnutie zlyhalo. Skontrolujte pripojenie a skúste to znova.</string>
+  <string name="morphe_settings_assistant_model_no_space">Nedostatočný úložný priestor. Na stiahnutie je potrebných %s voľného miesta.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe to zatiaľ neumie</string>
+  <string name="morphe_settings_assistant_reason_match">Zodpovedá výrazu „%s“</string>
+  <string name="morphe_settings_assistant_linked_reason">Spomenuté vyššie používateľom %s</string>
+  <string name="morphe_settings_assistant_more">Ďalšie nastavenia, ktoré môžu pomôcť</string>
+  <string name="morphe_settings_assistant_builtin_header">V nastaveniach %s</string>
+  <string name="morphe_settings_assistant_builtin_help">Ťuknutím otvorte nastavenia %s a potom postupujte podľa cesty.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, otvor nastavenia %2$s</string>
+</resources>

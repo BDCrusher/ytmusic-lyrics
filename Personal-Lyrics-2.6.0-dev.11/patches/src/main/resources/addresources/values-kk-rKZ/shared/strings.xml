@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+        <string name="summary_key">First \'item\' text\nSecond \"item\" text</string>
+
+    Good:
+        <string name="summary_key">"First 'item' text
+Second \"item\" text"</string>
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.settings.settingsResourcePatch -->
+  <string name="morphe_settings_confirm_user_dialog_title">Жалғастырғыңыз келетініңізге сенімдісіз бе?</string>
+  <string name="morphe_settings_save">Сақтау</string>
+  <string name="morphe_settings_reset">Қайта орнату</string>
+  <string name="morphe_settings_reset_color">Түсті қайта орнату</string>
+  <string name="morphe_settings_move_up">Жоғары жылжыту</string>
+  <string name="morphe_settings_move_down">Төмен жылжыту</string>
+  <string name="morphe_settings_color_invalid">Жарамсыз түс</string>
+  <string name="morphe_settings_restart_title">Қайта қосу қажет</string>
+  <string name="morphe_settings_restart_dialog_message">Осы өзгерістер күшіне енуі үшін қолданбаны қайта қосыңыз</string>
+  <string name="morphe_settings_restart">Қайта қосу</string>
+  <string name="morphe_settings_import">Импорт</string>
+  <string name="morphe_settings_import_reset">Morphe баптаулары әдепкі мәнге қайта орнатылды</string>
+  <string name="morphe_settings_import_success">%s баптаулары импортталды</string>
+  <string name="morphe_settings_import_failure_parse">Импорт сәтсіз аяқталды: %s</string>
+  <string name="morphe_settings_navigate_up">Жоғарыға өту</string>
+  <string name="morphe_settings_search_hint">Баптауларды іздеу</string>
+  <string name="morphe_settings_search_bar_hint">%s іздеу</string>
+  <string name="morphe_settings_search_idle_description">Morphe параметрлерін іздеу</string>
+  <string name="morphe_settings_screen_info_title">Туралы</string>
+  <string name="morphe_settings_search_no_results_title">\'%s\' бойынша нәтижелер табылмады</string>
+  <string name="morphe_settings_search_no_results_summary">Басқа кілт сөзді қолданып көріңіз</string>
+  <string name="morphe_settings_search_recent_searches">Соңғы іздеулер</string>
+  <string name="morphe_settings_search_more_results">Көбірек нәтижелер</string>
+  <string name="morphe_settings_search_remove_message">Іздеу тарихынан жоюды қалайсыз ба?</string>
+  <string name="morphe_settings_search_remove">Іздеу тарихынан жою</string>
+  <string name="morphe_settings_search_clear_history">Іздеу тарихын тазалау</string>
+  <string name="morphe_settings_search_clear_history_message">Барлық іздеу тарихын тазалауға сенімдісіз бе?</string>
+  <string name="morphe_settings_search_tips_title">Іздеу бойынша кеңестер</string>
+  <string name="morphe_settings_search_tips_summary">"• Оған өту үшін жолдың үстін басыңыз
+• Баптауға өту үшін оны ұзақ басып тұрыңыз
+• Іздеу сұранысын тарихқа сақтау үшін Enter басыңыз
+• Іздеу кезінде регистр және тыныс белгілері ескерілмейді
+• Басты баптаулар өшірілген қосалқы баптаулардан жоғары көрсетіледі"</string>
+  <string name="morphe_settings_search_empty_history_title">Іздеу тарихы бос</string>
+  <string name="morphe_settings_search_empty_history_summary">Іздеу тарихын сақтау үшін іздеу сұранысын енгізіп, Enter пернесін басыңыз</string>
+  <string name="morphe_settings_search_history_title">Баптаулардың іздеу тарихын көрсету</string>
+  <string name="morphe_settings_search_bar_title">Баптауларда іздеу жолағын көрсету</string>
+  <string name="morphe_settings_search_bar_summary">Баптаулар экранында баптаулар атауы мен іздеу түймесінің орнына Тіл және Толығырақ түймелері бар іздеу жолағы көрсетіледі</string>
+  <string name="morphe_settings_name_title">Morphe параметрлерінің атауы</string>
+  <string name="morphe_settings_name_default_item">Әдепкі</string>
+  <string name="morphe_settings_name_entry_2">Қосымша</string>
+  <string name="morphe_settings_name_entry_3">Түзетулер</string>
+  <string name="morphe_settings_name_entry_4">Морфинг уақыты</string>
+  <string name="morphe_settings_name_custom_item">Жеке</string>
+  <string name="morphe_settings_name_custom_item_hint">Атауды енгізіңіз</string>
+  <string name="morphe_settings_name_empty_warning">Аты бос болмауы керек</string>
+  <string name="morphe_settings_new_indicator_days_title">Жаңа параметрлерді белгілеу</string>
+  <string name="morphe_settings_new_indicator_days_summary">Жаңарту арқылы қосылған параметрлер мен опциялардың жанында нүкте көрсетілетін күндер саны</string>
+  <string name="morphe_settings_new_indicator_days_off">Өшірулі</string>
+  <string name="morphe_settings_new_indicator_clear_title">Барлық параметрлерді көрілді деп белгілеу</string>
+  <string name="morphe_settings_new_indicator_clear_summary">Барлық жаңа параметрлер мен опциялардан нүктені алып тастау</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_title">Барлық параметрлерді көрілді деп белгілеу керек пе?</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Барлық жаңа параметрлер мен опциялардан нүкте алынды. Болашақ жаңартулар арқылы қосылған параметрлер әлі де белгіленеді.</string>
+  <string name="morphe_show_menu_icons_title">Morphe баптауларының белгішелерін көрсету</string>
+  <string name="morphe_settings_menu_copy_path">Көшірілді: %s</string>
+  <string name="morphe_language_title">Morphe тілі</string>
+  <string name="morphe_language_ai_hint">Қосымшаны телефон тілінен өзге тілде қолданыңыз</string>
+  <string name="morphe_language_user_dialog_message">"Кейбір тілдер үшін аудармалар жоқ немесе толық емес болуы мүмкін.
+
+Жаңа тілдерді аудару немесе қолданыстағы аудармаларды жақсарту үшін morphe.software/translate бетіне өтіңіз"</string>
+  <string name="morphe_language_DEFAULT">Қолданба тілі</string>
+  <string name="morphe_pref_import_export_title">Импорт / Экспорт</string>
+  <string name="morphe_pref_import_export_summary">Morphe баптауларын импорттау / экспорттау</string>
+  <string name="morphe_settings_import_file">Файлдан импорттау</string>
+  <string name="morphe_settings_import_file_success">Баптаулар сәтті импортталды, қолдану үшін Сақтау түймесін басыңыз</string>
+  <string name="morphe_settings_import_file_failed">Баптауларды импорттау сәтсіз аяқталды</string>
+  <string name="morphe_settings_export_file">Файлға экспорттау</string>
+  <string name="morphe_settings_export_file_success">Баптаулар сәтті экспортталды</string>
+  <string name="morphe_settings_export_file_failed">Баптауларды экспорттау сәтсіз аяқталды</string>
+  <string name="morphe_settings_copy_too_large_title">Көшіру үшін баптаулар тым үлкен</string>
+  <string name="morphe_settings_copy_too_large_message">"Сіздің баптауларыңыз кейбір пернетақталар көшіруі үшін тым үлкен, сондықтан баптаулардың бір бөлігі жоғалуы мүмкін.
+
+Барлық баптауларды сақтау үшін оларды файлға экспорттаңыз немесе ең үлкен баптаулардысыз көшіріңіз."</string>
+  <string name="morphe_settings_copy_without_large">Ең үлкендерінсіз көшіру</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Баптаулар көшірілді, келесілер қосылмады: %s</string>
+  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
+  <string name="morphe_settings_about_component">Патчтар</string>
+  <string name="morphe_settings_about_version">Нұсқасы</string>
+  <string name="morphe_settings_about_prerelease">Алдын ала шығарылым</string>
+  <string name="morphe_settings_about_update_available">Жаңарту қолжетімді: %s</string>
+  <string name="morphe_settings_about_update_hint">Патчтарыңызды жаңарту үшін Morphe қолданып, осы қолданбаны қайта патчтеңіз</string>
+  <string name="morphe_settings_about_links_header">Ресми сілтемелер</string>
+  <string name="morphe_settings_about_links_website">Веб-сайт</string>
+  <string name="morphe_settings_about_links_donate">Қайырымдылық жасау</string>
+  <string name="morphe_settings_about_links_translations">Аудармалар</string>
+  <string name="morphe_settings_about_links_dev_header_up_to_date">Жаңартылған</string>
+  <string name="morphe_settings_about_contributors">Үлес қосушылар</string>
+  <!-- Periods the contributors are listed for, picked from a menu in the header -->
+  <string name="morphe_settings_about_contributors_all_time">Барлық уақыт</string>
+  <string name="morphe_settings_about_contributors_6_months">6 ай</string>
+  <string name="morphe_settings_about_contributors_3_months">3 ай</string>
+  <!-- Spoken name of the button in the header that opens the menu of periods -->
+  <string name="morphe_settings_about_contributors_period_menu">Уақыт кезеңі</string>
+  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
+  <string name="morphe_settings_about_contributors_count">%s пайдаланушы</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s коммит</string>
+  <string name="morphe_settings_about_contributor_commits">+%s коммит</string>
+  <string name="morphe_settings_about_contributor_profile">GitHub профилі</string>
+  <!-- People who donate to Morphe -->
+  <string name="morphe_settings_about_supporters">Қолдаушылар</string>
+  <string name="morphe_settings_about_supporters_summary">Open Collective платформасындағы қолдаушылар</string>
+  <string name="morphe_settings_about_supporters_become">Қолдаушы болу</string>
+  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
+  <string name="morphe_settings_about_people_more">Және тағы %s адам</string>
+  <string name="morphe_settings_about_people_unavailable">Тізімді жүктеу мүмкін болмады</string>
+  <string name="morphe_settings_about_contributors_current">Ағымдағы әзірлеу</string>
+  <string name="morphe_settings_about_contributors_prior">Алдыңғы әзірлеу</string>
+  <string name="morphe_settings_about_links_morphe">Белсенді әзірлеу</string>
+  <string name="morphe_settings_about_links_rvx">2022 &#8209; 2025</string>
+  <string name="morphe_settings_about_links_rv">2022 &#8209; 2025</string>
+  <string name="morphe_settings_about_links_vanced">2019 &#8209; 2022</string>
+  <string name="morphe_settings_about_links_licenses">Лицензиялық ескертулер</string>
+  <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_screen_title">Жөндеу</string>
+  <string name="morphe_debug_screen_summary">Кеңейтілген әзірлеуші параметрлері мен диагностикалық логтарды баптау</string>
+  <string name="morphe_debug_level_title">Дебаг логтау</string>
+  <string name="morphe_debug_level_entry_disabled">Өшірілген</string>
+  <string name="morphe_debug_level_entry_debug">Дебаг</string>
+  <string name="morphe_debug_level_entry_verbose">Толықтырылған</string>
+  <string name="morphe_debug_toast_on_error_title">Morphe қатесі кезінде хабарламаны көрсету</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Қателіктер туралы toast-хабарламаларды өшіру Morphe-тің барлық қателік хабарландыруларын жасырады.
+
+Кез келген күтпеген оқиғалар туралы сізге хабарланбайды"</string>
+  <string name="morphe_debug_export_logs_title">Дебаг логтарын экспорттау</string>
+  <string name="morphe_debug_export_logs_summary">Morphe дебаг логтарын экспорттау</string>
+  <string name="morphe_debug_export_logs_success">Дебаг логтары сәтті экспортталды</string>
+  <string name="morphe_debug_export_logs_failed">Дебаг логтарын экспорттау сәтсіз аяқталды</string>
+  <string name="morphe_debug_logs_search_hint">Дебаг логтарын іздеу…</string>
+  <string name="morphe_debug_logs_disabled">Дебаг логтары өшірілген</string>
+  <string name="morphe_debug_logs_none_found">Дебаг логтары табылмады</string>
+  <string name="morphe_debug_logs_copied_to_clipboard">Дебаг логтары көшірілді</string>
+  <string name="morphe_debug_logs_failed_to_export">Дебаг логтарын экспорттау сәтсіз аяқталды: %s</string>
+  <string name="morphe_debug_logs_clear_toast">Дебаг логтары тазартылды</string>
+  <string name="morphe_debug_feature_flags_manager_title">Функция белгілерінің менеджері</string>
+  <string name="morphe_debug_feature_flags_manager_summary">Логикалық функция белгілерін басқару</string>
+  <string name="morphe_debug_feature_flags_manager_search_hint">Функция белгілерін іздеу…</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_inactive">Белсенді емес (%s)</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_active">Белсенді (%s)</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_blocked">Блокталған (%s)</string>
+  <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_forced">Мәжбүрленген (%s)</string>
+  <string name="morphe_debug_feature_flags_manager_action_force_on">Мәжбүрлеп қосу</string>
+  <string name="morphe_debug_feature_flags_manager_action_force_off">Блоктау</string>
+  <string name="morphe_debug_feature_flags_manager_toast_saved">Функция флагтары сақталды</string>
+  <string name="morphe_debug_feature_flags_manager_toast_reset">Функция белгілері қайта орнатылды</string>
+  <string name="morphe_debug_feature_flags_manager_toast_copied">Функция белгілері алмасу буферіне көшірілді</string>
+  <string name="morphe_debug_feature_flags_manager_toast_no_flags">Осы параметрді қолдану үшін қолданбаны қайта қосыңыз</string>
+  <string name="morphe_debug_feature_flags_manager_import_export_title">Экспорт және импорт</string>
+  <string name="morphe_debug_feature_flags_manager_import_success">%s функция белгілері импортталды</string>
+  <string name="morphe_debug_feature_flags_manager_import_failed">Функция белгілері табылмады</string>
+  <string name="morphe_debug_feature_flags_manager_export_file_success">Функция белгілері сәтті экспортталды</string>
+  <string name="morphe_debug_feature_flags_manager_export_file_failed">Функция белгілерін экспорттау сәтсіз аяқталды</string>
+  <string name="morphe_debug_feature_flags_manager_import_file_success">Функция белгілері жүктелді, қолдану үшін «Сақтау» түймесін басыңыз</string>
+  <string name="morphe_debug_feature_flags_manager_import_file_failed">Файлды оқу мүмкін болмады</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_title">Екілік іздеу</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_start_message">"Қолданба мінез-құлқына қай функция белгісі әсер ететінін анықтайды.
+
+%s белгісінің жартысы бұғатталған, әр қайта қосудан кейін сіз мінез-құлықтың әлі де бар-жоғын айтасыз.
+
+Бастамас бұрын мінез-құлықты бір рет қайталаңыз, әйтпесе қолданба әлі сұрамаған белгілер іздеуден тыс қалады"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_start_button">Бастау</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_no_candidates">"Іздеу үшін мүмкіндік белгілері жоқ.
+
+Екілік іздеуде тек қолданба қолданған және қазіргі уақытта мәжбүрлеп қосылмаған белгілерді ғана пайдалануға болады"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_status">"Қадам %1$s
+
+%2$s белгі қалды, оның %3$s-і осы қадам үшін бұғатталды.
+
+Қолданбаны қайта қосыңыз, мінез-құлықтың бар-жоғын тексеріңіз, содан кейін төменде жауап беріңіз"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_in_progress">Мүмкіндік белгісін іздеу жүріп жатыр</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_present">Мінез-құлық бар</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_absent">Мінез-құлық жоқ</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_cancel">Екілік іздеуді тоқтату</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_canceled">Екілік іздеу тоқтатылды</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_found">"%s мүмкіндік белгісі осы мінез-құлыққа себеп болады.
+
+Ол қазір бұғатталды"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_exhausted">"Функция белгісі табылмады.
+
+Қосымша мінез-құлқы функция белгісімен басқарылмайтын сияқты"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_exhausted_multiple">"Бір ғана функция белгісін табу мүмкін болмады.
+
+Іздеу кезінде мінез-құлық ерте жоғалды, сондықтан бірнеше белгі қатысуы мүмкін немесе жауаптардың бірі қате болды"</string>
+  <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
+  <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">MicroG параметрлерін баптау</string>
+  <string name="microg_settings_ai_hint">Google аккаунтына кіруді, GmsCore және фондық push-хабарлама параметрлерін басқарыңыз</string>
+  <string name="microg_settings_summary">MicroG параметрлерін ашу</string>
+  <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
+  <string name="gms_core_toast_not_installed_message">MicroG орнатылмаған. Оны орнатыңыз</string>
+  <string name="gms_core_dialog_title">Әрекет қажет</string>
+  <string name="gms_core_dialog_outdated_message">"Сіздің MicroG v%1$s нұсқаңыз ескірген және бұл мәселелер тудыруы мүмкін.
+
+MicroG-ні соңғы v%2$s нұсқасына дейін жаңартыңыз"</string>
+  <string name="gms_core_dialog_ignore_text">Елемеу</string>
+  <string name="gms_core_dialog_conflict_message">"Орнатылған MicroG нұсқасын Morphe ұсынбайды:
+
+%s
+
+Оны жою үшін басыңыз, содан кейін осы қолданбаны қайта ашып, MicroG RE нұсқасын орнатыңыз"</string>
+  <string name="gms_core_dialog_uninstall_text">Жою</string>
+  <!-- "Don't kill my app" should be kept in English and not translated -->
+  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG қолданбасында фондық режимде жұмыс істеуге рұқсат жоқ.
+
+Телефоныңыз үшін \"Don't kill my app\" нұсқаулығын оқып, оны MicroG орнатылған жерге қолданыңыз.
+
+Бұл қолданбаның жұмыс істеуі үшін қажет"</string>
+  <string name="gms_core_dialog_open_website_text">Веб-сайтты ашу</string>
+  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Мәселелердің алдын алу үшін MicroG батареясын оңтайландыру мүмкіндігі өшірілуі тиіс.
+
+MicroG үшін батареяны оңтайландыруды өшіру батареяны пайдалануға кері әсер етпейді.
+
+«Жалғастыру» батырмасын басып, оңтайландыру өзгерістеріне рұқсат беріңіз"</string>
+  <string name="morphe_gms_core_battery_optimization_dialog_title">MicroG батареясын оңтайландыру диалогын көрсету</string>
+  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Мұны өшіру MicroG батареясын оңтайландыру туралы хабарламасын жасырады.
+
+Егер батареяны оңтайландыру өзгертілмесе, келесі жағдайлар болуы мүмкін:
+• Қосымша кездейсоқ жабылуы мүмкін
+• Хабарламалар жұмыс істемеуі мүмкін
+• Фонда ойнату жұмыс істемеуі мүмкін"</string>
+  <string name="morphe_gms_core_remote_auth_title">Google қолданбаларына кіру</string>
+  <string name="morphe_gms_core_remote_auth_summary">MicroG арқылы басқа Google қолданбаларына кіруге мүмкіндік береді</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Соңғы MicroG-RE нұсқасына жаңарту талап етіледі</string>
+  <!-- misc.sharesheet.openSystemShareSheetPatch -->
+  <string name="morphe_open_system_share_sheet_title">Жүйелік бөлісу парағын ашу</string>
+  <string name="morphe_open_system_share_sheet_summary">Мазмұнмен бөліскен кезде қолданбадағының орнына жүйелік бөлісу парағын ашады</string>
+  <!-- misc.gms.linkHandlingPatch -->
+  <string name="morphe_link_handling_title">Қолданба сілтемелерін өңдеу</string>
+  <string name="morphe_link_handling_summary">Сілтемелерді осы қолданбада ашуды баптау</string>
+  <string name="morphe_link_handling_step1_title">1-қадам: Түпнұсқа қолданба сілтемелерін өшіру</string>
+  <string name="morphe_link_handling_step1_message">Түпнұсқа қолданбаның параметрлерін ашып, барлық домен сілтемелерін өшіріңіз</string>
+  <string name="morphe_link_handling_step2_title">2-қадам: Патчтелген қолданба сілтемелерін қосу</string>
+  <string name="morphe_link_handling_step2_message">Патчтелген қолданбаның параметрлерін ашып, барлық домен сілтемелерін қосыңыз</string>
+  <string name="morphe_link_handling_open">Параметрлерді ашу</string>
+  <!-- misc.checks.experimentalAppNoticePatch -->
+  <string name="morphe_experimental_app_version_dialog_title">🚨 Эксперименталдық ескерту 🚨</string>
+  <string name="morphe_experimental_app_version_dialog_message">"Сіз ⚠️ &lt;b&gt;%1$s&lt;/b&gt; қолданбасының эксперименталдық нұсқасын қолданып жатырсыз
+&lt;br/&gt;&lt;br/&gt;
+🔧 Осы нұсқа үшін патчтарды баптай келе, қолданбаның ерекше жұмысын немесе белгісіз қателерді күтіңіз.
+&lt;br/&gt;&lt;br/&gt;
+Егер сізге ең тұрақты жұмыс керек болса, онда мұны &lt;b&gt;жойыңыз&lt;/b&gt; және ✅ &lt;b&gt;%2$s&lt;/b&gt; ұсынылған нұсқасын орнатыңыз"</string>
+  <string name="morphe_experimental_app_version_dialog_confirm">⚠️ Маған эксперименталдық нұсқа керек</string>
+  <string name="morphe_experimental_app_version_dialog_open_homepage">✅ Маған тұрақты нұсқа керек</string>
+  <!-- misc.announcements.patchesUpdateNoticePatch -->
+  <string name="morphe_patches_update_notice_title">Патч жаңартулары туралы қолданба ішіндегі хабарламаны көрсету</string>
+  <string name="morphe_patches_update_notice_entry_off">Өшіру</string>
+  <string name="morphe_patches_update_notice_entry_stable">Тұрақты нұсқалар</string>
+  <string name="morphe_patches_update_notice_entry_dev">Тұрақты және әзірлеу нұсқалары</string>
+  <string name="morphe_patches_update_notice_dialog_title">Жаңа патчтар қолжетімді</string>
+  <string name="morphe_patches_update_notice_dialog_message">Morphe патчтары &lt;b&gt;%1$s&lt;/b&gt; (ағымдағы: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_features">✨ Жаңа мүмкіндіктер</string>
+  <string name="morphe_patches_update_notice_dialog_fixes">🐛 Қателерді түзету</string>
+  <string name="morphe_patches_update_notice_dialog_other">🚀 Басқа өзгерістер</string>
+  <string name="morphe_patches_update_notice_dialog_more">…және тағы %s</string>
+  <string name="morphe_patches_update_notice_dialog_dismiss">Жабу</string>
+  <!-- misc.crashlog.crashLogPatch -->
+  <string name="morphe_crash_log_saved_documents">Қателік журналы пайдаланушы құжаттарына сақталды: %s</string>
+  <string name="morphe_crash_log_saved">Қателік журналы сақталды: %s</string>
+  <!-- Default video quality of YouTube, YouTube Music and Reddit -->
+  <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
+  <string name="morphe_video_quality_default_entry_1">Авто</string>
+  <string name="morphe_video_quality_default_wifi_title">Wi-Fi желісіндегі бейне сапасының әдепкі мәні</string>
+  <string name="morphe_video_quality_default_mobile_title">Мобильді желідегі бейне сапасының әдепкі мәні</string>
+  <!-- Shared strings -->
+  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
+  <string name="morphe_about_screen_title">Туралы</string>
+  <string name="morphe_ads_screen_title">Жарнамалар</string>
+  <string name="morphe_misc_screen_title">Әртүрлі</string>
+  <string name="morphe_navigation_bar_screen_title">Навигациялық панель</string>
+  <string name="morphe_post_buttons_screen_title">Жазба түймелері</string>
+  <string name="morphe_custom_branding_icon_title">Қолданба белгішесі</string>
+  <string name="morphe_download">Жүктеу</string>
+  <string name="morphe_hide_create_button_title">«Жасау» түймесін жасыру</string>
+  <string name="morphe_hide_post_comment_button_title">Пікір түймесін жасыру</string>
+  <string name="morphe_sanitize_sharing_links_summary">Бөлісілген сілтемелерден бақылау сұраныс параметрлерін жояды</string>
+  <string name="morphe_sanitize_sharing_links_title">Бөлісілген сілтемелерді тазарту</string>
+  <string name="morphe_settings_add">Қосу</string>
+  <string name="morphe_settings_clear">Тазалау</string>
+  <string name="morphe_settings_close">Жабу</string>
+  <string name="morphe_settings_continue">Жалғастыру</string>
+  <string name="morphe_settings_copy">Көшіру</string>
+  <string name="morphe_settings_delete">Өшіру</string>
+  <string name="morphe_settings_remove">Алыпа тастау</string>
+  <string name="morphe_settings_update">Жаңарту</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Не қалайтыныңызды сипаттаңыз</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini сіз үшін тиісті параметрлерді табады</string>
+  <string name="morphe_settings_assistant_summary_search">Параметрлерді сипаттау арқылы табыңыз</string>
+  <string name="morphe_settings_assistant_summary_local">Телефоныңыздағы AI іздеу параметрлерді сіздің мағынаңыз бойынша табады</string>
+  <string name="morphe_settings_assistant_suggestions">AI ұсыныстары</string>
+  <string name="morphe_settings_assistant_best_matches">Ең сәйкес нәтижелер</string>
+  <string name="morphe_settings_ai_search_type_title">ЖИ іздеу</string>
+  <string name="morphe_settings_ai_search_type_entry_none">AI-сіз іздеу</string>
+  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano бұл құрылғыда қолдау көрсетілмейді</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Баптауларды өзіңізге қажетті нәрсені сипаттау арқылы табыңыз. Құрылғыдағы Gemini Nano қолданылады</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Баптауларды өзіңізге қажетті нәрсені сипаттау арқылы табыңыз. Құрылғыдағы Gemma AI қолданылады</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">ЖИ іздеу жаңа телефондарда қолжетімді</string>
+  <string name="morphe_settings_ai_search_delete_title">ЖИ іздеу жүктемесін жою керек пе?</string>
+  <string name="morphe_settings_ai_search_delete_message">%s босатады. Егер Gemma Embeddings-ті қайта таңдасаңыз, ол Wi-Fi арқылы қайта жүктеледі.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Жою</string>
+  <string name="morphe_settings_ai_search_delete_keep">Сақтау</string>
+  <string name="morphe_settings_assistant_downloading">Gemini дайындалуда… %s%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Gemini дайындалуда…</string>
+  <string name="morphe_settings_assistant_looking">%s бөлімінен ізделіп жатыр…</string>
+  <string name="morphe_settings_assistant_unavailable">Ақылды жауаптар үшін Gemini Nano бар телефон қажет. Оның орнына іздеу қолданылады</string>
+  <string name="morphe_settings_assistant_unavailable_download">Бұл телефонда Gemini Nano жоқ. Мағынасына қарай параметрлерді табу үшін AI іздеуді жүктеңіз немесе сөзбен іздеуді қолдана беріңіз</string>
+  <string name="morphe_settings_assistant_model_failed">Бұл телефонда AI іздеуді іске қосу мүмкін болмады. Оның орнына сөзбен іздеу қолданылады</string>
+  <string name="morphe_settings_assistant_model_download">AI іздеуді жүктеу</string>
+  <string name="morphe_settings_assistant_model_download_title">AI іздеуді жүктеу керек пе?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI іздеу параметрлерді тек жазылған сөздер бойынша емес, мағынасына қарай табады. Ол %s файлын бір рет жүктеп алып, телефоныңызда жұмыс істейді, сондықтан жазғандарыңыз құрылғыдан ешқашан шықпайды.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Жүктеу</string>
+  <string name="morphe_settings_assistant_model_cancel">Жүктеуді болдырмау</string>
+  <string name="morphe_settings_assistant_model_downloading">ЖИ іздеу жүктелуде… %s%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Жүктеу тексерілуде…</string>
+  <string name="morphe_settings_assistant_model_loading">ЖИ іздеу басталуда…</string>
+  <string name="morphe_settings_assistant_model_indexing">ЖИ іздеу дайындалуда… %s%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Жүктеу сәтсіз аяқталды. Байланысты тексеріп, қайтадан көріңіз.</string>
+  <string name="morphe_settings_assistant_model_no_space">Жад жеткіліксіз. Жүктеу үшін %s бос орын қажет.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe әлі мұны жасай алмайды</string>
+  <string name="morphe_settings_assistant_reason_match">«%s» сәйкес келеді</string>
+  <string name="morphe_settings_assistant_linked_reason">Жоғарыда %s атап өткен</string>
+  <string name="morphe_settings_assistant_more">Көмектесуі мүмкін басқа параметрлер</string>
+  <string name="morphe_settings_assistant_builtin_header">%s баптауларында</string>
+  <string name="morphe_settings_assistant_builtin_help">%s баптауларын ашу үшін түртіңіз, содан кейін жолды орындаңыз.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s параметрлерін аш</string>
+</resources>
