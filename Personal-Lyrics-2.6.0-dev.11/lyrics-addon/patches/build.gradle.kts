@@ -42,6 +42,12 @@ tasks.test {
     val addonBundle = project.tasks.named<Jar>("jar").flatMap { it.archiveFile }
     systemProperty("addonBundle", addonBundle.get().asFile.absolutePath)
     inputs.file(addonBundle)
+    for (key in listOf("targetVersion", "targetVersionCode")) {
+        providers.gradleProperty(key).orNull?.let { value ->
+            systemProperty(key, value)
+            inputs.property(key, value)
+        }
+    }
     originalApk.orNull?.let { systemProperty("originalApk", it); inputs.file(it) }
     officialBundle.orNull?.let {
         systemProperty("officialBundle", it)

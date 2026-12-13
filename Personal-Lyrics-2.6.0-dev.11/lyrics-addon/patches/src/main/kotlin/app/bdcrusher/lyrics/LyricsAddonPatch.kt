@@ -46,12 +46,20 @@ val lyricsAddon = patch(
             "6a2f65ec694a6a632acdcb5080912a565f903d4b8d83f0eb8e44fbdf2660d8e1",
             "a2a1ad7ba7f41dfca4514e2afeb90691719af6d0fdbed4b09bbf0ed897701ceb",
         ),
-        targets = listOf(AppTarget(
-            version = "9.49.53",
-            versionCodes = mapOf(SupportedAbi.ARM64_V8A to 94953240),
-            minSdk = 28,
-            isExperimental = true,
-        )),
+        targets = listOf(
+            AppTarget(
+                version = "9.50.51",
+                versionCodes = mapOf(SupportedAbi.ARM64_V8A to 95051240),
+                minSdk = 28,
+                isExperimental = true,
+            ),
+            AppTarget(
+                version = "9.49.53",
+                versionCodes = mapOf(SupportedAbi.ARM64_V8A to 94953240),
+                minSdk = 28,
+                isExperimental = true,
+            ),
+        ),
     ))
 
     extendWith(java.util.function.Supplier {
@@ -122,7 +130,7 @@ val lyricsAddon = patch(
 
         val click = panel.methods.singleOrNull {
             it.name == "seekToLyricsTime" && it.parameterTypes.map(CharSequence::toString) == listOf("J", "I")
-        } ?: throw PatchException("This build expects Morphe Patches 2.6.0-dev.11 (lyrics seek contract missing).")
+        } ?: throw PatchException("Unsupported Morphe lyrics seek contract. Use the official bundle listed for your APK.")
         val video = mutableClassDefBy(VIDEO)
         val original = video.methods.single { it.name == "seekTo" && it.parameterTypes == listOf("J") }
         val exact = ImmutableMethod(

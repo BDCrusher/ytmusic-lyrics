@@ -23,6 +23,8 @@ class LyricsAddonIntegrationTest {
         val official = System.getProperty("officialBundle")?.let(::File)
         val apk = System.getProperty("originalApk")?.let(::File)
         assumeTrue(official != null && apk != null, "Pass -PofficialBundle and -PoriginalApk")
+        val targetVersion = requireNotNull(System.getProperty("targetVersion")) { "Pass -PtargetVersion" }
+        val targetVersionCode = requireNotNull(System.getProperty("targetVersionCode")) { "Pass -PtargetVersionCode" }.toInt()
         val addon = File(requireNotNull(System.getProperty("addonBundle")))
         val sdk = File(requireNotNull(System.getenv("ANDROID_HOME")))
         ZipFile(addon).use {
@@ -35,12 +37,12 @@ class LyricsAddonIntegrationTest {
             val loaded = loadPatchesFromJar(order.toSet())
             val selected = loaded.filter { patch ->
                 patch.default && patch.compatibility?.any {
-                    it.packageName == "com.google.android.apps.youtube.music" && it.supports("9.49.53", 94953240)
+                    it.packageName == "com.google.android.apps.youtube.music" && it.supports(targetVersion, targetVersionCode)
                 } == true
             }.toSet()
             assertEquals(1, selected.count { it.name == "BDCrusher Lyrics" })
             assertEquals(1, selected.count { it.name == "Third-party lyrics" })
-            println("Source order ${order.map { it.name }} selected ${selected.size} patches")
+            println("Tested target $targetVersion/$targetVersionCode, source order ${order.map { it.name }} selected ${selected.size} patches")
             Patcher(PatcherConfig(apk!!, workspace.resolve("order-$index"), verifier = SdkDexVerifier(sdk))).use { patcher ->
                 patcher += selected
                 runBlocking {
