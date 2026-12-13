@@ -24,7 +24,7 @@ class LyricsAddonIntegrationTest {
         val apk = System.getProperty("originalApk")?.let(::File)
         assumeTrue(official != null && apk != null, "Pass -PofficialBundle and -PoriginalApk")
         val targetVersion = requireNotNull(System.getProperty("targetVersion")) { "Pass -PtargetVersion" }
-        val targetVersionCode = requireNotNull(System.getProperty("targetVersionCode")) { "Pass -PtargetVersionCode" }.toInt()
+        val targetVersionCode = requireNotNull(System.getProperty("targetVersionCode")) { "Pass -PtargetVersionCode" }.toLong()
         val addon = File(requireNotNull(System.getProperty("addonBundle")))
         val sdk = File(requireNotNull(System.getenv("ANDROID_HOME")))
         ZipFile(addon).use {
