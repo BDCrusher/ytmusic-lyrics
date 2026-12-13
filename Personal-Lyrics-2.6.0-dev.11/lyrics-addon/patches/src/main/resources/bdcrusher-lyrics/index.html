@@ -6,7 +6,19 @@
 <body><div id="track" class="sr-only" aria-live="polite"></div>
 <main id="scroll"><div id="lyrics"></div><footer id="credits" hidden></footer></main><p id="empty" role="status" aria-live="polite">Play a song to see lyrics.</p><button id="resume" hidden>Resume scrolling</button>
 <section id="dock" aria-label="Lyrics controls">
+<div class="dock-actions">
+<button id="appearance" type="button" aria-expanded="false" aria-controls="appearance-settings">Appearance</button>
 <button id="collapse" aria-label="Collapse lyrics controls" aria-expanded="true" aria-controls="dock-content">⌄</button>
+<button id="morphe-view" type="button">Morphe view</button>
+</div>
+<fieldset id="appearance-settings" hidden>
+  <legend>Lyrics appearance</legend>
+  <label><input id="letter-wave" type="checkbox" checked> Letter wave</label>
+  <label><input id="reduce-motion" type="checkbox"> Reduce motion</label>
+  <label><input id="passive-scroll" type="checkbox"> Slow scroll for untimed lyrics</label>
+  <label for="line-spacing">Line spacing <output id="line-spacing-value" for="line-spacing">100%</output></label>
+  <input id="line-spacing" type="range" min="85" max="145" step="5" value="100">
+</fieldset>
 <div id="dock-content"><div class="dock-inner">
 <div class="source-row"><button id="earlier" aria-label="Lyrics 100 milliseconds earlier">−</button>
 <div class="source-pill"><button id="previous" aria-label="Previous lyric source">‹</button>

@@ -122,6 +122,22 @@ body.lyrics-hide-instrumental .blyrics--instrumental-icon {
   visibility: hidden;
 }
 
-/* Source, translation and refresh actions are handled by the native panel. */
-#previous,#next,#source-health,#translate,#romanize,#refresh,#connection { display:none !important; }
-#source-label { pointer-events:none; }
+/* Morphe owns the source and conversion actions. */
+#source-health, #connection { display:none !important; }
+.dock-actions { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:6px; margin-bottom:7px; }
+.dock-actions button { padding-inline:7px; font-size:12px; white-space:nowrap; }
+.dock-actions #collapse { margin:0; justify-self:center; }
+.dock-actions button:first-child { justify-self:end; }
+.dock-actions button:last-child { justify-self:start; }
+#appearance-settings { pointer-events:auto; margin:0 auto 8px; width:min(100%,300px); padding:3px 12px 10px; border-radius:16px; border:1px solid #ffffff38; background:var(--bd-status-bg,#222); text-align:start; font-size:13px; }
+#appearance-settings legend { padding-inline:5px; }
+#appearance-settings label { display:flex; align-items:center; gap:7px; min-height:36px; }
+#appearance-settings label:has(output) { justify-content:space-between; }
+#appearance-settings input[type="checkbox"] { width:18px; height:18px; }
+#appearance-settings input[type="range"] { width:100%; margin:3px 0; }
+#appearance-settings input { accent-color:#79b7ff; }
+#resume { background:var(--bd-status-bg,#222); }
+#lyrics .blyrics--line { line-height:calc(var(--blyrics-line-height) * var(--bd-line-spacing,1)); }
+.blyrics--line.bd-only > .blyrics-line-main, .blyrics--line.bd-only > .blyrics-bidi-run { display:none; }
+.bd-replacement { color:var(--blyrics-lyric-inactive-color); }
+.blyrics--active .bd-replacement { color:var(--blyrics-lyric-active-color); }

@@ -870,20 +870,19 @@
 
   // web/node_modules/@braccato/core/dist/engine/userScroll.js
   var PAUSING_LYRICS_SCROLL_LOG = "Pausing Lyrics Autoscroll Due to User Scroll";
-  var USER_SCROLL_RESUME_DELAY_MS = 25e3;
-  var UNSYNCED_USER_SCROLL_RESUME_DELAY_MS = 5e3;
   var ENGINE_SCROLL_EVENT_WINDOW_MS = 2e3;
   function resetScrollResume(engine) {
     engine.scrollResumeTime = 0;
   }
-  function noteUserScroll(engine, lyricsAreUnsynced) {
-    if (lyricsAreUnsynced) {
-      if (isPassiveDriftScroll(engine))
+  function noteUserScroll(engine, lyricsAreUnsynced, manual = false) {
+    if (!manual) {
+      if (lyricsAreUnsynced) {
+        if (isPassiveDriftScroll(engine)) return;
+      } else if (engine.skipScrolls > 0) {
+        engine.skipScrolls--;
+        engine.skipScrollsDecayTimes.shift();
         return;
-    } else if (engine.skipScrolls > 0) {
-      engine.skipScrolls--;
-      engine.skipScrollsDecayTimes.shift();
-      return;
+      }
     }
     dropPendingLineScroll(engine);
     if (engine.host.isLoaderActive())
@@ -891,7 +890,7 @@
     const now = Date.now();
     if (engine.scrollResumeTime < now)
       engine.host.log(PAUSING_LYRICS_SCROLL_LOG);
-    engine.scrollResumeTime = now + (lyricsAreUnsynced ? UNSYNCED_USER_SCROLL_RESUME_DELAY_MS : USER_SCROLL_RESUME_DELAY_MS);
+    engine.scrollResumeTime = Infinity;
     engine.wasUserScrolling = true;
     engine.host.setResumeAffordanceVisible(true);
     engine.lyricsContainer?.classList.add(USER_SCROLLING_CLASS);
@@ -4557,10 +4556,10 @@
         imageMediaQueries = [];
         engine.destroy();
       },
-      noteUserScroll() {
+      noteUserScroll(manual) {
         if (isDestroyed)
           return;
-        noteUserScroll(engine, hasUnsyncedLyrics(engine));
+        noteUserScroll(engine, hasUnsyncedLyrics(engine), manual);
       },
       noteVisibilityChange() {
         if (isDestroyed)
@@ -9983,17 +9982,53 @@
     choose(true);
   }
   var dockSignature = "";
+  var morpheSources = [];
+  var conversions = [];
+  var nativeControls = {};
+  function showAppearance(open) {
+    $("appearance-settings").hidden = !open;
+    $("appearance").setAttribute("aria-expanded", String(open));
+  }
+  function renderMorpheSources() {
+    const menu = $("source-menu");
+    menu.replaceChildren();
+    for (const source of morpheSources) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = source.name + (source.synced ? " · Synced" : " · Untimed");
+      button.setAttribute("role", "menuitemradio");
+      button.setAttribute("aria-checked", String(source.selected));
+      button.classList.toggle("selected", source.selected);
+      button.onclick = () => {
+        closeSources();
+        if (!source.selected) native.selectSource(generation, source.index);
+      };
+      menu.append(button);
+    }
+    if (nativeControls.canRefresh && !nativeControls.refreshing) {
+      const more = document.createElement("button");
+      more.type = "button";
+      more.setAttribute("role", "menuitem");
+      more.textContent = "Find next result";
+      more.onclick = () => {
+        closeSources();
+        native.action(generation, "refresh");
+      };
+      menu.append(more);
+    }
+    positionSources();
+  }
   function updateDock() {
     updateHealth();
     const key = selected + "|" + availableKeys.join("|");
     if (dockSignature === key) return;
     dockSignature = key;
     const entry = config(selected), i = availableKeys.indexOf(selected);
-    $("source-name").textContent = entry?.name || (availableKeys.length ? "Choose a source" : sourceHealth.pending ? "Checking sources" : "Lyric sources");
-    $("source-position").textContent = i < 0 ? "" : `${i + 1}/${availableKeys.length}`;
+    $("source-name").textContent = currentResult?.source || entry?.name || (availableKeys.length ? "Choose a source" : sourceHealth.pending ? "Checking sources" : "Lyric sources");
+    if (!native?.sources) $("source-position").textContent = i < 0 ? "" : (i + 1) + "/" + availableKeys.length;
     svgInto($("source-icon"), icon(selected));
     $("source-icon").style.color = catalog.colors[entry?.type] || "inherit";
-    $("previous").disabled = $("next").disabled = availableKeys.length < 2;
+    $("previous").disabled = $("next").disabled = (native?.sources ? morpheSources : availableKeys).length < 2;
     const menu = $("source-menu");
     menu.replaceChildren();
     menu.style.setProperty("--dock-accent", catalog.colors[entry?.type] || "#fde69b");
@@ -10021,7 +10056,11 @@
     $("collapse").setAttribute("aria-label", collapsed ? "Expand lyrics controls" : "Collapse lyrics controls");
     $("dock-content").inert = collapsed;
     closeSources();
-    if (persist) native?.dock(collapsed);
+    if (persist) {
+      settings.dockCollapsed = collapsed;
+      if (collapsed) showAppearance(false);
+      native?.dock(collapsed);
+    }
   }
   var dockLayoutTimer;
   var lastDockClearance = -1;
@@ -10043,7 +10082,10 @@
     if (event.propertyName === "grid-template-rows") settleDockLayout();
   });
   var enrichmentRequested = /* @__PURE__ */ new Set();
+  var manualScrollUntil = 0;
   function resumeFollow() {
+    manualScrollUntil = 0;
+    $("resume").hidden = true;
     renderer.resumeAutoscroll();
   }
   var renderer = createLyricsRenderer({ document, window, mount: $("lyrics"), host: {
@@ -10182,6 +10224,7 @@
     selected = key;
     currentResult = result;
     updateDock();
+    $("source-name").textContent = result.source;
     const displayLyrics = settings.stripPunctuation ? result.lyrics.map((line) => {
       if (line.isInstrumental) return line;
       const strip = (text) => text.replace(/[.!?,;:…。，、！？；：]+(\s*)$/u, "$1");
@@ -10254,6 +10297,43 @@
         injectRomanization(document, line, renderer.lines[index], lyric.romanization, lyric.timedRomanization);
       }
     });
+    if (native?.action) decorateMorpheConversions();
+  }
+  function decorateMorpheConversions() {
+    const lines = $("lyrics").querySelectorAll(".blyrics--line");
+    const normalize = (text) => String(text || "").normalize("NFKC").replace(/\s+/g, " ").trim();
+    const indexed = new Map();
+    for (const row of conversions) {
+      const key = normalize(row.text);
+      if (!indexed.has(key)) indexed.set(key, []);
+      indexed.get(key).push(row);
+    }
+    currentResult?.lyrics.forEach((lyric, index) => {
+      const line = lines[index];
+      if (!line || lyric.isInstrumental) return;
+      const matches = indexed.get(normalize(lyric.words)) || [];
+      const time = lyric.startTimeMs || 0;
+      const exact = matches.find((row) => row.time === time);
+      const row = exact || (matches.length === 1 ? matches[0] : matches.find((item) => Math.abs(item.time - time) <= 10));
+      const previousRoma = line.querySelector(":scope > .blyrics--romanized");
+      if (row?.romanization && !row.replacement) injectRomanization(document, line, renderer.lines[index], row.romanization);
+      else if (previousRoma) removeDecoration(renderer.lines[index], previousRoma);
+      if (row?.translation && !row.replacement) injectTranslation(document, line, row.translation, "");
+      else line.querySelector(":scope > .blyrics--translated")?.remove();
+      const replacement = row?.replacement && normalize(row.replacement) !== normalize(lyric.words) ? row.replacement : "";
+      line.classList.toggle("bd-only", Boolean(replacement));
+      let element = line.querySelector(":scope > .bd-replacement");
+      if (!replacement) element?.remove();
+      else {
+        if (!element) {
+          element = document.createElement("div");
+          element.className = "bd-replacement";
+          element.dir = "auto";
+          line.append(element);
+        }
+        element.textContent = replacement;
+      }
+    });
   }
   function renderFrame(now) {
     raf = 0;
@@ -10308,6 +10388,11 @@
       $("connection").hidden = true;
       $("source-health").setAttribute("aria-expanded", "false");
       generation = track.generation;
+      morpheSources = [];
+      $("source-position").textContent = "";
+      conversions = [];
+      nativeControls = {};
+      for (const id of ["translate", "romanize", "refresh"]) $(id).disabled = true;
       selected = "";
       pinned = track.preferredSource || "";
       currentResult = null;
@@ -10479,8 +10564,10 @@
         $(key).replaceChildren(img);
       }
       if (next.pillColor) document.documentElement.style.setProperty("--bd-pill", next.pillColor);
-      $("translate").ariaPressed = String(settings.translation);
-      $("romanize").ariaPressed = String(settings.romanization);
+      if (!native?.action) {
+        $("translate").ariaPressed = String(settings.translation);
+        $("romanize").ariaPressed = String(settings.romanization);
+      }
       $("offset").textContent = `${settings.offset || 0} ms`;
       if (next.textColor) {
         const style = document.documentElement.style;
@@ -10495,6 +10582,45 @@
           style.setProperty("--blyrics-translated-color", `rgba(${rgb},.6)`);
         }
       }
+    },
+    panelOptions(options) {
+      const spacing = Math.max(85, Math.min(145, Number(options.lineSpacing) || 100));
+      document.documentElement.style.setProperty("--bd-line-spacing", String(spacing / 100));
+      for (const [id, key] of [["letter-wave", "letterWave"], ["reduce-motion", "reducedMotion"], ["passive-scroll", "passive"]])
+        $(id).checked = options[key] === true;
+      $("line-spacing").value = spacing;
+      $("line-spacing-value").value = spacing + "%";
+      this.settings(options);
+      renderer.relayout();
+    },
+    panelControls(id, controls) {
+      if (id !== generation) return;
+      nativeControls = controls;
+      $("refresh").disabled = !controls.canRefresh || controls.refreshing;
+      $("refresh").setAttribute("aria-busy", String(controls.refreshing));
+      for (const [button, available, busy, enabled] of [
+        ["translate", controls.canTranslate, controls.translating, controls.translated],
+        ["romanize", controls.canRomanize, controls.romanizing, controls.romanized]
+      ]) {
+        $(button).disabled = !available;
+        $(button).setAttribute("aria-busy", String(Boolean(busy)));
+        $(button).setAttribute("aria-pressed", String(Boolean(enabled)));
+      }
+      if (!$("source-menu").hidden) renderMorpheSources();
+    },
+    panelSources(id, sources) {
+      if (id !== generation) return;
+      morpheSources = sources;
+      const i = sources.findIndex((source) => source.selected);
+      $("source-position").textContent = i >= 0 && sources.length > 1 ? (i + 1) + "/" + sources.length : "";
+      $("previous").disabled = $("next").disabled = sources.length < 2;
+      if (!$("source-menu").hidden) renderMorpheSources();
+    },
+    panelConversions(id, value) {
+      if (id !== generation) return;
+      conversions = value;
+      decorateMorpheConversions();
+      renderer.relayout(false);
     },
     enrichment(id, key, start, language, response) {
       if (id !== generation || key !== selected || !currentResult || !Array.isArray(response.lines)) return;
@@ -10557,7 +10683,15 @@
     choose(true);
   });
   $("source-label").onclick = () => {
-    $("source-label").getAttribute("aria-expanded") === "true" ? closeSources() : openSources();
+    if ($("source-label").getAttribute("aria-expanded") === "true") {
+      closeSources();
+      return;
+    }
+    openSources();
+    if (native?.sources) {
+      renderMorpheSources();
+      native.sources(generation);
+    }
   };
   document.addEventListener("click", (event) => {
     if (!$("connection").contains(event.target) && !$("source-health").contains(event.target)) {
@@ -10589,17 +10723,39 @@
     if (!$("connection").hidden) positionStatus();
   });
   for (const [id, direction] of [["previous", -1], ["next", 1]]) $(id).onclick = () => {
+    if (native?.sources) {
+      const index = morpheSources.findIndex((source) => source.selected);
+      if (index >= 0 && morpheSources.length > 1 && !nativeControls.refreshing) {
+        const next = morpheSources[(index + direction + morpheSources.length) % morpheSources.length];
+        native.selectSource(generation, next.index);
+      }
+      return;
+    }
     if (availableKeys.length > 1) selectSource(availableKeys[(Math.max(0, availableKeys.indexOf(selected)) + direction + availableKeys.length) % availableKeys.length]);
   };
   $("collapse").onclick = () => setCollapsed(!collapsed, true);
   $("copy").onclick = () => native?.copy(generation, (currentResult?.lyrics || []).map((line) => line.words).join("\n").slice(0, 1e5));
-  $("refresh").addEventListener("click", () => native?.refresh(generation));
+  $("refresh").addEventListener("click", () => native?.action(generation, "refresh"));
   $("connect").addEventListener("click", () => native?.connect());
   $("resume").addEventListener("click", resumeFollow);
-  for (const kind of ["translate", "romanize"]) $(kind).addEventListener("click", () => native?.toggle(kind));
+  for (const kind of ["translate", "romanize"]) $(kind).addEventListener("click", () => native?.action(generation, kind));
+  $("morphe-view").addEventListener("click", () => native?.useMorphe());
+  $("appearance").addEventListener("click", () => showAppearance($("appearance-settings").hidden));
+  for (const [id, key] of [["letter-wave", "letterWave"], ["reduce-motion", "reducedMotion"], ["passive-scroll", "passive"]])
+    $(id).addEventListener("change", (event) => native?.appearance(key, Number(event.target.checked)));
+  $("line-spacing").addEventListener("input", (event) => {
+    $("line-spacing-value").value = event.target.value + "%";
+    document.documentElement.style.setProperty("--bd-line-spacing", String(Number(event.target.value) / 100));
+  });
+  $("line-spacing").addEventListener("change", (event) => native?.appearance("lineSpacing", Number(event.target.value)));
   $("earlier").addEventListener("click", () => native?.offset(generation, -100));
   $("later").addEventListener("click", () => native?.offset(generation, 100));
-  $("scroll").addEventListener("scroll", () => renderer.noteUserScroll(), { passive: true });
+  const markManualScroll = () => manualScrollUntil = performance.now() + 350;
+  for (const event of ["wheel", "touchmove"]) $("scroll").addEventListener(event, markManualScroll, { passive: true });
+  $("scroll").addEventListener("keydown", (event) => {
+    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) markManualScroll();
+  });
+  $("scroll").addEventListener("scroll", () => renderer.noteUserScroll(performance.now() < manualScrollUntil), { passive: true });
   document.addEventListener("visibilitychange", () => {
     diagnostics.pause();
     frameBudget.reset(performance.now());
@@ -10625,11 +10781,3 @@
    * @returns Number between 0 and 1, with 0 being a low match score.
    *)
 */
-
-;(() => {
-  const nativeView = document.createElement("button");
-  nativeView.type = "button";
-  nativeView.textContent = "Morphe view";
-  nativeView.addEventListener("click", () => window.BDNative?.useMorphe());
-  document.querySelector(".toolbar").append(nativeView);
-})();

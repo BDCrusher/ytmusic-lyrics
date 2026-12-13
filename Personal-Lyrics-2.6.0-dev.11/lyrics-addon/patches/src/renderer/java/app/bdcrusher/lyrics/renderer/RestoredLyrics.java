@@ -4,6 +4,9 @@ import android.annotation.SuppressLint;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.net.Uri;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
@@ -16,10 +19,15 @@ import android.widget.FrameLayout;
 import android.widget.ScrollView;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -28,14 +36,19 @@ public final class RestoredLyrics {
     private static final String PREFIX = "app.morphe.extension.music.";
     private static final String ROOT = "https://appassets.androidplatform.net/bdcrusher-lyrics/";
     private static final Map<String, Method> METHODS = new HashMap<>();
+    private static final Map<String, Field> FIELDS = new HashMap<>();
+    private static final String LYRICS_MODEL = PREFIX + "patches.lyrics.model.Lyrics";
 
     private RestoredLyrics() {}
 
     public static void show(ViewGroup panel, Object lyrics) {
+        panel.post(() -> bind(panel, lyrics));
+    }
+
+    private static void bind(ViewGroup panel, Object lyrics) {
         try {
-            java.lang.reflect.Field field = panel.getClass().getDeclaredField("scrollView");
-            field.setAccessible(true);
-            ScrollView scroll = (ScrollView) field.get(panel);
+            if (!panel.isAttachedToWindow() || invoke(panel, "getCurrentLyrics") != lyrics) return;
+            ScrollView scroll = (ScrollView) field(panel, "scrollView");
             if (!(scroll.getParent() instanceof FrameLayout)) return;
             FrameLayout parent = (FrameLayout) scroll.getParent();
             for (int i = 0; i < parent.getChildCount(); i++) {
@@ -44,7 +57,7 @@ public final class RestoredLyrics {
                     return;
                 }
             }
-            Surface surface = new Surface(scroll);
+            Surface surface = new Surface(panel, scroll);
             parent.addView(surface, parent.indexOfChild(scroll) + 1, new FrameLayout.LayoutParams(-1, -1));
             surface.update(lyrics);
         } catch (Exception error) {
@@ -56,7 +69,9 @@ public final class RestoredLyrics {
         String key = type.getName() + "#" + name;
         Method method = METHODS.get(key);
         if (method == null) {
-            method = type.getMethod(name);
+            try { method = type.getMethod(name); }
+            catch (NoSuchMethodException privateMethod) { method = type.getDeclaredMethod(name); }
+            method.setAccessible(true);
             METHODS.put(key, method);
         }
         return method.invoke(receiver);
@@ -64,6 +79,17 @@ public final class RestoredLyrics {
 
     private static Object invoke(Object receiver, String name) throws Exception {
         return invoke(receiver.getClass(), receiver, name);
+    }
+
+    private static Object field(Object receiver, String name) throws Exception {
+        String key = receiver.getClass().getName() + "#" + name;
+        Field field = FIELDS.get(key);
+        if (field == null) {
+            field = receiver.getClass().getDeclaredField(name);
+            field.setAccessible(true);
+            FIELDS.put(key, field);
+        }
+        return field.get(receiver);
     }
 
     private static long number(Object receiver, String name) throws Exception {
@@ -91,10 +117,26 @@ public final class RestoredLyrics {
         return invoke(setting, "get");
     }
 
-    private static JSONObject lyricsPayload(Object lyrics) throws Exception {
+    private static JSONObject lyricsPayload(Object lyrics, Set<String> links) throws Exception {
         JSONObject result = new JSONObject().put("key", "device-lyrics").put("source", invoke(lyrics, "providerName"));
-        Object credits = invoke(lyrics, "credits");
-        if (credits instanceof List) result.put("providerCredits", new JSONArray((List<?>) credits));
+        links.clear();
+        JSONArray contributors = new JSONArray();
+        credit(contributors, links, "Lyrics from " + invoke(lyrics, "providerName"),
+                (String) invoke(lyrics, "sourceUrl"));
+        List<?> credits = (List<?>) invoke(lyrics, "credits");
+        if (credits != null) {
+            Class<?> creditLink = Class.forName(PREFIX + "patches.lyrics.model.CreditLink");
+            Method decode = creditLink.getMethod("decode", String.class);
+            Method strip = creditLink.getMethod("strip", String.class);
+            for (Object line : credits) {
+                Object decoded = decode.invoke(null, line);
+                credit(contributors, links, (String) strip.invoke(null, line),
+                        decoded == null ? null : (String) invoke(decoded, "url"));
+            }
+        }
+        Object writers = invoke(lyrics, "songwriters");
+        if (writers instanceof List) result.put("songwriters", new JSONArray((List<?>) writers));
+        result.put("contributors", contributors);
         Object raw = invoke(lyrics, "rawFormat");
         if (raw instanceof String && !((String) raw).isEmpty() && "ttml".equals(invoke(lyrics, "formatType"))) {
             return result.put("format", "ttml").put("raw", raw);
@@ -129,8 +171,34 @@ public final class RestoredLyrics {
         return result.put("lyrics", lines);
     }
 
+    private static void credit(JSONArray contributors, Set<String> links, String label, String url)
+            throws org.json.JSONException {
+        if (label == null || label.isEmpty()) return;
+        JSONObject credit = new JSONObject().put("label", label);
+        if (url != null) {
+            Uri uri = Uri.parse(url);
+            if (("https".equals(uri.getScheme()) || "http".equals(uri.getScheme()))
+                    && uri.getHost() != null && uri.getUserInfo() == null) {
+                links.add(url);
+                credit.put("url", url);
+            }
+        }
+        contributors.put(credit);
+    }
+
     private static final class Surface extends FrameLayout {
+        private final ViewGroup panel;
         private final ScrollView scroll;
+        private final SharedPreferences prefs;
+        private final Set<String> links = new HashSet<>();
+        private final List<Object> sourceChoices = new ArrayList<>();
+        private final List<String> sourceOrder = new ArrayList<>();
+        private List<?> recentTranslations;
+        private List<?> recentRomanizations;
+        private String recentControls;
+        private String recentMode;
+        private boolean recentPerWordRomaji;
+        private long nextControlSample;
         private final WebView web;
         private final Runnable tick = this::sample;
         private Object lyrics;
@@ -142,9 +210,11 @@ public final class RestoredLyrics {
         private boolean covered;
 
         @SuppressLint("SetJavaScriptEnabled")
-        Surface(ScrollView scroll) {
+        Surface(ViewGroup panel, ScrollView scroll) {
             super(scroll.getContext());
+            this.panel = panel;
             this.scroll = scroll;
+            prefs = getContext().getSharedPreferences("bdcrusher_lyrics_panel", Context.MODE_PRIVATE);
             setVisibility(INVISIBLE);
             web = new WebView(getContext());
             web.getSettings().setJavaScriptEnabled(true);
@@ -201,7 +271,15 @@ public final class RestoredLyrics {
             String id = recording();
             if (disposed || (value == lyrics && id.equals(videoId))) return;
             uncover();
+            if (!id.equals(videoId)) sourceOrder.clear();
             generation++;
+            sourceChoices.clear();
+            links.clear();
+            recentTranslations = null;
+            recentRomanizations = null;
+            recentControls = null;
+            recentMode = null;
+            nextControlSample = 0;
             lyrics = value;
             videoId = id;
             if (ready && !nativeMode) render();
@@ -220,10 +298,107 @@ public final class RestoredLyrics {
                     .put("wordSync", setting("LYRICS_WORD_SYNC")).put("tapSeek", setting("LYRICS_TAP_TO_SEEK"))
                     .put("offset", number(manager, "getTemporaryOffsetMs"));
             script("settings", appearance.toString());
-            script("source", generation + "," + lyricsPayload(lyrics));
+            script("panelOptions", preferences().toString());
+            script("source", generation + "," + lyricsPayload(lyrics, links));
+            sampleControls();
+            sendSources();
             script("health", generation + ",{\"pending\":0,\"waiting\":0,\"found\":true}");
             removeCallbacks(tick);
             post(tick);
+        }
+
+        private JSONObject preferences() throws org.json.JSONException {
+            return new JSONObject().put("letterWave", prefs.getBoolean("letterWave", true))
+                    .put("reducedMotion", prefs.getBoolean("reducedMotion", false))
+                    .put("passive", prefs.getBoolean("passive", false))
+                    .put("lineSpacing", prefs.getInt("lineSpacing", 100))
+                    .put("dockCollapsed", prefs.getBoolean("dockCollapsed", false));
+        }
+
+        private void sampleControls() throws Exception {
+            if (invoke(panel, "getCurrentLyrics") != lyrics) return;
+            Object display = field(panel, "onlyModeState");
+            String mode = invoke(display, "mode").toString();
+            List<?> translated = (List<?>) field(panel, "translatedLines");
+            List<?> romanized = (List<?>) field(panel, "romanizedLines");
+            boolean refresh = Boolean.TRUE.equals(field(panel, "refreshInProgress"));
+            boolean perWord = Boolean.TRUE.equals(field(panel, "perWordRomaji"));
+            String controls = new JSONObject().put("refreshing", refresh)
+                    .put("canRefresh", field(panel, "refreshView") != null)
+                    .put("canTranslate", field(panel, "translateView") != null && "NONE".equals(mode))
+                    .put("canRomanize", field(panel, "romanizeView") != null && "NONE".equals(mode))
+                    .put("translating", invoke(display, "isTranslateInProgress"))
+                    .put("romanizing", invoke(display, "isRomanizeInProgress"))
+                    .put("translated", translated != null).put("romanized", romanized != null || perWord)
+                    .toString();
+            if (!controls.equals(recentControls)) {
+                recentControls = controls;
+                script("panelControls", generation + "," + controls);
+            }
+            if (translated == recentTranslations && romanized == recentRomanizations
+                    && mode.equals(recentMode) && perWord == recentPerWordRomaji) return;
+            recentPerWordRomaji = perWord;
+            recentTranslations = translated;
+            recentRomanizations = romanized;
+            recentMode = mode;
+            JSONArray rows = new JSONArray();
+            List<?> lines = (List<?>) invoke(lyrics, "lines");
+            Class<?> lineType = Class.forName(PREFIX + "patches.lyrics.model.LyricsLine");
+            Method onlyText = panel.getClass().getDeclaredMethod("textToCopyAt", lineType, int.class);
+            onlyText.setAccessible(true);
+            Method reading = perWord || romanized != null
+                    ? Class.forName(PREFIX + "patches.lyrics.ui.LyricsSpanBuilder").getMethod(
+                            "romanizationForOnlyMode", lineType, int.class, List.class) : null;
+            for (int i = 0; i < lines.size(); i++) {
+                Object line = lines.get(i);
+                Object trans = translated != null && i < translated.size() ? translated.get(i) : null;
+                Object romaText = reading == null ? null : reading.invoke(null, line, i, romanized);
+                Object replacement = "NONE".equals(mode) ? null : onlyText.invoke(panel, line, i);
+                rows.put(new JSONObject().put("time", Math.max(0, number(line, "startTimeMs")))
+                        .put("text", invoke(line, "text")).put("translation", trans)
+                        .put("romanization", romaText).put("replacement", replacement));
+            }
+            script("panelConversions", generation + "," + rows);
+        }
+
+        private void sendSources() throws Exception {
+            Object manager = manager();
+            Object current = invoke(manager, "getCurrentLyrics");
+            if (current == null || Boolean.TRUE.equals(field(panel, "refreshInProgress"))) {
+                sourceChoices.clear();
+                script("panelSources", generation + ",[]");
+                return;
+            }
+            Object queue = field(manager, "candidateQueue");
+            List<?> pending;
+            synchronized (queue) { pending = new ArrayList<>((java.util.Collection<?>) queue); }
+            List<Object> ranked = new ArrayList<>(pending);
+            ranked.sort((first, second) -> {
+                @SuppressWarnings("unchecked") Comparable<Object> candidate = (Comparable<Object>) first;
+                return candidate.compareTo(second);
+            });
+            Method fingerprint = Class.forName(PREFIX + "patches.lyrics.LyricsMatch")
+                    .getDeclaredMethod("fingerprint", Class.forName(LYRICS_MODEL));
+            fingerprint.setAccessible(true);
+            String selected = (String) fingerprint.invoke(null, current);
+            Map<String, Object> available = new LinkedHashMap<>();
+            available.put(selected, current);
+            for (Object candidate : ranked) {
+                Object option = invoke(candidate, "lyrics");
+                available.putIfAbsent((String) fingerprint.invoke(null, option), option);
+                if (available.size() == 48) break;
+            }
+            sourceOrder.retainAll(available.keySet());
+            for (String key : available.keySet()) if (!sourceOrder.contains(key)) sourceOrder.add(key);
+            sourceChoices.clear();
+            JSONArray options = new JSONArray();
+            for (String key : sourceOrder) {
+                Object option = available.get(key);
+                options.put(new JSONObject().put("index", sourceChoices.size()).put("selected", key.equals(selected))
+                        .put("name", invoke(option, "providerName")).put("synced", invoke(option, "synced")));
+                sourceChoices.add(option);
+            }
+            script("panelSources", generation + "," + options);
         }
 
         private void sample() {
@@ -236,6 +411,11 @@ public final class RestoredLyrics {
                 }
                 if (getWindowVisibility() == VISIBLE) {
                     Object manager = manager();
+                    long now = android.os.SystemClock.uptimeMillis();
+                    if (now >= nextControlSample) {
+                        nextControlSample = now + 375;
+                        sampleControls();
+                    }
                     JSONObject state = new JSONObject().put("generation", generation)
                             .put("position", number(manager, "getVideoPositionMs") - offset(manager))
                             .put("playing", invoke(manager, "isPlaying")).put("rate", invoke(manager, "getPlaybackSpeed"))
@@ -337,14 +517,75 @@ public final class RestoredLyrics {
                 });
             }
 
-            @JavascriptInterface public void openContributor(int id, String url) {}
-            @JavascriptInterface public void dock(boolean collapsed) {}
+            @JavascriptInterface public void openContributor(int id, String url) {
+                onCurrent(id, () -> {
+                    if (!links.contains(url)) return;
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                            .addCategory(Intent.CATEGORY_BROWSABLE)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    try { getContext().startActivity(intent); }
+                    catch (android.content.ActivityNotFoundException ignored) {}
+                });
+            }
+
+            @JavascriptInterface public void dock(boolean collapsed) {
+                post(() -> {
+                    if (!disposed && !nativeMode) prefs.edit().putBoolean("dockCollapsed", collapsed).apply();
+                });
+            }
+
+            @JavascriptInterface public void appearance(String key, int value) {
+                post(() -> {
+                    if (disposed || nativeMode) return;
+                    SharedPreferences.Editor editor = prefs.edit();
+                    switch (key) {
+                        case "letterWave":
+                        case "reducedMotion":
+                        case "passive": editor.putBoolean(key, value == 1); break;
+                        case "lineSpacing": editor.putInt(key, Math.max(85, Math.min(145, value))); break;
+                        default: return;
+                    }
+                    editor.apply();
+                    try { script("panelOptions", preferences().toString()); }
+                    catch (Exception failure) { uncover(); }
+                });
+            }
+
+            @JavascriptInterface public void sources(int id) {
+                onCurrent(id, Surface.this::sendSources);
+            }
+
+            @JavascriptInterface public void selectSource(int id, int index) {
+                onCurrent(id, () -> {
+                    if (index < 0 || index >= sourceChoices.size()) return;
+                    if (Boolean.TRUE.equals(field(panel, "refreshInProgress"))) return;
+                    Object option = sourceChoices.get(index);
+                    Object manager = manager();
+                    if (option == invoke(manager, "getCurrentLyrics")) return;
+                    sourceChoices.clear();
+                    manager.getClass().getMethod("publishPreferred", Class.forName(LYRICS_MODEL))
+                            .invoke(manager, option);
+                });
+            }
+
+            @JavascriptInterface public void action(int id, String name) {
+                onCurrent(id, () -> {
+                    if (invoke(panel, "getCurrentLyrics") != lyrics) return;
+                    switch (name) {
+                        case "refresh": invoke(panel, "onRefreshClicked"); break;
+                        case "translate": invoke(panel, "onTranslateClicked"); break;
+                        case "romanize": invoke(panel, "onRomanizeClicked"); break;
+                        default: return;
+                    }
+                    sampleControls();
+                });
+            }
             @JavascriptInterface public void diagnostic(int id, String source, String message) {}
 
             private void onCurrent(int id, Action action) {
                 post(() -> {
                     try {
-                        if (!disposed && id == generation && recording().equals(videoId)) action.run();
+                        if (!disposed && !nativeMode && id == generation && recording().equals(videoId)) action.run();
                     } catch (Exception failure) { uncover(); }
                 });
             }

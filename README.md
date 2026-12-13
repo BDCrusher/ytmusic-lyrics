@@ -1,12 +1,16 @@
 # BDCrusher YouTube Music patches
 
-One personal Morphe patch bundle for original arm64-v8a YouTube Music **9.45.51** and **9.46.51**.
+**BDCrusher Lyrics 2.6.0-dev.11-bdc.4** works alongside the official
+Morphe Patches 2.6.0-dev.11 source on original **9.49.53 / 94953240
+arm64-v8a**. Enable **Third-party lyrics** from Morphe and **BDCrusher
+Lyrics** from this source. Enable pre-release patches and experimental
+app versions in Manager.
 
-- **Full Collection** contains the complete personal setup, including Crash diagnostics.
-- **Singles** contains Shaders, Volume Boost, Better Lyrics, Downloads and Diagnostics. With official Morphe 2.4.0-dev.1, list the official source first.
+The Better Lyrics pull-out includes synced rendering, appearance
+settings, sources, refresh, translation, romanization and contributor
+credits. The Morphe view remains available from the pull-out.
 
-This prerelease improves the album-art backdrop, lyric timing at pause and resume, search completion and setup for sources that require a credential.
-
-Enable **Expert mode**, **Pre-release patches** and **Experimental app versions** in Morphe Manager. Select official **Third-party lyrics** alongside Better Lyrics (Single) and official **Downloads** alongside Downloads (Single).
-
-[Current prerelease and compatibility report](https://github.com/BDCrusher/ytmusic-lyrics/releases/tag/v0.11.0-beta.6) · [Add the source to Morphe Manager](https://morphe.software/add-source?github=BDCrusher%2Fytmusic-lyrics) · [Build instructions](BUILDING.md)
+- [Current lyrics prerelease](https://github.com/BDCrusher/ytmusic-lyrics/releases/tag/v2.6.0-dev.11-bdc.4)
+- [Add the source to Morphe Manager](https://morphe.software/add-source?github=BDCrusher%2Fytmusic-lyrics)
+- [Lyrics add-on usage and build](Personal-Lyrics-2.6.0-dev.11/lyrics-addon/README.md)
+- [Previous full collection for 9.45.51 and 9.46.51](https://github.com/BDCrusher/ytmusic-lyrics/releases/tag/v0.11.0-beta.6)
