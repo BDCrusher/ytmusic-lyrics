@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction12x
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction35c
@@ -21,11 +22,16 @@ import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstructio
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import com.android.tools.smali.dexlib2.immutable.reference.ImmutableMethodReference
 
 private const val VIDEO = "Lapp/morphe/extension/music/shared/VideoInformation;"
 private const val PANEL = "Lapp/morphe/extension/music/patches/lyrics/ui/LyricsPanelView;"
 private const val INSTALLER = "Lapp/morphe/extension/music/patches/lyrics/ui/LyricsPanelInstaller;"
+private const val MANAGER = "Lapp/morphe/extension/music/patches/lyrics/LyricsManager;"
+private const val RENDERER = "Lapp/bdcrusher/lyrics/renderer/RestoredLyrics;"
+private const val FRAME_LAYOUT = "Landroid/widget/FrameLayout;"
 private const val EXACT = "bdcrusherSeekToLyric"
 
 val lyricsAddon = patch(
@@ -53,7 +59,7 @@ val lyricsAddon = patch(
             ?: throw PatchException("The Better Lyrics runtime is missing from the add-on.")
     })
     execute {
-        for (asset in listOf("index.html", "renderer.js", "variables.css", "lyrics.css",
+        for (asset in listOf("index.html", "renderer.js", "braccato.js", "stage.css", "variables.css", "lyrics.css",
             "instrumental.css", "image-highlights.css", "host.css", "Satoshi-Variable.woff2", "NOTICE.txt")) {
             val target = resourceFile("assets/bdcrusher-lyrics/$asset", false)
             target.parentFile.mkdirs()
@@ -85,6 +91,35 @@ val lyricsAddon = patch(
         display.addInstructions(0, """
             invoke-static/range {p0 .. p1}, Lapp/bdcrusher/lyrics/renderer/RestoredLyrics;->show(Landroid/view/ViewGroup;Ljava/lang/Object;)V
         """)
+        if (panel.superclass != FRAME_LAYOUT || panel.methods.any { it.name == "drawChild" }) {
+            throw PatchException("Unsupported Morphe lyrics panel drawing contract.")
+        }
+        val drawChild = ImmutableMethod(
+            PANEL, "drawChild",
+            listOf("Landroid/graphics/Canvas;", "Landroid/view/View;", "J").map {
+                ImmutableMethodParameter(it, null, null)
+            },
+            "Z", AccessFlags.PROTECTED.value, null, null,
+            ImmutableMethodImplementation(6, emptyList(), emptyList(), emptyList()),
+        ).toMutable()
+        drawChild.addInstructions(0, """
+            invoke-static {p0, p2}, $RENDERER->drawNativeChild(Landroid/view/ViewGroup;Landroid/view/View;)Z
+            move-result v0
+            if-nez v0, :native_draw
+            return v0
+
+            :native_draw
+            invoke-super/range {p0 .. p4}, $FRAME_LAYOUT->drawChild(Landroid/graphics/Canvas;Landroid/view/View;J)Z
+            move-result v0
+            return v0
+        """)
+        panel.methods.add(drawChild)
+
+        val playback = mutableClassDefBy(MANAGER).methods.singleOrNull {
+            it.name == "notifyPlaybackStateChanged" && it.parameterTypes.isEmpty() && it.returnType == "V"
+        } ?: throw PatchException("Unsupported Morphe lyrics playback-state contract.")
+        playback.addInstructions(0, "invoke-static {}, $RENDERER->playbackChanged()V")
+
         val click = panel.methods.singleOrNull {
             it.name == "seekToLyricsTime" && it.parameterTypes.map(CharSequence::toString) == listOf("J", "I")
         } ?: throw PatchException("This build expects Morphe Patches 2.6.0-dev.11 (lyrics seek contract missing).")

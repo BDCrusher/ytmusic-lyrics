@@ -1,3 +1,5 @@
+Braccato Core 1.22.0 is bundled in braccato.js under its MIT license, included in that asset. The Android build script records the integrity digest and local scroll and seek adaptations. The bundled parser and archived controls retain the notices below.
+
 BDCrusher YT-Music personal patches 0.10.0-beta.2
 Personal derivative; not an official Morphe, Better Lyrics or Shaders release.
 Android adapters: BDCrusher (2026), GPL-3.0.

@@ -20,20 +20,12 @@ button:active{scale:.95}button:disabled{opacity:.35;cursor:default}button:focus-
 
 button svg,button img{width:24px;height:24px;display:block;flex:none;margin:0}
 
-#scroll{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;padding:12px 24px var(--dock-clearance);scrollbar-width:none;contain:layout style;clip-path:inset(0 var(--safe-right) var(--safe-bottom) var(--safe-left));scroll-padding-bottom:var(--dock-clearance);scroll-behavior:auto!important}
+#scroll{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;padding:12px 24px 16px;scrollbar-width:none;contain:layout style;scroll-behavior:auto!important}
 
 #scroll::-webkit-scrollbar{display:none}#empty{position:absolute;inset:0 var(--safe-right) var(--safe-bottom) var(--safe-left);margin:0;display:grid;place-items:center;text-align:center;pointer-events:none;font-size:15px;opacity:.75;padding:24px;line-height:1.5}
 #empty[hidden],#credits[hidden]{display:none}
 #credits{display:flex;flex-wrap:wrap;gap:8px 14px;padding:20px 0;font-size:13px;opacity:.8}
 #credits a{color:inherit;text-underline-offset:3px}
-
-/* The lyrics continue behind the floating controls. Never paint a rectangular dock surface. */
-
-/* The native panel handles window insets. The collapsed opener sits at the
-
-   bottom; as controls expand upward, their collapse button rises above them. */
-
-#dock{position:absolute;bottom:var(--safe-bottom);left:0;right:0;padding:0 max(20px,var(--safe-right)) 0 max(20px,var(--safe-left));z-index:2;pointer-events:none}
 
 #dock button,.source-pill{pointer-events:auto}
 
@@ -122,22 +114,58 @@ body.lyrics-hide-instrumental .blyrics--instrumental-icon {
   visibility: hidden;
 }
 
-/* Morphe owns the source and conversion actions. */
-#source-health, #connection { display:none !important; }
-.dock-actions { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:6px; margin-bottom:7px; }
-.dock-actions button { padding-inline:7px; font-size:12px; white-space:nowrap; }
-.dock-actions #collapse { margin:0; justify-self:center; }
-.dock-actions button:first-child { justify-self:end; }
-.dock-actions button:last-child { justify-self:start; }
-#appearance-settings { pointer-events:auto; margin:0 auto 8px; width:min(100%,300px); padding:3px 12px 10px; border-radius:16px; border:1px solid #ffffff38; background:var(--bd-status-bg,#222); text-align:start; font-size:13px; }
+/* The lyrics, one drawer, resume control and original pull-out occupy independent rows. */
+body {
+  display:grid;
+  grid-template-rows:minmax(0,1fr) auto auto auto;
+  padding-inline:max(var(--safe-left),env(safe-area-inset-left)) max(var(--safe-right),env(safe-area-inset-right));
+  padding-bottom:max(var(--safe-bottom),env(safe-area-inset-bottom));
+}
+#stage { position:relative; min-height:0; overflow:hidden; }
+#scroll { overflow-wrap:anywhere; }
+#scroll:focus-visible { outline:2px solid currentColor; outline-offset:-2px; }
+#empty { inset:0; }
+#resume { position:static; transform:none; justify-self:center; margin:3px 0; }
+#drawer {
+  justify-self:center; width:min(100% - 24px,420px); min-width:0;
+  background:var(--bd-status-bg,#252525); border:1px solid #ffffff30;
+  border-radius:16px; margin:3px 0;
+}
+#source-menu,#appearance-settings {
+  position:static; width:100%; max-width:none; min-width:0;
+  max-height:min(210px,31vh,max(0px,calc(100vh - var(--bd-controls-height,155px) - var(--safe-bottom) - 52px)));
+  overflow:auto; overscroll-behavior:contain;
+}
+#source-menu {
+  box-shadow:none; background:none; backdrop-filter:none; -webkit-backdrop-filter:none;
+  opacity:1; visibility:visible; transform:none; transition:none;
+}
+#source-menu button { white-space:normal; overflow-wrap:anywhere; flex:none; }
+#appearance-settings { margin:0; border:0; padding:5px 13px 10px; font-size:13px; }
 #appearance-settings legend { padding-inline:5px; }
-#appearance-settings label { display:flex; align-items:center; gap:7px; min-height:36px; }
+#appearance-settings label { display:flex; align-items:center; gap:8px; min-height:36px; }
 #appearance-settings label:has(output) { justify-content:space-between; }
-#appearance-settings input[type="checkbox"] { width:18px; height:18px; }
-#appearance-settings input[type="range"] { width:100%; margin:3px 0; }
 #appearance-settings input { accent-color:#79b7ff; }
-#resume { background:var(--bd-status-bg,#222); }
+#appearance-settings input[type="checkbox"] { width:18px; height:18px; flex:none; }
+#appearance-settings input[type="range"] { width:100%; margin:3px 0; }
+#dock { min-width:0; width:min(100%,540px); justify-self:center; padding-inline:clamp(8px,5vw,20px); }
+.dock-actions { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:3px; }
+.dock-actions button { min-width:0; padding-inline:5px; font-size:12px; }
+.dock-actions #collapse { margin:0; }
+.dock-actions > :first-child { justify-self:end; }
+.dock-actions > :last-child { justify-self:start; }
+.source-row { gap:5px; }
+#source-name { min-width:0; }
+.toolbar { gap:5px; }
+.toolbar button { padding-inline:4px; }
+#source-health,#connection { display:none !important; }
 #lyrics .blyrics--line { line-height:calc(var(--blyrics-line-height) * var(--bd-line-spacing,1)); }
-.blyrics--line.bd-only > .blyrics-line-main, .blyrics--line.bd-only > .blyrics-bidi-run { display:none; }
+.blyrics--line.bd-only > .blyrics-line-main,.blyrics--line.bd-only > .blyrics-bidi-run { display:none; }
 .bd-replacement { color:var(--blyrics-lyric-inactive-color); }
 .blyrics--active .bd-replacement { color:var(--blyrics-lyric-active-color); }
+@media (max-height:340px) {
+  #resume,.dock-actions button,.source-row>button,.toolbar button { min-height:36px; height:36px; }
+  .source-pill,.source-pill button { min-height:34px; height:34px; }
+  #collapse { height:36px; }
+  .sync { min-height:18px; padding-top:1px; }
+}

@@ -1,5 +1,6 @@
 package app.bdcrusher.lyrics.renderer;
 
+import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -7,25 +8,31 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
+import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebSettings;
 import android.widget.FrameLayout;
 import android.widget.ScrollView;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import org.json.JSONArray;
@@ -39,7 +46,21 @@ public final class RestoredLyrics {
     private static final Map<String, Field> FIELDS = new HashMap<>();
     private static final String LYRICS_MODEL = PREFIX + "patches.lyrics.model.Lyrics";
 
+    private static WeakReference<Surface> activeSurface = new WeakReference<>(null);
+
     private RestoredLyrics() {}
+
+    /** Leave background drawing in Morphe and render exactly one set of lyrics controls. */
+    public static boolean drawNativeChild(ViewGroup panel, View child) {
+        Surface surface = activeSurface.get();
+        return surface == null || surface.panel != panel || !surface.covered
+                || child == surface || child == surface.artworkBackground || child == surface.dynamicBackground;
+    }
+
+    public static void playbackChanged() {
+        Surface surface = activeSurface.get();
+        if (surface != null && surface.covered) surface.scheduleSample();
+    }
 
     public static void show(ViewGroup panel, Object lyrics) {
         panel.post(() -> bind(panel, lyrics));
@@ -58,7 +79,7 @@ public final class RestoredLyrics {
                 }
             }
             Surface surface = new Surface(panel, scroll);
-            parent.addView(surface, parent.indexOfChild(scroll) + 1, new FrameLayout.LayoutParams(-1, -1));
+            parent.addView(surface, new FrameLayout.LayoutParams(-1, -1));
             surface.update(lyrics);
         } catch (Exception error) {
             android.util.Log.w("BDCrusherLyrics", "Using Morphe lyrics", error);
@@ -189,6 +210,9 @@ public final class RestoredLyrics {
     private static final class Surface extends FrameLayout {
         private final ViewGroup panel;
         private final ScrollView scroll;
+        private final View artworkBackground;
+        private final View dynamicBackground;
+        private final Map<View, Integer> nativeAccessibility = new IdentityHashMap<>();
         private final SharedPreferences prefs;
         private final Set<String> links = new HashSet<>();
         private final List<Object> sourceChoices = new ArrayList<>();
@@ -210,18 +234,23 @@ public final class RestoredLyrics {
         private boolean covered;
 
         @SuppressLint("SetJavaScriptEnabled")
-        Surface(ViewGroup panel, ScrollView scroll) {
+        Surface(ViewGroup panel, ScrollView scroll) throws Exception {
             super(scroll.getContext());
             this.panel = panel;
             this.scroll = scroll;
+            artworkBackground = (View) field(panel, "artworkBackgroundView");
+            dynamicBackground = (View) field(panel, "dynamicBackgroundView");
             prefs = getContext().getSharedPreferences("bdcrusher_lyrics_panel", Context.MODE_PRIVATE);
             setVisibility(INVISIBLE);
             web = new WebView(getContext());
             web.getSettings().setJavaScriptEnabled(true);
             web.getSettings().setAllowFileAccess(false);
             web.getSettings().setAllowContentAccess(false);
-            web.getSettings().setBlockNetworkLoads(true);
+            // HTTPS asset requests must reach the interceptor, which serves bundled files
+            // and returns a local error for every other URL.
+            web.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
             web.setBackgroundColor(0);
+            setClickable(true);
             web.addJavascriptInterface(new Bridge(), "BDNative");
             web.setWebViewClient(new WebViewClient() {
                 @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) {
@@ -232,7 +261,7 @@ public final class RestoredLyrics {
                     String url = request.getUrl().toString();
                     if (url.startsWith(ROOT)) {
                         String name = url.substring(ROOT.length());
-                        String mime = mimeFor(name);
+                        String mime = request.isForMainFrame() && !"index.html".equals(name) ? null : mimeFor(name);
                         if (mime != null) {
                             try {
                                 return new WebResourceResponse(mime, "UTF-8",
@@ -242,6 +271,10 @@ public final class RestoredLyrics {
                     }
                     return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found",
                             java.util.Collections.emptyMap(), new ByteArrayInputStream(new byte[0]));
+                }
+
+                @Override public void onReceivedError(WebView v, WebResourceRequest request, WebResourceError error) {
+                    if (request.isForMainFrame()) dispose();
                 }
 
                 @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail details) {
@@ -256,7 +289,9 @@ public final class RestoredLyrics {
         private static String mimeFor(String name) {
             switch (name) {
                 case "index.html": return "text/html";
-                case "renderer.js": return "application/javascript";
+                case "renderer.js":
+                case "braccato.js": return "application/javascript";
+                case "stage.css":
                 case "variables.css":
                 case "host.css":
                 case "lyrics.css":
@@ -294,9 +329,18 @@ public final class RestoredLyrics {
                     .put("videoId", videoId).put("title", invoke(track, "title")).put("artist", invoke(track, "artist"))
                     .put("album", invoke(track, "album")).put("duration", invoke(track, "durationSeconds"));
             script("track", metadata.toString());
-            JSONObject appearance = new JSONObject().put("fontSize", setting("LYRICS_TEXT_SIZE"))
+            float textSp = ((Number) setting("LYRICS_TEXT_SIZE")).floatValue();
+            android.util.DisplayMetrics metrics = getResources().getDisplayMetrics();
+            float textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, textSp, metrics) / metrics.density;
+            JSONObject appearance = new JSONObject().put("fontSize", textSize)
                     .put("wordSync", setting("LYRICS_WORD_SYNC")).put("tapSeek", setting("LYRICS_TAP_TO_SEEK"))
+                    .put("systemReducedMotion", !ValueAnimator.areAnimatorsEnabled())
                     .put("offset", number(manager, "getTemporaryOffsetMs"));
+            Class<?> colors = Class.forName(PREFIX + "patches.lyrics.ui.LyricsColors");
+            int textColor = ((Number) invoke(colors, null, "lineTextColor")).intValue();
+            appearance.put("textColor", String.format(Locale.ROOT, "#%06x", textColor & 0xffffff));
+            appearance.put("pillColor", android.graphics.Color.luminance(textColor) < 0.4f
+                    ? "rgba(0,0,0,.09)" : "rgba(255,255,255,.12)");
             script("settings", appearance.toString());
             script("panelOptions", preferences().toString());
             script("source", generation + "," + lyricsPayload(lyrics, links));
@@ -311,6 +355,8 @@ public final class RestoredLyrics {
             return new JSONObject().put("letterWave", prefs.getBoolean("letterWave", true))
                     .put("reducedMotion", prefs.getBoolean("reducedMotion", false))
                     .put("passive", prefs.getBoolean("passive", false))
+                    .put("forceCenter", prefs.getBoolean("forceCenter", false))
+                    .put("showInstrumental", prefs.getBoolean("showInstrumental", true))
                     .put("lineSpacing", prefs.getInt("lineSpacing", 100))
                     .put("dockCollapsed", prefs.getBoolean("dockCollapsed", false));
         }
@@ -401,10 +447,16 @@ public final class RestoredLyrics {
             script("panelSources", generation + "," + options);
         }
 
+        private void scheduleSample() {
+            removeCallbacks(tick);
+            post(tick);
+        }
+
         private void sample() {
             try {
                 if (disposed || nativeMode) return;
-                if (!recording().equals(videoId)) {
+                if (!recording().equals(videoId) || invoke(panel, "getCurrentLyrics") != lyrics
+                        || scroll.getVisibility() != VISIBLE) {
                     uncover();
                     lyrics = null;
                     return;
@@ -417,7 +469,7 @@ public final class RestoredLyrics {
                         sampleControls();
                     }
                     JSONObject state = new JSONObject().put("generation", generation)
-                            .put("position", number(manager, "getVideoPositionMs") - offset(manager))
+                            .put("position", number(manager, "getPositionMs"))
                             .put("playing", invoke(manager, "isPlaying")).put("rate", invoke(manager, "getPlaybackSpeed"))
                             .put("sampledAt", System.currentTimeMillis()).put("visible", true);
                     script("state", state.toString());
@@ -436,8 +488,14 @@ public final class RestoredLyrics {
 
         private void uncover() {
             setVisibility(INVISIBLE);
-            if (covered) scroll.setVisibility(VISIBLE);
+            if (!covered) return;
             covered = false;
+            for (Map.Entry<View, Integer> entry : nativeAccessibility.entrySet()) {
+                entry.getKey().setImportantForAccessibility(entry.getValue());
+            }
+            nativeAccessibility.clear();
+            if (activeSurface.get() == this) activeSurface.clear();
+            panel.invalidate();
         }
 
         private void dispose() {
@@ -475,9 +533,19 @@ public final class RestoredLyrics {
                 if (!"device-lyrics".equals(key)) return;
                 onCurrent(id, () -> {
                     if (nativeMode || covered || scroll.getVisibility() != VISIBLE) return;
+                    Surface previous = activeSurface.get();
+                    if (previous != null && previous != Surface.this) previous.uncover();
+                    bringToFront();
+                    for (int i = 0; i < panel.getChildCount(); i++) {
+                        View child = panel.getChildAt(i);
+                        if (child == Surface.this) continue;
+                        nativeAccessibility.put(child, child.getImportantForAccessibility());
+                        child.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+                    }
                     covered = true;
-                    scroll.setVisibility(INVISIBLE);
+                    activeSurface = new WeakReference<>(Surface.this);
                     setVisibility(VISIBLE);
+                    panel.invalidate();
                 });
             }
 
@@ -541,7 +609,9 @@ public final class RestoredLyrics {
                     switch (key) {
                         case "letterWave":
                         case "reducedMotion":
-                        case "passive": editor.putBoolean(key, value == 1); break;
+                        case "passive":
+                        case "forceCenter":
+                        case "showInstrumental": editor.putBoolean(key, value == 1); break;
                         case "lineSpacing": editor.putInt(key, Math.max(85, Math.min(145, value))); break;
                         default: return;
                     }
@@ -585,7 +655,8 @@ public final class RestoredLyrics {
             private void onCurrent(int id, Action action) {
                 post(() -> {
                     try {
-                        if (!disposed && !nativeMode && id == generation && recording().equals(videoId)) action.run();
+                        if (!disposed && !nativeMode && id == generation && recording().equals(videoId)
+                                && invoke(panel, "getCurrentLyrics") == lyrics) action.run();
                     } catch (Exception failure) { uncover(); }
                 });
             }
