@@ -27,7 +27,8 @@ class LyricsAddonIntegrationTest {
         val sdk = File(requireNotNull(System.getenv("ANDROID_HOME")))
         ZipFile(addon).use {
             assertTrue(it.entries().asSequence().none { entry ->
-                entry.name.startsWith("app/morphe/") || entry.name.endsWith(".mpe")
+                entry.name.startsWith("app/morphe/") ||
+                    (entry.name.endsWith(".mpe") && entry.name != "bdcrusher-lyrics/renderer.mpe")
             }, "The add-on must not ship any Morphe classes or extensions")
         }
         for ((index, order) in listOf(listOf(official!!, addon), listOf(addon, official)).withIndex()) {

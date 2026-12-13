@@ -10,6 +10,7 @@ import app.morphe.patcher.patch.SupportedAbi
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import com.android.tools.smali.dexlib2.Opcode
@@ -29,7 +30,7 @@ private const val EXACT = "bdcrusherSeekToLyric"
 
 val lyricsAddon = patch(
     name = "BDCrusher Lyrics",
-    description = "Improves lyric line seeking. Enable official Morphe Third-party lyrics in the same session.",
+    description = "Adds the Better Lyrics renderer. Keep official Third-party lyrics enabled.",
 ) {
     compatibleWith(Compatibility(
         name = "YouTube Music",
@@ -47,6 +48,21 @@ val lyricsAddon = patch(
         )),
     ))
 
+    extendWith(java.util.function.Supplier {
+        object {}.javaClass.getResourceAsStream("/bdcrusher-lyrics/renderer.mpe")
+            ?: throw PatchException("The Better Lyrics runtime is missing from the add-on.")
+    })
+    execute {
+        for (asset in listOf("index.html", "renderer.js", "variables.css", "lyrics.css",
+            "instrumental.css", "image-highlights.css", "host.css", "Satoshi-Variable.woff2", "NOTICE.txt")) {
+            val target = resourceFile("assets/bdcrusher-lyrics/$asset", false)
+            target.parentFile.mkdirs()
+            val resource = object {}.javaClass.getResourceAsStream("/bdcrusher-lyrics/$asset")
+                ?: throw PatchException("The Better Lyrics asset $asset is missing.")
+            resource.use { input -> target.outputStream().use(input::copyTo) }
+        }
+    }
+
     // Every execute phase has finished when finalizers run, regardless of source order.
     finalize {
         val nativeHook = classDefByOrNull { clazz ->
@@ -62,6 +78,13 @@ val lyricsAddon = patch(
             throw PatchException("Enable official Morphe Third-party lyrics with this add-on.")
         }
         val panel = mutableClassDefBy(PANEL)
+        val display = panel.methods.singleOrNull {
+            it.name == "showLyrics" && it.parameterTypes.map(CharSequence::toString) ==
+                listOf("Lapp/morphe/extension/music/patches/lyrics/model/Lyrics;")
+        } ?: throw PatchException("Unsupported Morphe lyrics display contract.")
+        display.addInstructions(0, """
+            invoke-static/range {p0 .. p1}, Lapp/bdcrusher/lyrics/renderer/RestoredLyrics;->show(Landroid/view/ViewGroup;Ljava/lang/Object;)V
+        """)
         val click = panel.methods.singleOrNull {
             it.name == "seekToLyricsTime" && it.parameterTypes.map(CharSequence::toString) == listOf("J", "I")
         } ?: throw PatchException("This build expects Morphe Patches 2.6.0-dev.11 (lyrics seek contract missing).")

@@ -1,21 +1,29 @@
 # BDCrusher Lyrics add-on
 
-Use with official Morphe Patches 2.6.0-dev.11 and the original, Google-signed
-YouTube Music 9.49.53 / 94953240 arm64 APK. Keep official Third-party lyrics,
-BDCrusher Lyrics and your other official selections enabled. Replace the
-older standalone BDCrusher source or update it to 2.6.0-dev.11-bdc.2.
+Keep official Morphe Patches 2.6.0-dev.11, Third-party lyrics and your
+other official selections enabled. Add BDCrusher Lyrics 2.6.0-dev.11-bdc.3
+to the same session. Use the original 9.49.53 / 94953240 arm64-v8a APK.
 
-The add-on runs after the official patches have installed their hooks. It
-uses the official lyrics panel and providers. It redirects line taps to an
-exact seek and keeps browsing state when the player declines the seek.
-Automatic seeks keep Morphe's normal end-of-track behavior.
+The add-on restores the personal Better Lyrics renderer for timed words
+and syllables, letter-wave animation, scrolling, and the collapsible
+copy and timing controls. It feeds the selected Morphe result into the
+renderer and uses Morphe's playback clock. Exact lyric taps and the 100 ms
+timing buttons use the native player and offset. A track change drops
+stale output. Morphe remains visible until a result is ready. The Morphe
+view button returns to the original controls during the current panel
+session. Sources, translation, and romanization remain in Morphe view.
 
-No Morphe extension, settings installer, branding dependency or other
-selectable patch is included in the add-on. Official settings are under
-Morphe → Lyrics. This beta targets the exact official bundle tested, and
-fails if the expected lyrics hooks are absent.
+The restored renderer comes from the earlier personal Better Lyrics
+bundle, with Braccato 1.21.5 and parsers 0.4.3, and uses the exact-tap
+behavior from the current web canary as a reference. The canary's
+Rust/WebGL rewrite has not been integrated into the Android bridge.
+See the bundled renderer NOTICE for the sources, attribution and terms.
 
-From the parent Morphe checkout, run the Gradle wrapper with
--p lyrics-addon :patches:buildAndroid. Run :patches:test with -PoriginalApk
-and -PofficialBundle set to the original APK and official MPP for the
-combined-source test. Use Patcher 2.9.0 and Android SDK Build Tools 36.0.0.
+The add-on contains its own isolated renderer and carries no duplicate
+Morphe settings, branding or extension. There are no other selectable
+patches. The renderer WebView loads bundled assets only.
+
+Build with the parent checkout's Gradle wrapper, Android SDK Platform
+36 and Build Tools 36.0.0. Run -p lyrics-addon :patches:buildAndroid.
+The APK regression uses :patches:test and -PoriginalApk and
+-PofficialBundle with the two verified files.
